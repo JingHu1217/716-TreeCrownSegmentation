@@ -1,0 +1,9 @@
+# data and big files are shared separately (not on GitHub)
+data/
+*.pt
+!weights/*.pt
+*.pth
+*.npz
+code/conda_path.txt
+__pycache__/
+*.log
