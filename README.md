@@ -1,0 +1,94 @@
+# What Helps Segment Anything Separate Touching Tree Crowns?
+
+Code and paper for *"What Helps Segment Anything Separate Touching Tree Crowns? Denser Prompts, an Image from a Later Date, and Persistent Same-Species Merges"*.
+Jing Hu and Desmond Wang, Center for Geospatial Analytics, North Carolina State University.
+
+We follow 5,935 pairs of touching reference crowns on 33 held-out drone tiles (Quebec Trees dataset) through two changes to SAM 2.1's automatic mode: a denser point grid (1.6 m to 0.8 m) and an image from a later date (2 to 28 September 2021), and measure which errors each change recovers and which persist.
+
+## Folder layout
+
+| Folder | Contents | Paper part | Author |
+| --- | --- | --- | --- |
+| `pipeline/` | Steps 1-5: tiles, SAM 2.1 features, fixed test points, decoder fine-tuning, automatic mode with scoring | Sections 3, 4.1-4.2, set A | Jing |
+| `second_date/` | Second-date tiles and features, alignment check, fusion blocks (Temporal Affinity and the others), late fusion, box/point evaluation | Sections 4.3, 5.3, supplement S1-S3, set B | Desmond |
+| `analysis/` | Pair-level evaluation, tables, bootstrap intervals and rule checks | Sections 4.4, 5 | Jing |
+| `figures/` | TikZ/pgfplots sources of every figure and the scripts that make the image panels | all figures | Jing, Desmond |
+| `data_tables/` | `tiles.csv`, `crowns.csv`, `touching_pairs.csv` | Section 3 | |
+| `results_paper/` | Tables written by `analysis/`, so results can be checked without rerunning | | |
+| `paper/` | LaTeX source and compiled PDF | | |
+
+## Setup
+
+1. Install PyTorch (GPU build), then `pip install -r requirements.txt`. SAM 2.1 (`sam2.1_b.pt`) is downloaded by Ultralytics on first use; it is not in this repository (162 MB).
+2. Download the Quebec Trees dataset (Cloutier, Germain and Laliberté, 2023; Zenodo, doi:10.5281/zenodo.8148479): the 2 September and 28 September 2021 orthomosaics and the crown polygons (7 October for supplement S3). The data are not included here.
+3. Set the environment variable `TREECROWN_ROOT` to your data folder (it will contain `tiles/` and `results/`). Copy the three CSV files from `data_tables/` into `TREECROWN_ROOT/tiles/`.
+
+`touching_pairs.csv` lists the pairs of reference crowns whose polygons share a boundary in the dataset's polygon layer (85% of them are also adjacent in the 5 cm raster; `analysis/06_rule_checks.py`). The script that built it was not kept, so the table is provided directly.
+
+## Set A: denser prompts (Jing) - `pipeline/`
+
+| Step | Script | What it does |
+| --- | --- | --- |
+| 1 | `step1_make_tiles.py` | 51.2 m tiles at 5 cm (1024 x 1024 px) and crown-ID rasters, 2 September |
+| 2 | `step2_save_sam_features.py` | Frozen SAM 2.1 encoder (Hiera base-plus), features stored once per tile |
+| 3 | `step3_make_fixed_test_points.py` | Fixed point prompts for validation scoring |
+| 4 | `step4_finetune_mask_decoder.py` | Fine-tunes the mask decoder: one point per crown, loss 20 focal + Dice + (predicted IoU - IoU)^2, AdamW 1e-4, 15 epochs, seeds 0-2 |
+| 5 | `step5_run_automatic_mode.py` | Automatic mode: grid every 32 px (1.6 m) or 16 px (0.8 m), one mask per point, filter (predicted IoU >= 0.5, stability >= 0.7, area >= 0.56 m2), combine (best predicted IoU first, accept if >= 50% of pixels still free); crown-level and pair-level scores. Also runs two-date decoders. |
+
+`original_run_files/` holds the Windows `.bat` files we used; `how_step4_was_built/` documents how step 4 was derived from the original trainer.
+Runs used in the paper (names in `config.py`): plain decoder `R0_plain_test`; adapted decoder, seeds 0-2, at 1.6 m `R0f_test`, `R0f_s1_test`, `R0f_s2_test` and at 0.8 m `R0f_dense_test`, `R0f_s1_dense_test`, `R0f_s2_dense_test`.
+
+## Set B: an image from a later date (Desmond) - `second_date/`
+
+| Script | What it does |
+| --- | --- |
+| `data_prep/make_tiles.py` | Matching 2 September / 28 September tiles and crown-ID rasters |
+| `data_prep/step3_cache_features.py` | SAM 2.1 features for both dates |
+| `data_prep/check_alignment.py` | Offset between dates by phase correlation (median 3-5 cm per zone) |
+| `samcore.py` | Shared SAM 2.1 encode/decode helpers |
+| `train_fusion.py` | Trains the decoder with a fusion block: `--fusion taf` (Temporal Affinity), `avg`, `concat`, `diff`, `attn`, `taf_ms` (multi-scale); `--aux` for the teaching loss |
+| `late_fusion.py` | Late fusion of two single-date decoders |
+| `analyze_touching.py` | Box and point prompts: shared-edge score and spill (supplement S1) |
+
+**To be completed by Desmond** (see `second_date/README.md`): exact commands for every set B run, the duplicate-date control and the test-time controls, the set B scoring script on the 5,935-pair list with its bootstrap intervals, the commands for supplement S1-S3, and the set B result files.
+
+## Analysis (CPU) - `analysis/`
+
+```
+set TREECROWN_ROOT=D:/QuebecTrees           (Windows)   or   export TREECROWN_ROOT=/path/to/QuebecTrees
+python analysis/01_pair_outcomes.py          # outcome of every pair in every set A run -> results_paper/pair_outcomes.csv
+python analysis/02_overall_table.py          # Table 2 (set A and plain columns)
+python analysis/03_transitions.py            # Tables 4 and 5, Figs. 5 and 6, all set A numbers in Sections 5.2 and 5.4:
+                                             #   tile bootstrap CIs, 2x2-tile-block bootstrap, exact counts, crown size, grid points, per-tile gains
+python analysis/04_plain_and_sensitivity.py  # Table 3 (plain vs adapted) and Table 6 (40/50/60% threshold)
+python analysis/05_iou_vs_coverage.py        # IoU vs coverage for merged pairs (Section 4.4, Fig. 4)
+python analysis/06_rule_checks.py            # own-outline ties and raster adjacency of touching pairs (Sections 3.2, 4.4)
+```
+
+`analysis/pair_evaluation_rules.py` implements the rule: a reference crown's *own outline* is the predicted crown covering the largest share of it, if that share is at least 50%. A touching pair is separated (two different own outlines), merged (the same own outline) or missed (a crown has none: *under-covered* if all predictions together cover less than half of it, otherwise *fragmented*). Evaluation is at 10 cm.
+
+## Figures - `figures/`
+
+Image panels: `python figures/make_pipeline_panels.py`, `make_ivc_crop.py`, `make_cases_panels.py` (they write the PNG panels next to the `.tex` files; the panels used in the paper are included). Then compile each figure with `pdflatex fig_<name>.tex` (needs the `libertine`, `newtxmath`, `pgfplots` packages). Figures 5 and 6 (`fig_recovery.tex`, `fig_size.tex`) hold the numbers printed by `analysis/03_transitions.py`; Figures 7 and S1 (`fig_second_date_controls.tex`, `fig_fusion_by_prompt.tex`) hold set B numbers.
+
+## Where each paper item comes from
+
+| Paper item | Source |
+| --- | --- |
+| Table 1 (data) | `data_tables/`, `pipeline/step1_make_tiles.py` |
+| Table 2, set A and plain columns | `analysis/02_overall_table.py` |
+| Table 2, set B columns | set B scoring (Desmond) |
+| Table 3 (plain vs adapted) | `analysis/04_plain_and_sensitivity.py` |
+| Table 4, denser-grid columns; Fig. 5 (grid bars) | `analysis/03_transitions.py` |
+| Table 4, second-date columns; Fig. 5 (date bars) | set B scoring (Desmond) |
+| Table 5 (species) | `analysis/03_transitions.py` |
+| Table 6 (threshold) | `analysis/04_plain_and_sensitivity.py` |
+| Fig. 1, 3, 4, 7 | `figures/` |
+| Fig. 2 (Temporal Affinity) | `figures/fig_temporal_affinity.tex`; code in `second_date/train_fusion.py` |
+| Fig. 8 (controls), Section 5.3 | set B runs and controls (Desmond) |
+| Fig. 6 (crown size) | `analysis/03_transitions.py`, `figures/fig_size.tex` |
+| Supplement S1-S3, Tables S1-S2, Fig. S1 | `second_date/` (Desmond) |
+
+## Trained weights
+
+Not in the repository. If shared, the trained decoders (about 17 MB each) are attached to a GitHub Release: set A decoders (seeds 0-2) and set B Temporal Affinity decoders (seeds 0-2).

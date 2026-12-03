@@ -1,0 +1,87 @@
+\appendix
+\section*{Supplementary material}
+\renewcommand{\thetable}{S\arabic{table}}\setcounter{table}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}\setcounter{figure}{0}
+\setcounter{subsection}{0}
+\renewcommand{\thesubsection}{S\arabic{subsection}}
+
+\subsection{Second date with box and point prompts}
+\label{sec:s-prompts}
+
+Besides the automatic mode, we trained decoders for two prompts that tell the model where each crown is. With a box prompt, every reference crown receives its bounding box, enlarged or shrunk at random by up to 10\% on each side; with a point prompt, it receives one random point from its inner part, as in training. Prompts were fixed per crown, so all decoders received the same prompts. Box decoders were trained like point decoders, with the jittered box as prompt.
+
+With one mask per reference crown, pairs cannot be merged or missed in the sense of the main text, so we measured the border between two touching crowns directly. For each crown A and touching neighbor B, the shared border is the part of A's reference edge within 10\,cm of B. The \emph{shared-edge score} is the boundary F-score of A's predicted mask on this border (tolerance 10\,cm), and \emph{spill} is the share of A's predicted mask that lies inside B. The test tiles contain 12{,}021 such crown--neighbor cases, 7{,}738 between different species and 4{,}283 between the same species.
+
+With a box, the second date added almost nothing: the best blocks raised the shared-edge score at different-species borders by 0.006, and most of this remained when the second date was replaced by a copy of the main date (the real image added about 0.002). With a single point, Temporal Affinity raised the shared-edge score at different-species borders by 0.024 (CI 0.021--0.028), against 0.006 at same-species borders, and raised whole-crown IoU by 0.008. Spill into a same-species neighbor rose from 10.8\% to 13.0\%, the same pattern as the rise in same-species merges in automatic mode (Table~\ref{tab:s1}, Fig.~\ref{fig:fusion}). Because these scores measure boundaries and the automatic mode is scored by pair outcomes, the size of the gains cannot be compared directly across prompt types.
+
+\begin{table*}[!htbp]
+\centering
+\caption{Change from the second date with box and point prompts, against the one-date decoder trained with the same prompt (test tiles). Shared edge: boundary F-score on the border with the neighbor; spill: percentage points of the mask inside the neighbor. One-date values: box 0.685\,/\,0.629 shared edge; point 0.564\,/\,0.485 shared edge and 4.32\,/\,10.77\% spill (different\,/\,same species). Box: one training run (attention: three); point: three.}
+\label{tab:s1}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Box: shared edge} & \multicolumn{2}{c}{Point: shared edge} & \multicolumn{2}{c}{Point: spill} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Fusion block & diff. & same & diff. & same & diff. & same \\
+\midrule
+Average & $-0.012$ & $-0.018$ & $-0.018$ & $-0.030$ & $-0.41$ & $+1.30$ \\
+Join & $-0.003$ & $-0.004$ & $+0.015$ & $+0.001$ & $-0.49$ & $+1.56$ \\
+Difference & $-0.002$ & $-0.005$ & $+0.013$ & $+0.001$ & $+0.24$ & $+1.99$ \\
+Attention & $+0.006$ & $+0.002$ & $+0.007$ & $+0.002$ & $-0.34$ & $+0.24$ \\
+Temporal Affinity & $+0.006$ & $+0.001$ & $\mathbf{+0.024}$ & $+0.006$ & $-0.34$ & $+2.20$ \\
+Temporal Affinity + teaching & $0.000$ & $-0.004$ & $+0.014$ & $+0.004$ & $-0.55$ & $+1.81$ \\
+Temporal Affinity, multi-scale & $-0.002$ & $-0.004$ & $+0.017$ & $+0.004$ & $-0.63$ & $+1.41$ \\
+Late fusion & $-0.053$ & $-0.052$ & $-0.064$ & $-0.067$ & $-0.71$ & $-0.54$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_fusion_by_prompt.pdf}
+\caption{Gain from the second date for each fusion block. The panels use different measures and are not directly comparable. Blue: Temporal Affinity and its variants.}
+\label{fig:fusion}
+\end{figure*}
+
+\subsection{Other fusion blocks}
+\label{sec:s-blocks}
+
+We compared Temporal Affinity with simpler ways to use the second date, with $e_1$ and $e_2$ the main-date and second-date features: \emph{average}, $(e_1+e_2)/2$ without learned parameters; \emph{join}, $e_1 + W[e_1,e_2]$ with $W$ a learned $1\times1$ convolution; \emph{difference}, $e_1 + W[e_1,|e_2-e_1|]$; \emph{attention}, a learned weight per cell for each date (33{,}000 parameters); and \emph{late fusion}, two single-date decoders whose mask outputs are averaged. We also tested two variants of Temporal Affinity: \emph{with teaching}, an extra loss (weight 0.1) that asks the similarity of two neighboring cells to be high inside one reference crown and low across two crowns; and \emph{multi-scale}, the same block applied also on the 0.4\,m feature map. Every learned block starts from the main date alone (its last layer is initialized to zero).
+
+In automatic mode at 1.6\,m (Table~\ref{tab:s2}), every block with learned weights was better than one date, each with a 95\% CI above zero: Temporal Affinity by 3.5 points, its two variants by about 2.5, join by 2.3, difference by 2.1 and attention by 1.8. Attention was 1.7 points below Temporal Affinity (CI $-3.0$ to $-0.5$). At 0.8\,m, these blocks were within about one point of each other (82.5--83.6\%). Averaging the two dates added nothing (+0.3 points at 1.6\,m, $-1.4$ at 0.8\,m), and late fusion made results worse ($-2.4$ and $-2.5$ points, mostly because more crowns were missed).
+
+\begin{table}[!htbp]
+\centering
+\caption{Separated pairs (\%) with each fusion block in automatic mode (set~B).}
+\label{tab:s2}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+Decoder & 1.6\,m grid & 0.8\,m grid \\
+\midrule
+One date (2 Sep) & 72.8 & 81.4 \\
+Second date alone (28 Sep) & 62.1 & 69.6 \\
+Temporal Affinity trained on 2 Sep twice & 74.2 & 81.8 \\
+Average & 73.1 & 80.0 \\
+Join & 75.1 & 83.1 \\
+Difference & 74.9 & 82.5 \\
+Attention & 74.6 & 82.8 \\
+Temporal Affinity & \textbf{76.3} & \textbf{83.6} \\
+Temporal Affinity + teaching & 75.4 & 83.1 \\
+Temporal Affinity, multi-scale & 75.1 & 83.3 \\
+Late fusion & 70.4 & 78.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Other dates and a finer feature map}
+\label{sec:s-dates}
+
+We also tried 7 October, near peak autumn color, as the second date (median offset from 2 September 4 to 7\,cm per zone). Its gain was smaller than with 28 September in every mode we tested (automatic mode, validation tiles: $-0.7$ points at 1.6\,m and $-1.2$ at 0.8\,m relative to 28 September), and SAM outlined crowns worse on the 7 October image (plain SAM with box prompts: IoU 0.637 against 0.677). A later date with stronger autumn color therefore did not help more; stronger color also varies more within a crown. Fusing the dates on the 0.2\,m feature map instead of the 0.8\,m map removed almost all of the gain with point prompts (+0.004 against +0.024 shared edge), and the copy test showed that these blocks hardly used the second date: the change between dates is useful at the scale of whole crowns, not as fine detail at their edges.
+
+
+
+
+
+\clearpage

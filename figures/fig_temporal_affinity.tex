@@ -1,0 +1,66 @@
+% Temporal Affinity fusion block (redrawn). e1: 2 Sep features, e2: 28 Sep features, 64x64x256 (one cell = 0.8 m).
+\documentclass[border=3pt]{standalone}
+\usepackage{libertine}\usepackage[libertine]{newtxmath}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+\definecolor{d1}{HTML}{3C7A3A}\definecolor{d2}{HTML}{C9771A}\definecolor{taf}{HTML}{0B5CAD}\definecolor{frz}{HTML}{8A8F98}
+\begin{document}
+\begin{tikzpicture}[font=\small, >={Stealth[length=5pt]},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, line width=0.6pt, minimum height=9mm, text width=#1, fill=white},
+  box/.default=1.75cm,
+  frozen/.style={box=#1, draw=frz, fill=frz!10}, frozen/.default=1.45cm,
+  op/.style={box=#1, draw=taf, fill=taf!7, text=taf!80!black}, op/.default=1.75cm,
+  arr/.style={->, line width=0.6pt, draw=black!60},
+  lbl/.style={font=\footnotesize, text=black!60}]
+% ---- inputs
+\node[frozen] (i1) at (0.8, 1.0) {Image\\2 Sep};
+\node[frozen] (i2) at (0.8,-1.0) {Image\\28 Sep};
+\node[frozen] (c1) at (2.75, 1.0) {SAM 2.1\\encoder};
+\node[frozen] (c2) at (2.75,-1.0) {SAM 2.1\\encoder};
+\node[box=0.9cm, draw=d1, text=d1] (e1) at (4.45, 1.0) {$e_1$};
+\node[box=0.9cm, draw=d2, text=d2] (e2) at (4.45,-1.0) {$e_2$};
+\draw[arr] (i1) -- (c1); \draw[arr] (c1) -- (e1);
+\draw[arr] (i2) -- (c2); \draw[arr] (c2) -- (e2);
+\node[lbl, align=center] at (2.75,0) {frozen, run once};
+% ---- block
+\node[op] (ch) at (6.55,0) {change\\$e_2-e_1$};
+\node[op] (pj) at (8.75,0) {project to 64\\channels};
+\node[op=1.95cm] (cs) at (11.05,0) {similarity with\\16 neighbors};
+\node[op=1.95cm] (jn) at (13.55,0) {join $[e_1,e_2,A]$,\\$1{\times}1$ conv, from 0};
+\node[circle, draw=black!70, line width=0.6pt, fill=white, inner sep=1pt, font=\normalsize] (pl) at (15.15,0) {$+$};
+\draw[arr] (ch) -- (pj); \draw[arr] (pj) -- (cs);
+\draw[arr] (cs) -- node[above, lbl, text=taf] {$A$} (jn);
+\draw[arr] (jn) -- (pl);
+% e1 / e2 into change
+\draw[arr, d1] (e1.east) -- (5.5,1.0) |- ($(ch.west)+(0,0.2)$);
+\draw[arr, d2] (e2.east) -- (5.5,-1.0) |- ($(ch.west)+(0,-0.2)$);
+% buses to join and residual
+\draw[d1, line width=0.6pt] (5.5,1.0) -- (5.5,1.75) -- (15.15,1.75);
+\fill[d1] (5.5,1.0) circle (1.4pt);
+\draw[arr, d1] (13.55,1.75) -- (jn.north);
+\draw[arr, d1] (15.15,1.75) -- (pl.north);
+\draw[d2, line width=0.6pt] (5.5,-1.0) -- (5.5,-1.75) -- (13.55,-1.75);
+\fill[d2] (5.5,-1.0) circle (1.4pt);
+\draw[arr, d2] (13.55,-1.75) -- (jn.south);
+% stencil inset under similarity
+\begin{scope}[shift={(9.75,-1.0)}, scale=0.15]
+  \foreach \x in {-2,...,2} \foreach \y in {-2,...,2} {
+    \pgfmathtruncatemacro{\m}{max(abs(\x),abs(\y))}
+    \pgfmathtruncatemacro{\on}{(\x==0 || \y==0 || abs(\x)==abs(\y)) ? 1 : 0}
+    \ifnum\m=0 \fill[black!75] (\x-0.45,\y-0.45) rectangle (\x+0.45,\y+0.45);
+    \else\ifnum\on=1 \fill[taf!70] (\x-0.45,\y-0.45) rectangle (\x+0.45,\y+0.45);
+    \else \draw[black!25, line width=0.3pt] (\x-0.45,\y-0.45) rectangle (\x+0.45,\y+0.45); \fi\fi }
+\end{scope}
+\node[lbl, anchor=west, align=left, text=taf!80!black] at (10.25,-1.0) {cells 1 or 2 away\\(0.8 or 1.6\,m)};
+% frame
+\begin{scope}[on background layer]
+\node[draw=taf, dashed, rounded corners=4pt, line width=0.6pt, fit={(6.0,-1.45) (15.55,1.45)}, inner sep=0pt] (blk) {};
+\end{scope}
+\node[anchor=north west, font=\footnotesize\bfseries, text=taf] at ($(blk.north west)+(0.1,-0.05)$) {Temporal Affinity block (156k parameters)};
+% ---- decoder
+\node[box=1.85cm] (dc) at (17.35,0) {SAM 2.1 mask\\decoder\\\footnotesize fine-tuned};
+\node[box=1.85cm, font=\footnotesize, minimum height=7mm] (pr) at (17.35,1.75) {automatic\\point grid};
+\node[box=1.85cm, minimum height=7mm] (ot) at (17.35,-1.75) {crown masks};
+\draw[arr] (pl) -- node[above, lbl] {fused} (dc);
+\draw[arr] (pr) -- (dc); \draw[arr] (dc) -- (ot);
+\end{tikzpicture}
+\end{document}

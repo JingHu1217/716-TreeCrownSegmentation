@@ -1,0 +1,25 @@
+% Automatic pipeline (test tile r02_c03, 17 m crop, 1.6 m grid). Panels: pipe_1..4.png from make_pipeline_panels.py.
+\documentclass[border=3pt]{standalone}
+\usepackage{libertine}\usepackage[libertine]{newtxmath}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{taf}{HTML}{0B5CAD}\definecolor{frz}{HTML}{8A8F98}
+\begin{document}
+\begin{tikzpicture}[font=\small, >={Stealth[length=5pt]},
+  pan/.style={inner sep=0, draw=frz, line width=0.4pt},
+  ttl/.style={font=\small\bfseries, anchor=south, text=black!85},
+  sub/.style={font=\footnotesize, anchor=north, align=center, text=black!65, text width=3.6cm},
+  num/.style={circle, fill=taf, text=white, font=\footnotesize\bfseries, inner sep=1.2pt, minimum size=4mm},
+  arr/.style={->, line width=0.7pt, draw=black!55}]
+\def\w{3.45cm}\def\gap{1.05}
+\foreach \i/\t/\s in {1/Point grid/{one point every 1.6\,m (or 0.8\,m)},
+                      2/One mask per point/{frozen encoder,\\fine-tuned mask decoder},
+                      3/Filter and combine/{best-scored masks first,\\each pixel to one mask},
+                      4/One outline per crown/{final predicted crowns}} {
+  \node[pan, anchor=south west] (p\i) at ({(\i-1)*(3.45+\gap)},0) {\includegraphics[width=\w]{pipe_\i.png}};
+  \node[ttl] (t\i) at ($(p\i.north)+(0.15,0.08)$) {\t};
+  \node[num, left=2pt of t\i] {\i};
+  \node[sub] at ($(p\i.south)+(0,-0.08)$) {\s};
+}
+\foreach \i/\j in {1/2,2/3,3/4} \draw[arr] (p\i.east) -- (p\j.west);
+\end{tikzpicture}
+\end{document}

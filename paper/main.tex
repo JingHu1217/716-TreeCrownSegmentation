@@ -1,0 +1,419 @@
+\documentclass[sigconf]{acmart}
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\acmConference{}{}{}
+\acmYear{}\acmDOI{}\acmISBN{}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+
+\begin{document}
+
+\title{What Helps Segment Anything Separate Touching Tree Crowns? Denser Prompts, an Image from a Later Date, and Persistent Same-Species Merges}
+
+\author{Jing Hu}
+\author{Desmond Wang}
+\affiliation{%
+  \institution{Center for Geospatial Analytics, North Carolina State University}
+  \city{Raleigh}
+  \state{NC}
+  \country{USA}}
+
+\begin{abstract}
+We asked which errors in automatic tree crown delineation with the Segment Anything Model~2.1 (SAM~2.1) can be recovered by denser point prompts or by adding an image from a later date, and which persist. On 33 held-out drone tiles of a temperate mixed forest in Quebec, Canada, we followed 5{,}935 pairs of touching reference crowns and classified each pair as separated, merged or missed. Our adapted pipeline, with a fine-tuned mask decoder, separated 73.0\% of the pairs; the pretrained decoder in the same pipeline separated 4.8\%. Halving the point spacing from 1.6\,m to 0.8\,m raised separation to 81.7\%, but crown-level F1 stayed at 0.70: recall rose from 0.715 to 0.758, precision fell from 0.685 to 0.647, and new merges appeared. The denser grid separated 70.0\% of the pairs with an under-covered crown, 37.4\% of those with a fragmented crown and 7.6\% of the merged pairs. A second image taken 26 days later, fused into SAM's image features, raised separation by 3.5 percentage points at 1.6\,m and 2.2 at 0.8\,m. Against the same fusion block trained with the main image in both inputs, the real second image still added 2.1 and 1.8 points. It also raised F1 to 0.73 and recovered fragmented pairs more often than under-covered ones (44.3\% vs.\ 34.9\%). Merges between crowns of the same species, 36.6\% of the pairs but 71\% of the merges, persisted under both changes: their rate did not fall with the denser grid and rose from 11.7\% to 13.6\% with the second date. Following the same pairs shows which errors a change recovers, which persist and which it introduces, where crown-level F1 does not.
+\end{abstract}
+
+\keywords{Tree crown delineation, Segment Anything, automatic mask generation, foundation models, drone imagery, multi-temporal imagery, error analysis}
+
+\maketitle
+
+\section{Introduction}
+
+Maps of individual tree crowns are used to estimate tree growth and biomass, for forest inventories and for species mapping~\cite{ke2011review}. Drone images now show individual crowns clearly even in dense forests, at a resolution of a few centimeters and at low cost. Outlining every crown by hand, however, is slow and needs trained interpreters. Automatic methods range from region growing and watershed segmentation~\cite{ke2011review} to neural networks such as U-Net~\cite{freudenberg2022} and Mask R-CNN~\cite{he2017maskrcnn,braga2020,ball2023}, which learn the appearance of crowns from labeled examples.
+
+Segmentation foundation models offer another route. The Segment Anything Model (SAM)~\cite{kirillov2023sam} and SAM~2~\cite{ravi2024sam2} are trained on very large image collections and return an object mask for a point or a box. They can be adapted to a new domain with little labeled data, often by fine-tuning only the small mask decoder. Without any input from a user, SAM can also segment a whole image in its \emph{automatic mode}: it places a regular grid of points over the image, predicts a mask for each point, and keeps the confident, non-overlapping masks. In dense forests, the automatic mode performs poorly without adaptation~\cite{teng2025balsam}.
+
+In a closed canopy, two kinds of error matter. A crown can be \emph{missed}: no prediction covers most of it, because it is barely covered or because it is cut into pieces. Or two neighboring crowns can be \emph{merged} into one prediction that covers both. The two errors affect tree counts and crown shapes differently, but a single score such as F1 shows only their net result. When a pipeline is changed, it can fix some errors and introduce others, and F1 alone cannot show which.
+
+We therefore ask: \emph{which errors in automatic crown delineation with SAM can be recovered by denser prompts or by adding an image from a later date, and which persist?} We work with SAM~2.1, keep its image encoder fixed and fine-tune only its mask decoder, once, on crowns from other parts of the site. The two changes act on different parts of this pipeline. A denser point grid changes where the model is asked for a crown. With the default grid, many crowns received no outline of their own, which suggested placing more points; it is less clear whether more points help when the model draws one outline around two neighbors. A second image of the same forest, taken a few weeks later, changes what the model sees. In autumn, broadleaf and conifer crowns, and different broadleaf species, change color at different times~\cite{cloutier2023}, so neighbors that look alike on one date may differ on the next.
+
+Each change is tested as a controlled experiment. For the point spacing, the trained decoder, the thresholds and the evaluation stay the same and only the grid changes. For the second date, the thresholds and the evaluation stay the same, but the decoder is trained again together with a fusion block, and compared with a decoder of the same size trained without the second image. In both cases we follow every pair of touching crowns before and after the change. Our contributions are:
+\begin{itemize}
+  \item a pair-level evaluation, building on reference-area overlap rules from earlier studies~\cite{naveed2019,wang2025canopy}, that classifies each pair of touching crowns as \emph{separated}, \emph{merged} or \emph{missed}, splits missed pairs into \emph{under-covered} and \emph{fragmented} crowns, and follows the same pairs across settings;
+  \item a measurement, on 33 held-out drone tiles, of what a denser point grid recovers in SAM~2.1's automatic mode: mostly under-covered crowns, some fragmented crowns and few merges;
+  \item a Temporal Affinity block that fuses an image from a later date into SAM's features, checked against a decoder of the same size trained without the second image; it recovers fragmented crowns more often than under-covered ones, the reverse of the denser grid;
+  \item evidence that merges between neighbors of the same species persist under both changes.
+\end{itemize}
+
+\section{Related work}
+\label{sec:related}
+
+\subsection{Individual tree crown delineation}
+
+Early methods found tree tops as local maxima and grew crown boundaries by region growing or watershed segmentation~\cite{ke2011review}; they work in open stands but must be tuned for each site. Deep learning has largely replaced them. Weinstein et al.~\cite{weinstein2019} trained a RetinaNet detector on RGB imagery from many sites in the USA, and Braga et al.~\cite{braga2020} and Ball et al.~\cite{ball2023} used Mask R-CNN~\cite{he2017maskrcnn} to predict crown polygons in tropical forests. Freudenberg et al.~\cite{freudenberg2022} trained a U-Net to predict tree cover, crown outlines and a distance transform, and found that crowns smaller than 10\,m$^2$ were often missed and that homogeneous closed canopies could not be separated, even by human interpreters. Pre-trained models can also be applied to new areas as they are: DeepForest~\cite{weinstein2020deepforest} provides a pre-trained RGB tree detector, and OAM-TCD~\cite{veitch2024oamtcd} provides more than 280{,}000 delineated trees and groups of trees from 10\,cm aerial imagery, with trained models.
+
+\subsection{Segment Anything for tree crowns}
+
+SAM~\cite{kirillov2023sam} consists of a large image encoder, a prompt encoder and a light mask decoder; SAM~2~\cite{ravi2024sam2} replaces the encoder with a hierarchical vision transformer and keeps the same prompt interface for single images. Osco et al.~\cite{osco2023sam} showed that SAM segments many remote sensing objects from point and box prompts, with results that vary strongly by object type. Studies on tree crowns have used SAM in three ways.
+
+\emph{Automatic mode, without training.} Teng et al.~\cite{teng2025assess} applied SAM's automatic mode to drone imagery of Quebec plantations and obtained a mean IoU of about 35, against about 80 for a Mask R-CNN trained on the same data; they observed that it ``fails to separate touching crowns into separate masks.'' Teng et al.~\cite{teng2025balsam} reported a similarly low mean IoU of 35.7 on the Quebec Trees site that we use, and compared grids of 10 and 100 points per side. Chen et al.~\cite{chen2025zeroshot} found that the automatic mode of SAM~2 captured small trees but over-segmented crowns.
+
+\emph{SAM prompted by another model.} Several pipelines prompt SAM with boxes or points from a crown detector or from elevation data. Shi et al.~\cite{shi2026annotationfree} combined DeepForest boxes, SAM and unsupervised clustering into an annotation-free pipeline, and noted that tightly overlapping crowns may still be merged into one polygon. SelvaMask~\cite{duguay2026selvamask} uses a forest-specific detector to prompt foundation models in dense tropical forests.
+
+\emph{SAM adapted with labels.} BalSAM~\cite{teng2025balsam} adds a digital surface model to SAM and is trained on labeled crowns, and prompter networks~\cite{teng2025assess} learn to generate prompts for a frozen SAM. These methods score much higher than the automatic mode, but need elevation data, a second model or labeled training data.
+
+\subsection{Multi-date imagery}
+
+Crowns of different species are easier to tell apart at some times of the year than at others. On the Quebec Trees site, Cloutier et al.~\cite{cloutier2023} found that autumn imagery, when broadleaf species change color at different times, gave the best species segmentation. Lin et al.~\cite{lin2026} trained crown instance segmentation on drone images from three dates of a subtropical urban forest; joint training on two complementary dates improved accuracy, whereas adding a third date did not. We are not aware of a study that fuses two dates inside SAM, or that uses the change between dates to separate neighboring crowns.
+
+Our study combines the automatic mode with a decoder adapted once with labels. Earlier studies reported that the automatic mode merges touching crowns~\cite{teng2025assess} or over-segments them~\cite{chen2025zeroshot}, and earlier evaluations reported error types for one setting at a time~\cite{naveed2019,wang2025canopy,battison2024}. We follow the same pairs across two controlled changes and measure which errors each change recovers and which remain.
+
+\section{Data}
+\label{sec:data}
+
+\subsection{Imagery and tiles}
+
+The Quebec Trees dataset~\cite{cloutier2023,cloutier2023data} contains drone RGB images of a temperate mixed forest in southern Quebec from seven dates in 2021, with about 23{,}000 labeled crowns of 14 classes. We used two dates. The main date is 2 September, on which the reference polygons were drawn and which gave the best species segmentation in the original study~\cite{cloutier2023}. The second date is 28 September, when many broadleaf crowns had started to change color while conifers had not. The 2 September polygons are used for both dates, as in the dataset; the 28 September orthomosaic is offset from them by a median of 3 to 5\,cm per zone (phase correlation), small compared with the 0.8\,m cells in which the dates are fused. The images were taken with a DJI Phantom~4 RTK at a ground sampling distance of about 2\,cm~\cite{cloutier2023}. We resampled them to 5\,cm and cut them into tiles of $1024\times1024$ pixels ($51.2\times51.2$\,m), the input size of the SAM~2.1 encoder.
+
+The site is divided into three zones. Zones~1 and~2 were used for training and validation, and zone~3 was kept as a spatially separate test set (Table~\ref{tab:data}). The test tiles were used only once, after all settings had been fixed. All results are from the test tiles unless marked as validation.
+
+\begin{table}[t]
+\centering
+\caption{Data used in this study (tiles of $51.2\times51.2$\,m at 5\,cm).}
+\label{tab:data}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+ & Training & Validation & Test \\
+\midrule
+Zones & 1, 2 & 1, 2 & 3 \\
+Tiles & 152 & 16 & 33 \\
+Labeled crowns in zones & \multicolumn{2}{c}{18{,}288} & 4{,}645 \\
+Dates (2021) & \multicolumn{3}{c}{2 Sep (main) and 28 Sep} \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{lr}
+\multicolumn{2}{l}{\emph{Evaluation units (test tiles only)}} \\
+\toprule
+Reference crowns (not on tile edge) & 4{,}052 \\
+Touching pairs, total & 5{,}935 \\
+\quad same species & 2{,}173 (36.6\%) \\
+\quad different species & 3{,}762 (63.4\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reference crowns and touching pairs}
+
+The reference crowns are the dataset's polygons, rasterized to the tiles. Only crowns that could be identified in the field and clearly delineated were labeled~\cite{cloutier2023}, so parts of each tile are unlabeled, and we score predictions only against labeled crowns (Section~\ref{sec:eval}). Zone~3 contains 4{,}645 labeled crowns with a median area of 5.6\,m$^2$; a quarter are smaller than 3.1\,m$^2$. The most frequent classes are red maple (\emph{Acer rubrum}, 26\%), balsam fir (\emph{Abies balsamea}, 21\%) and paper birch (\emph{Betula papyrifera}, 21\%), followed by eastern white cedar (\emph{Thuja occidentalis}), striped maple (\emph{Acer pensylvanicum}), spruce (\emph{Picea} spp.) and sugar maple (\emph{Acer saccharum}). Dead trees form a separate class.
+
+Two reference crowns form a \emph{touching pair} if their polygons share a boundary in the dataset's polygon layer; 85\% of these pairs are also directly adjacent in the 5\,cm raster, and the others are a few pixels apart there. We excluded crowns that touch the tile edge, because the tile cuts them, and pairs in which a crown has no species label. The test tiles then contain 4{,}052 crowns and 5{,}935 touching pairs, of which 2{,}173 (36.6\%) are pairs of the same species. Each pair is described by the area of its smaller crown, which is usually the one that is missed. The pair list is released with our code.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Model and fine-tuning}
+
+We used SAM~2.1 with the Hiera base-plus image encoder~\cite{ravi2024sam2}, which turns a $1024\times1024$ image into a $64\times64$ feature map with 256 channels, plus two finer feature maps that the decoder uses for mask boundaries. The image and prompt encoders were frozen, and the image features of every tile and date were computed and stored once. Only the mask decoder (4.2 million parameters) was trained, together with a small fusion block when two dates were used.
+
+The original SAM~2.1 decoder tends to outline groups of crowns or whole patches of canopy, so we fine-tuned it to return one crown for one point. Each training step took 16 labeled crowns from one training tile. For each crown, we drew one point at random from its inner part (the pixels at least half the maximum distance from the crown edge), with a new point each time the crown was used, and the decoder predicted one mask. The loss was
+\begin{equation}
+  L = 20\,L_{\mathrm{focal}} + L_{\mathrm{Dice}} + \big(\widehat{\mathrm{IoU}} - \mathrm{IoU}\big)^2,
+\end{equation}
+the loss used to train the original SAM~\cite{kirillov2023sam}. The focal loss concentrates on hard pixels, mostly at crown edges; the Dice loss makes small crowns count as much as large ones; and the last term trains the decoder's predicted IoU, $\widehat{\mathrm{IoU}}$, which the automatic mode uses to rank and filter masks. We trained for 15 epochs with AdamW (learning rate $10^{-4}$, weight decay $10^{-4}$, one-cycle schedule), kept the epoch with the best boundary score on the validation tiles, and repeated training three times with different random seeds.
+
+\subsection{Automatic mode}
+\label{sec:prompts}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_pipeline.pdf}
+\caption{The automatic pipeline on a 17\,m crop of test tile r02\_c03 (1.6\,m grid). The denser grid changes step~1; the second date changes the image features read in step~2 (Fig.~\ref{fig:taf}).}
+\label{fig:pipeline}
+\end{figure*}
+
+In the automatic mode, the model receives no input and has to find the crowns itself. We followed SAM~\cite{kirillov2023sam} in four steps (Fig.~\ref{fig:pipeline}):
+\begin{enumerate}
+  \item \emph{Point grid.} Points were placed on a regular grid with a spacing of 32 pixels (1.6\,m, $32\times32=1{,}024$ points per tile, SAM's default density) or 16 pixels (0.8\,m, $63\times63=3{,}969$ points). The fine grid contains every point of the coarse grid.
+  \item \emph{Mask prediction.} For each point, the decoder returned one candidate mask, a predicted IoU and a stability score, the IoU between the masks obtained by thresholding the mask logits at $+1$ and $-1$~\cite{kirillov2023sam}.
+  \item \emph{Filtering.} We kept candidates with a predicted IoU of at least 0.5, a stability score of at least 0.7 and an area of at least 0.56\,m$^2$ (a quarter of the 10th percentile of training crown areas). These thresholds are lower than SAM's defaults because the fine-tuned decoder produces softer masks, and they were fixed before testing.
+  \item \emph{Combining.} We added the remaining candidates to the output one by one, in order of predicted IoU; each pixel belongs to the first candidate that covers it, and a candidate was accepted only if at least half of its pixels, and at least 0.56\,m$^2$, were still free. This also removes the many duplicates from points that fall in the same crown. SAM's own mask generator instead removes duplicates by non-maximum suppression of mask boxes and can return overlapping masks~\cite{kirillov2023sam,ravi2024sam2}; we combine masks so that every pixel belongs to at most one crown.
+\end{enumerate}
+The two spacings use the same encoder, decoder weights, image and thresholds, so any difference between them is caused by the spacing. As a baseline, we ran the pretrained, not fine-tuned decoder through the same pipeline at 1.6\,m, with its three candidate masks per point and SAM's default thresholds (0.7 predicted IoU, 0.9 stability). We call this the \emph{plain pipeline} and the fine-tuned version the \emph{adapted pipeline}. Because the masks per point and the thresholds also differ, the comparison shows the change of the whole pipeline, not of fine-tuning alone.
+
+\subsection{Second-date fusion}
+\label{sec:fusion}
+
+The second date is fused on the $64\times64$ feature map (one cell = 0.8\,m); the two finer maps come from the main date only. The fused map replaces the main-date map, so the decoder, the point grid and the rest of the pipeline are unchanged. Let $e_1$ and $e_2$ be the feature maps of the main and the second date.
+
+\emph{Temporal Affinity} (Fig.~\ref{fig:taf}) is our proposed block. Two touching crowns of different species may look alike on one date but change differently between dates. The block therefore describes each cell by its change $e_2-e_1$, projected to 64 channels and normalized, and compares it by cosine similarity with the change of its 16 neighbors one and two cells away (0.8 and 1.6\,m). The 16 similarity maps are high where neighboring cells changed in the same way, as expected inside one crown, and low across a border between crowns that changed differently. They are joined to $e_1$ and $e_2$ and mixed by a $1\times1$ convolution whose output is added to $e_1$; this last layer starts at zero, so the block starts from the main date alone. The block has 156{,}000 parameters, 4\% of the decoder.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_temporal_affinity.pdf}
+\caption{Temporal Affinity block. It compares how each 0.8\,m cell and its 16 neighbors (inset) changed between the two dates, and adds the result to the 2~September features ($e_1$).}
+\label{fig:taf}
+\end{figure*}
+
+A gain could come from the second image or from the extra parameters. The main control is therefore the same block, trained in the same way with the main date in both inputs (\emph{duplicate-date control}). Two further controls change only the input of the trained two-date decoder at test time: a copy of the main date (\emph{copy test}) or the second date of another tile (\emph{other-tile test}). The supplement compares simpler fusion blocks (Section~\ref{sec:s-blocks}), box and point prompts (Section~\ref{sec:s-prompts}), and a later second date and a finer feature map (Section~\ref{sec:s-dates}).
+
+\subsection{Evaluation}
+\label{sec:eval}
+
+Predictions were compared with the reference at 10\,cm resolution: mask logits were bilinearly upsampled to $512\times512$ pixels and thresholded at zero, and reference crowns were taken from every second pixel of the 5\,cm raster.
+
+\emph{Pair outcomes.} For each reference crown, its \emph{own outline} is the predicted crown that covers the largest share of it, if that share is at least 50\%. Because predicted crowns do not overlap, at most one can cover more than half of a crown; an exact tie at half did not occur. A touching pair is \emph{separated} if both crowns have an own outline and these are different predicted crowns, \emph{merged} if both have the same own outline, and \emph{missed} if at least one crown has none (Fig.~\ref{fig:outcomes}). If one predicted crown is the own outline of three or more crowns, every touching pair inside the group counts as merged. A missed crown is \emph{under-covered} if all predicted crowns together cover less than half of it, and \emph{fragmented} otherwise: it is covered, but only by pieces that each cover less than half. A missed pair counts as under-covered if one of its crowns is, and as fragmented otherwise. These types describe the final masks, not their causes.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_outcomes.pdf}
+\caption{How a touching pair is classified. Top: the four outcomes for reference crowns A and B (dashed) and predicted crowns P1--P4. Bottom: the decision steps.}
+\label{fig:outcomes}
+\end{figure*}
+
+\emph{Why coverage, not IoU.} A predicted crown that spans two trees covers most of each tree but has a low IoU with both, because it is much larger than either. With an IoU rule, such a merge looks like two missed trees (Fig.~\ref{fig:ivc}): among the 375 pairs merged at 1.6\,m in one training run, the IoU rule missed both trees in 54\% and the smaller tree in the rest, and never reported the merge. The coverage rule follows earlier studies. Naveed et al.~\cite{naveed2019} counted a reference crown as matched when more than half of it overlapped one segment, and Wang et al.~\cite{wang2025canopy} called a segment a merge when it covered more than half of each of two reference crowns, which is essentially our rule; Battison et al.~\cite{battison2024} reported correctly segmented, over-segmented and omitted crowns alongside an IoU-based F1. The rule does not penalize a predicted crown that extends well beyond its reference crown, so we also report crown-level scores. With thresholds of 40\% and 60\% instead of 50\%, the absolute numbers change but the main findings hold (Table~\ref{tab:sensitivity}): at every threshold, the denser grid raised separation by 8 to 9 points, recovered missed pairs far more often than merged pairs, and slightly increased merges. At 40\%, fewer than 1\% of crowns had two qualifying predicted crowns, and the one with the larger overlap was used.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_iou_vs_coverage.pdf}
+\caption{A real merge (test tile r02\_c00, 1.6\,m grid). The coverage rule reports the pair as merged; the IoU rule reports two missed crowns, because P is much larger than either crown.}
+\label{fig:ivc}
+\end{figure*}
+
+\emph{Following pairs through a change.} We compared each pair's outcome before and after a change: at 1.6 and 0.8\,m with the same trained decoder, and with the one-date and two-date decoders of the same seed at the same spacing. The two comparisons use separate sets of three training runs (sets A and B). Counts are summed over the three runs, so each pair is counted three times. Confidence intervals (CIs) come from a bootstrap over test tiles, which allows for pairs in the same tile, or sharing a crown, not being independent. The same resampled tiles were used for all runs and for both settings of a comparison, so differences are paired. For differences between groups of pairs, such as same- and different-species pairs, we also resampled blocks of $2\times2$ neighboring tiles to allow for spatial correlation; this gave similar intervals. Differences are given in percentage points.
+
+\emph{Crown-level scores.} These judge each crown on its own. A predicted crown was counted only if it does not touch the tile edge and at least half of it lies on labeled crowns, so that crowns in unlabeled areas are not counted as false positives. Predicted and reference crowns were matched one to one by maximizing their total IoU, and a match with an IoU above 0.5 was a true positive (TP); unmatched predictions are false positives (FP) and unmatched reference crowns false negatives (FN). We report precision $\mathrm{P}=\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$, recall $\mathrm{R}=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$, $\mathrm{F1}=2\mathrm{PR}/(\mathrm{P}+\mathrm{R})$, and the mean IoU of matched crowns.
+
+\subsection{Implementation}
+
+All experiments ran with PyTorch and the Ultralytics implementation of SAM~2.1 on laptops with one consumer GPU. With stored image features, fine-tuning took about 80 minutes per run, and the automatic mode on the 33 test tiles took about 3 minutes at 1.6\,m and 12--13 minutes at 0.8\,m, including scoring.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Baseline}
+
+The plain pipeline separated only 4.8\% of the touching pairs and merged 92.6\% (Table~\ref{tab:overall}). It produced only 276 crowns on the 33 test tiles, most covering several reference crowns or a whole patch of canopy. The adapted pipeline separated 73.0\% at the same 1.6\,m spacing. Of the pairs that the plain pipeline merged, it separated 72.8\% and left 20.7\% missed (Table~\ref{tab:finetune}), and almost all of its remaining merges (1{,}065 of 1{,}074) had already been merged by the plain pipeline. It resolved fewer of these merges between crowns of the same species (65.5\%) than between different species (77.1\%), so same-species merges were already the hardest case before either change.
+
+\begin{table*}[t]
+\centering
+\caption{Results on the 33 test tiles in automatic mode. Adapted pipeline: mean (standard deviation) of three training runs; set~A was used for the spacing comparison and set~B for the date comparison.}
+\label{tab:overall}
+\setlength{\tabcolsep}{3pt}
+\small
+\begin{tabular}{lccc|cccc}
+\toprule
+ & Plain SAM~2.1 & \multicolumn{2}{c|}{Set A: adapted, one date} & \multicolumn{2}{c}{Set B: adapted, one date} & \multicolumn{2}{c}{Set B: adapted, two dates} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Point spacing & 1.6\,m & 1.6\,m & 0.8\,m & 1.6\,m & 0.8\,m & 1.6\,m & 0.8\,m \\
+\midrule
+Separated pairs (\%) & 4.8 & 73.0 (0.3) & 81.7 (0.6) & 72.8 (0.6) & 81.4 (0.6) & 76.3 (0.5) & \textbf{83.6} (0.6) \\
+Merged pairs (\%) & 92.6 & \textbf{6.0} (0.4) & 7.1 (0.3) & 6.1 (0.7) & 7.1 (0.6) & 6.4 (0.0) & 7.2 (0.3) \\
+Missed pairs (\%) & 2.6 & 21.0 (0.5) & 11.2 (0.9) & 21.1 (1.2) & 11.5 (1.1) & 17.3 (0.5) & \textbf{9.2} (0.7) \\
+\midrule
+Precision & 0.819 & 0.685 (0.008) & 0.647 (0.009) & 0.689 (0.033) & 0.653 (0.031) & 0.727 (0.013) & 0.687 (0.019) \\
+Recall & 0.056 & 0.715 (0.006) & 0.758 (0.002) & 0.716 (0.006) & 0.758 (0.010) & 0.728 (0.002) & 0.766 (0.002) \\
+F1 & 0.104 & 0.700 (0.006) & 0.698 (0.005) & 0.701 (0.014) & 0.701 (0.014) & \textbf{0.728} (0.005) & 0.724 (0.010) \\
+Mean IoU of matches & 0.756 & 0.743 (0.003) & 0.745 (0.002) & 0.742 (0.005) & 0.743 (0.004) & 0.748 (0.002) & 0.749 (0.002) \\
+\midrule
+Predicted crowns & 276 & 4{,}231 & 4{,}749 & 4{,}220 & 4{,}715 & 4{,}057 & 4{,}518 \\
+\quad correct (TP) & 226 & 2{,}898 & 3{,}073 & 2{,}900 & 3{,}072 & 2{,}950 & 3{,}103 \\
+\quad wrong (FP) & 50 & 1{,}333 & 1{,}676 & 1{,}320 & 1{,}643 & 1{,}107 & 1{,}415 \\
+Missed reference crowns (FN) & 3{,}826 & 1{,}154 & 979 & 1{,}152 & 980 & 1{,}102 & 949 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Outcome at 1.6\,m in the adapted pipeline (set~A), by the outcome in the plain pipeline (\% of pairs in each row).}
+\label{tab:finetune}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrccc}
+\toprule
+ & & \multicolumn{3}{c}{Adapted pipeline (\%)} \\
+\cmidrule(lr){3-5}
+Plain pipeline & $n$ & Separated & Merged & Missed \\
+\midrule
+Merged & 5{,}493 & \textbf{72.8} & 6.5 & 20.7 \\
+Missed & 156 & 64.1 & 1.9 & 34.0 \\
+Separated & 286 & 81.0 & 0.0 & 19.0 \\
+\bottomrule
+\end{tabular}
+\end{table} All further comparisons start from the adapted pipeline.
+
+\subsection{Denser prompts}
+\label{sec:density}
+
+\emph{Overall change.} Halving the spacing to 0.8\,m raised the share of separated pairs from 73.0\% to 81.7\% (+8.7 points, 95\% CI 6.7--10.6). Missed pairs fell from 21.0\% to 11.2\%, while merged pairs rose slightly, from 6.0\% to 7.1\% (+1.0, CI 0.7--1.4). The three training runs differed by less than one point, and separation rose on 29 of the 32 tiles with touching pairs (median gain 7.9 points). Crown-level F1 did not change (0.700 and 0.698). The denser grid delineated 175 more crowns correctly, which raised recall from 0.715 to 0.758, but it also drew 343 more wrong crowns (fragments, crowns that were too large, new merges), which lowered precision from 0.685 to 0.647. The mean IoU of matched crowns stayed at 0.74.
+
+\emph{Errors recovered.} The effect depended strongly on the type of error (Fig.~\ref{fig:recovery}, Table~\ref{tab:changes}). Of the pairs with an under-covered crown, 70.0\% became separated, against 37.4\% of the pairs with a fragmented crown (difference 32.6 points, CI 26.3--38.5) and 7.6\% of the merged pairs (CI 6.1--9.0). Over all missed pairs, 54.4\% became separated (CI 48.4--59.3), 46.7 points more than merged pairs (CI 40.7--51.9). The position of the grid points explains part of this. At 1.6\,m, 52\% of the under-covered crowns contained no grid point at all; for the others, the masks predicted from their points were filtered out or lost while combining. At 0.8\,m, these crowns contained a median of three points, and most received an outline. \emph{Crown size.} The two kinds of missed crowns differ in size (Fig.~\ref{fig:size}). Among the missed pairs at 1.6\,m, pairs whose smaller crown was below 3\,m$^2$ usually had an under-covered crown (1{,}501 of 1{,}882), whereas pairs above 6\,m$^2$ usually had a fragmented crown (853 of 918). The denser grid therefore recovered about two thirds of the missed pairs below 4\,m$^2$ but only about a third of those above 6\,m$^2$. Merged pairs were resolved somewhat more often when the crowns were small (9--10\% below 4\,m$^2$) than when they were large (2.4\% above 10\,m$^2$), but the rate stayed low in every size class. Small crowns gained the most overall: for pairs whose smaller crown was below 2\,m$^2$, separation rose from 51.3\% to 72.2\%, against 77.8\% to 81.4\% above 10\,m$^2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_recovery.pdf}
+\caption{Share of the pairs with each error that became separated after each change.}
+\label{fig:recovery}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/fig_size.pdf}
+\caption{Share of the missed and merged pairs at 1.6\,m that became separated at 0.8\,m, by the area of the smaller crown (set~A). Small numbers: pairs in each size class.}
+\label{fig:size}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{What happened to each pair after each change, by its outcome before the change (\% of pairs; rows sum to 100). Denser grid: 1.6\,m $\to$ 0.8\,m (set~A); second date: at the 1.6\,m grid (set~B). $n$: pairs before the change, summed over three training runs.}
+\label{tab:changes}
+\setlength{\tabcolsep}{1.8pt}
+\footnotesize
+\begin{tabular}{lrccc|rccc}
+\toprule
+ & \multicolumn{4}{c|}{Denser grid} & \multicolumn{4}{c}{Second date} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+State before & $n$ & Sep. & Mrg. & Miss. & $n$ & Sep. & Mrg. & Miss. \\
+\midrule
+Missed, insuff.\ coverage & 1{,}947 & \textbf{70.0} & 4.0 & 26.1 & 2{,}009 & 34.9 & 4.2 & 60.9 \\
+Missed, fragmented & 1{,}788 & 37.4 & 2.6 & 60.1 & 1{,}743 & \textbf{44.3} & 3.5 & 52.2 \\
+Merged & 1{,}074 & 7.6 & 90.1 & 2.2 & 1{,}089 & 14.4 & 76.2 & 9.4 \\
+Separated & 12{,}996 & 95.7 & 1.3 & 3.0 & 12{,}964 & 92.2 & 1.3 & 6.5 \\
+\midrule
+\multicolumn{9}{l}{\emph{Share that became separated, by pair type}} \\
+ & \multicolumn{2}{c}{Missed} & \multicolumn{2}{c|}{Merged} & \multicolumn{2}{c}{Missed} & \multicolumn{2}{c}{Merged} \\
+Same species & \multicolumn{2}{c}{53.0} & \multicolumn{2}{c|}{6.2} & \multicolumn{2}{c}{34.5} & \multicolumn{2}{c}{9.2} \\
+Different species & \multicolumn{2}{c}{55.2} & \multicolumn{2}{c|}{11.3} & \multicolumn{2}{c}{42.4} & \multicolumn{2}{c}{26.9} \\
+Small ($<3.0$\,m$^2$) & \multicolumn{2}{c}{65.2} & \multicolumn{2}{c|}{10.0} & \multicolumn{2}{c}{33.8} & \multicolumn{2}{c}{11.2} \\
+Large ($>5.9$\,m$^2$) & \multicolumn{2}{c}{33.8} & \multicolumn{2}{c|}{3.2} & \multicolumn{2}{c}{46.9} & \multicolumn{2}{c}{14.1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Errors that persisted.} Merges persisted even when the grid was no longer the limitation: at 0.8\,m, both crowns contained at least one point in 99.2\% of the pairs that had been merged at 1.6\,m (77.3\% at 1.6\,m), yet 90.1\% stayed merged. Most fragmented pairs also stayed missed (60.1\%), and at 0.8\,m, 85\% of the missed pairs (1{,}687 of 1{,}993) involved a fragmented crown. The denser grid also introduced errors: of the pairs separated at 1.6\,m, 3.0\% became missed and 1.3\% merged. Summed over the three runs, 293 pairs became merged (170 that had been separated and 123 that had been missed), while 82 merged pairs became separated and 24 became missed.
+
+Fig.~\ref{fig:cases} shows one example of each pattern. In the first row, the smaller crown is under-covered at 1.6\,m and receives its own mask once more points fall inside it. In the second, two red maples are covered by the same three partial masks at both spacings. In the third, two other red maples are covered by one mask at both spacings, although each contains several points at 0.8\,m. In the fourth, a paper birch and a sugar maple are separated at 1.6\,m but merged at 0.8\,m: every additional point adds a candidate mask, and a candidate that is too large but has a high predicted IoU can be kept while combining.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_cases.pdf}
+\caption{Four example pairs from one training run. Dashed white: reference crowns; orange: one mask covering both crowns; dots: grid points.}
+\label{fig:cases}
+\end{figure}
+
+\subsection{A second image date}
+\label{sec:seconddate}
+
+\emph{Overall change.} With the Temporal Affinity block, separation rose from 72.8\% to 76.3\% at 1.6\,m (+3.5 points, CI 2.3--4.9) and from 81.4\% to 83.6\% at 0.8\,m (+2.2, CI 1.2--3.2; Fig.~\ref{fig:controls}). The duplicate-date control, with the same parameters but no second image, separated 74.2\% and 81.8\%. The extra parameters therefore account for 1.4 of the 3.5 points at 1.6\,m and 0.4 of the 2.2 points at 0.8\,m, and the real second image added 2.1 points (CI 0.9--3.5) and 1.8 points (CI 0.7--3.0) beyond them. The test-time controls point the same way: with a copy of the main date, the trained decoder separated 74.6\% and 80.4\% of the pairs, and with another tile's second date 70.1\% and 78.6\%, less than the one-date decoder. Unlike the denser grid, the second date raised crown-level F1, from 0.701 to 0.728 at 1.6\,m (CI of the difference 0.018--0.036) and to 0.724 at 0.8\,m, because the two-date decoder drew fewer wrong crowns (1{,}107 against 1{,}320 at 1.6\,m) while finding more correct ones (2{,}950 against 2{,}900). The other learned fusion blocks gained less at 1.6\,m (+1.8 to +2.5 points; Temporal Affinity minus join +1.2, CI 0.3--2.1), and averaging the two dates' features gained only +0.3 (supplementary Table~\ref{tab:s2}); with box and point prompts the second date changed the borders between neighbors only a little (Section~\ref{sec:s-prompts}), and a later date near peak autumn color helped less than 28 September (Section~\ref{sec:s-dates}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_second_date_controls.pdf}
+\caption{Separated pairs with one date (dashed line), with the real second date, with the duplicate-date control, and with the two test-time controls (set~B).}
+\label{fig:controls}
+\end{figure}
+
+\emph{Errors recovered.} The second date recovered a different mix of errors than the denser grid. At 1.6\,m, it separated 44.3\% of the fragmented pairs and 34.9\% of the under-covered pairs (difference 9.3 points, CI 3.0--15.2; Fig.~\ref{fig:recovery}, Table~\ref{tab:changes}), the reverse of the denser grid's order, and recovered missed pairs with large crowns more often than those with small crowns (46.9\% against 33.8\%). It also separated 14.4\% of the merged pairs, about twice the share for the denser grid. Missed pairs fell for both pair types, from 20.1\% to 16.6\% of the different-species pairs and from 22.8\% to 18.5\% of the same-species pairs, so separation rose by 4.1 points (CI 2.6--5.7) between different species and by 2.5 points (CI 1.2--4.0) within a species.
+
+\emph{Errors that persisted.} Of the pairs separated with one date, 6.5\% became missed and 1.3\% merged with two dates. Merges did not fall overall (6.1\% to 6.4\%): the second date separated some merges and created new ones, mostly between crowns of the same species (Section~\ref{sec:neither}).
+
+\subsection{Same-species merges}
+\label{sec:neither}
+
+Merges responded less to either change than missed crowns did, and merges between neighbors of the same species least of all. Same-species pairs make up 36.6\% of all touching pairs but 71\% of the merged pairs at 1.6\,m. The denser grid separated 6.2\% of the same-species merges and 11.3\% of the different-species merges (difference 5.1 points, CI 0.8--9.4 over tiles and 2.8--8.6 over $2\times2$-tile blocks); for missed pairs, species made no clear difference (53.0\% vs.\ 55.2\%; difference 2.3 points, CI $-0.9$ to 5.0). Of the 293 new merges created by the denser grid, 62\% were between crowns of the same species. The second date separated 9.2\% of the same-species merges and 26.9\% of the different-species merges, but the overall merge rate rose from 11.7\% to 13.6\% within a species while it fell from 2.9\% to 2.3\% between species.
+
+Table~\ref{tab:species} breaks the results down by species combination. Pairs of different species were rarely merged (2.4--4.0\% at 1.6\,m), whereas same-species pairs were merged two to nine times as often, from 8.8\% for red maple to 19.0\% for eastern white cedar (22.0\% for the 85 sugar maple pairs, not shown). For every frequent species, the merge rate was slightly higher at 0.8\,m than at 1.6\,m. A small group of pairs stayed merged in every setting: about 5\% of all touching pairs were merged at both spacings, 72\% of them same-species pairs, and in set~B, 76\% of the pairs merged at both spacings stayed merged at both spacings with the second date.
+
+\begin{table}[t]
+\centering
+\caption{Results by species combination (combinations with at least 100 pairs; set~A; \%). Became separated: share of the missed or merged pairs at 1.6\,m that were separated at 0.8\,m.}
+\label{tab:species}
+\setlength{\tabcolsep}{1.6pt}
+\small
+\begin{tabular}{lrcccccc}
+\toprule
+ & & \multicolumn{2}{c}{Separated} & \multicolumn{2}{c}{Merged} & \multicolumn{2}{c}{Became sep.} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Pair & $n$ & 1.6\,m & 0.8\,m & 1.6\,m & 0.8\,m & missed & merged \\
+\midrule
+Broadleaf--conifer & 1{,}720 & 76.6 & 86.4 & 2.4 & 3.3 & 58.5 & 10.3 \\
+Broadleaf--broadleaf$^{*}$ & 1{,}399 & 78.4 & 83.9 & 3.3 & 3.9 & 43.8 & 10.8 \\
+Conifer--conifer$^{*}$ & 339 & 75.0 & 87.2 & 4.0 & 4.7 & 62.9 & 14.6 \\
+\midrule
+Red maple & 672 & 62.3 & 73.9 & 8.8 & 10.5 & 53.0 & 10.1 \\
+Paper birch & 551 & 78.8 & 79.6 & 11.2 & 13.4 & 47.9 & 3.8 \\
+Balsam fir & 414 & 56.2 & 70.9 & 13.9 & 14.7 & 55.3 & 6.9 \\
+Eastern white cedar & 161 & 66.3 & 72.3 & 19.0 & 22.4 & 59.2 & 3.3 \\
+Striped maple & 121 & 62.8 & 73.0 & 12.1 & 14.0 & 60.4 & 6.8 \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^{*}$Different species of the same group.}
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Effect of the own-outline threshold (set~A). Became separated: share of the missed or merged pairs at 1.6\,m that were separated at 0.8\,m.}
+\label{tab:sensitivity}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{ccccccc}
+\toprule
+ & \multicolumn{2}{c}{Separated (\%)} & \multicolumn{2}{c}{Merged (\%)} & \multicolumn{2}{c}{Became sep.\ (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Threshold & 1.6\,m & 0.8\,m & 1.6\,m & 0.8\,m & missed & merged \\
+\midrule
+40\% & 79.3 & 87.5 & 6.5 & 7.4 & 68.5 & 10.4 \\
+50\% & 73.0 & 81.7 & 6.0 & 7.1 & 54.4 & 7.6 \\
+60\% & 63.8 & 71.9 & 5.3 & 6.5 & 37.5 & 6.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Denser prompts and a second image date improved crown delineation in different ways. Denser prompts mostly recovered under-covered crowns; at the coarse spacing, the second date more often recovered fragmented crowns. Both changes raised the share of separated pairs, but neither reduced the share of same-species merges. Following individual pairs is what shows this: a change can recover some errors while introducing new ones of the same type, and F1 can stay flat while separation rises by almost nine points.
+
+\subsection{Denser prompts: coverage, not separation}
+
+The denser grid mostly solves a \emph{coverage} problem. At 1.6\,m, about half of the under-covered crowns contained no grid point, so the model was never asked for them; more points give most of these crowns an outline of their own. This mainly helps small crowns, which earlier work also found hard to detect~\cite{freudenberg2022}.
+
+Merges are a different problem. When two neighbors were merged at 1.6\,m, the denser grid usually placed points inside each of them, as in the third row of Fig.~\ref{fig:cases}, yet the output still contained one mask covering both. More points let the pipeline find more crowns, but they do not change how it decides where one crown ends and the next begins. Our final masks cannot show whether the decoder never proposed separate masks for these points, or whether it did and filtering and combining kept a larger mask with a higher predicted IoU. The two explanations call for different fixes: a decoder trained to split neighbors, or a combining rule that prefers smaller masks when two candidates conflict. The combining step does favor large masks with high predicted IoU, and a denser grid gives such masks more chances to appear, which may explain many of the new merges. The persistent merges were mostly between neighbors of the same species. These may look more alike, but we did not measure visual similarity, and crown size, the length of the shared border or crowding could also contribute. Freudenberg et al.~\cite{freudenberg2022} likewise found that homogeneous closed canopies could not be separated, often not even by human interpreters.
+
+Fragmented crowns lie between the two cases. They were most common among large crowns, which the decoder sometimes covered with several partial masks. More points offer more candidates, some of which cover the whole crown, and this fixed about a third of the fragmented pairs. The same extra candidates also created new fragments and new merges among pairs that had been separated, which is why precision fell and F1 did not improve. A study that reported only F1 would conclude that the point spacing does not matter.
+
+\subsection{Second date: what the model sees}
+
+The second date changes what the model sees rather than where it looks. Where the denser grid mostly found crowns that the coarse grid had never asked for, the second date more often reassembled crowns that the one-date decoder had cut into pieces, and separated some merged neighbors of different species. Both are consistent with the reason for testing it: neighbors of different species change color at different times in autumn~\cite{cloutier2023}, so the change between dates could mark where one crown ends and hold the parts of one crown together. The same comparison has a drawback: neighbors that changed in the same way are more likely to be drawn as one, which matches the rise in same-species merges. Species labels alone, however, do not show how much individual neighbors changed, or that these changes caused the recoveries.
+
+The duplicate-date control shows that an aligned second image adds to this design beyond its extra parameters. It does not show which part of the block is responsible: the 16 similarity maps, the second-date features themselves, or seasonal color change in particular. Joining the two feature maps without similarity maps came close: Temporal Affinity was ahead by 1.2 points at 1.6\,m (CI 0.3--2.1) and by 0.5 points at 0.8\,m (CI $-0.2$ to 1.3), so the similarity maps add at most about a point, and clearly only at the coarse spacing; the same block trained without them would test this directly. The two changes also differ in their side effects and cost. The denser grid added wrong crowns along with the separated pairs, needs 3.9 times as many decoder calls and no retraining. The second date raised precision and recall together, but needs a second flight and a retrained decoder. Its gain was smaller with the denser grid, which recovers many of the same missed crowns by itself, so the two changes partly overlap.
+
+\subsection{Comparison with previous work}
+
+Direct comparisons are difficult because datasets and evaluation rules differ. Our crown-level F1 of 0.70 is in the range of supervised methods on aerial imagery; Freudenberg et al.~\cite{freudenberg2022} reported a precision of 70.9\% and a recall of 66.2\% at the same IoU threshold. The plain automatic mode performed poorly, as on other Quebec sites~\cite{teng2025assess,teng2025balsam}. Teng et al.~\cite{teng2025assess} observed that the automatic mode merges touching crowns, Chen et al.~\cite{chen2025zeroshot} that it over-segments them, and Shi et al.~\cite{shi2026annotationfree} that tightly overlapping crowns stay merged even when SAM is prompted by a detector. Our pair-level analysis separates these errors and shows how each responds to change: the adapted pipeline removed most merges of the plain one, the denser grid recovered most under-covered crowns, the second date recovered fragmented crowns more often than under-covered ones, and same-species merges persisted in every setting. These match the two hard cases that Freudenberg et al.\ identified for a U-Net, small crowns and homogeneous neighboring crowns; the first responded to the changes we tested, the second did not. Cloutier et al.~\cite{cloutier2023} found autumn imagery most useful for telling species apart on this site; our results suggest that the same seasonal difference also helps to tell neighboring crowns apart, mainly between species.
+
+\subsection{Practical implications}
+
+For mapping crowns with SAM in forests like ours, our results suggest three steps. First, fine-tune the mask decoder once on labeled crowns and lower the filter thresholds to suit it; with a frozen encoder this is cheap, and it raised separation from 4.8\% to 73.0\%. Second, use a dense point grid; this costs only run time and recovers most small crowns that a coarse grid misses. Third, if a second flight a few weeks later in autumn is available, fuse it into the image features; this costs a flight and a training run, and recovers further crowns, more so with a coarse grid. After these steps, the remaining errors are missed crowns (9.2\% of pairs) and merges (7.2\%). Merges responded less to either change, and further gains will need information that tells same-species neighbors apart, such as training data with more same-species neighbors, elevation data~\cite{teng2025balsam}, or a decoder trained to split neighbors. A first diagnostic is to follow persistent merges through the pipeline, to see whether separate masks were never proposed or were discarded while filtering or combining.
+
+\subsection{Limitations}
+
+We link the persistent merges to same-species neighbors through species labels; we did not measure how alike two neighbors look, and other pair properties may contribute. We did not follow merges through the raw candidate masks. We used one site, one pair of dates, one foundation model and two point spacings, so the size of the effects may differ for other forests, sensors or models. The reference data cover only crowns that could be identified in the field, so the scores ignore unlabeled parts of the tiles and may under-represent crowns that are hard to delineate. The reference polygons were drawn on the main date only; a later image is slightly offset and crowns change between flights, which may understate the value of the second date. The spacing and date comparisons use separate sets of training runs, so their numbers are compared within each set. The 50\% rule is a simplification, although other thresholds did not change the main findings. The spacing comparison reuses one decoder for both grids and does not show how a decoder trained for dense prompts would behave. Finally, we kept the image encoder fixed; we did not adapt it, use SAM~2's video memory for the second date, add height data, or compare with models other than SAM on this site.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We asked which errors in automatic tree crown delineation with SAM~2.1 can be recovered by denser prompts or by adding an image from a later date, and which persist. Starting from an adapted pipeline that separated 73.0\% of the touching crown pairs, halving the point spacing raised separation to 81.7\%, mostly by recovering under-covered crowns, while F1 stayed at 0.70. A second date raised it by 3.5 points at the coarse spacing, 2.1 of them beyond a decoder of the same size, recovering fragmented pairs more often than under-covered ones, and raised F1. Neither change reduced merges between neighbors of the same species, which remain the main open problem. Following the same pairs showed these differences where crown-level F1 did not, and the same evaluation can be applied to other changes in crown delineation pipelines.
+
+\begin{acks}
+We thank Prof.~Raju for feedback and guidance throughout the semester, and the authors of the Quebec Trees dataset for making their data publicly available. We used an AI assistant (Claude, Anthropic) to help edit the text, draw the figures and write analysis and plotting code. The authors designed the study, ran all experiments, checked every number and claim against the results, and take full responsibility for the content.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+\input{appendix}
+
+\end{document}

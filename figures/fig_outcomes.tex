@@ -1,0 +1,78 @@
+% How a touching pair is classified: four outcomes (top) and decision steps (bottom). Schematic.
+\documentclass[border=4pt]{standalone}
+\usepackage{libertine}\usepackage[libertine]{newtxmath}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing}
+\definecolor{taf}{HTML}{0B5CAD}\definecolor{frz}{HTML}{8A8F98}\definecolor{pcol}{HTML}{C9771A}
+\definecolor{ins}{HTML}{3C7A3A}\definecolor{frg}{HTML}{7B4FA0}
+\begin{document}
+\begin{tikzpicture}[font=\small, >={Stealth[length=5pt]},
+  ref/.style={draw=black!80, dashed, line width=0.8pt},
+  lab/.style={font=\small\bfseries},
+  plab/.style={font=\footnotesize\bfseries, text=black!80},
+  q/.style={draw=frz, fill=frz!10, rounded corners=2pt, line width=0.6pt, align=center, inner sep=4pt, font=\small},
+  out/.style={draw=#1, fill=#1!12, text=#1!80!black, rounded corners=2pt, line width=0.8pt, minimum width=3.3cm, minimum height=7mm, font=\small\bfseries},
+  arr/.style={->, line width=0.6pt, draw=black!60},
+  el/.style={font=\footnotesize\itshape, text=black!65}]
+\def\rA{0.78}\def\rB{0.66}\def\dx{1.34}
+% ---------- panel macro positions
+\foreach \k/\x in {1/0, 2/4.5, 3/9, 4/13.5} { \coordinate (o\k) at (\x,0); }
+% 1 separated
+\begin{scope}[shift={(o1)}]
+  \fill[taf!28] (0,0) circle (0.74); \fill[taf!28] (\dx,0) circle (0.62);
+  \node[plab] at (0,0) {P1}; \node[plab] at (\dx,0) {P2};
+  \draw[ref] (0,0) circle (\rA); \draw[ref] (\dx,0) circle (\rB);
+  \node[lab] at (-0.85,0.95) {A}; \node[lab] at (\dx+0.75,0.85) {B};
+  \node[lab, text=taf] at (0.67,1.35) {Separated};
+  \node[font=\footnotesize, align=center] at (0.67,-1.25) {P1 covers 92\% of A,\\P2 covers 88\% of B};
+\end{scope}
+% 2 merged
+\begin{scope}[shift={(o2)}]
+  \fill[pcol!30] (0.67,0) ellipse (1.36 and 0.7); \node[plab] at (0.67,0) {P1};
+  \draw[ref] (0,0) circle (\rA); \draw[ref] (\dx,0) circle (\rB);
+  \node[lab] at (-0.85,0.95) {A}; \node[lab] at (\dx+0.75,0.85) {B};
+  \node[lab, text=pcol!90!black] at (0.67,1.35) {Merged};
+  \node[font=\footnotesize, align=center] at (0.67,-1.25) {P1 covers 90\% of A\\and 85\% of B};
+\end{scope}
+% 3 missed: insufficient coverage
+\begin{scope}[shift={(o3)}]
+  \fill[taf!28] (0,0) circle (0.74); \node[plab] at (0,0) {P1};
+  \begin{scope} \clip (\dx,0) circle (\rB); \fill[ins!35] (\dx+0.62,-0.25) circle (0.36); \end{scope}
+  \node[plab] at (\dx+0.42,-0.2) {P2};
+  \draw[ref] (0,0) circle (\rA); \draw[ref] (\dx,0) circle (\rB);
+  \node[lab] at (-0.85,0.95) {A}; \node[lab] at (\dx+0.75,0.85) {B};
+  \node[lab, text=ins] at (0.67,1.35) {Missed: insufficient coverage};
+  \node[font=\footnotesize, align=center] at (0.67,-1.25) {only 15\% of B\\is covered in total};
+\end{scope}
+% 4 missed: fragmented
+\begin{scope}[shift={(o4)}]
+  \fill[taf!28] (0,0) circle (0.74); \node[plab] at (0,0) {P1};
+  \begin{scope} \clip (\dx,0) circle (0.62);
+    \fill[frg!30] (\dx,0) -- ++(90:1) arc (90:216:1) -- cycle;
+    \fill[frg!48] (\dx,0) -- ++(216:1) arc (216:324:1) -- cycle;
+    \fill[frg!20] (\dx,0) -- ++(324:1) arc (324:396:1) -- cycle;
+  \end{scope}
+  \draw[white, line width=0.8pt] (\dx,0) -- ++(90:0.62) (\dx,0) -- ++(216:0.62) (\dx,0) -- ++(324:0.62) (\dx,0) -- ++(36:0.62);
+  \node[plab] at ($(\dx,0)+(153:0.36)$) {P2}; \node[plab] at ($(\dx,0)+(270:0.36)$) {P3}; \node[plab] at ($(\dx,0)+(0:0.36)$) {P4};
+  \draw[ref] (0,0) circle (\rA); \draw[ref] (\dx,0) circle (\rB);
+  \node[lab] at (-0.85,0.95) {A}; \node[lab] at (\dx+0.75,0.85) {B};
+  \node[lab, text=frg] at (0.67,1.35) {Missed: fragmented};
+  \node[font=\footnotesize, align=center] at (0.67,-1.25) {85\% of B is covered,\\by pieces of 35\%, 30\%, 20\%};
+\end{scope}
+% ---------- decision steps
+\draw[black!15, line width=0.5pt] (-1.2,-2.05) -- (16.1,-2.05);
+\node[q] (s1) at (7.4,-2.75) {\textbf{Step 1.} Does one predicted crown cover $\geq$\,50\% of each tree?\\\footnotesize (that crown is the tree's \emph{own outline})};
+\node[q] (s2) at (2.95,-4.25) {\textbf{Step 2.} Do A and B have\\the same own outline?};
+\node[q] (s3) at (11.85,-4.25) {\textbf{Step 3.} Is $\geq$\,50\% of the tree without one\\covered by all predictions together?};
+\node[out=taf] (sep) at (0.67,-5.75) {Separated};
+\node[out=pcol] (mrg) at (5.17,-5.75) {Merged};
+\node[out=ins] (ins) at (9.67,-5.75) {Insufficient coverage};
+\node[out=frg] (frg) at (14.17,-5.75) {Fragmented};
+\draw[arr] (s1.south) ++(-1.2,0) |- ++(0,-0.25) -| node[el, pos=0.25, above] {yes, for both trees} (s2.north);
+\draw[arr] (s1.south) ++(1.2,0) |- ++(0,-0.25) -| node[el, pos=0.25, above] {no, for A or B} (s3.north);
+\draw[arr] (s2.south) -- node[el, left, pos=0.45] {no} (sep.north);
+\draw[arr] (s2.south) -- node[el, right, pos=0.45] {yes} (mrg.north);
+\draw[arr] (s3.south) -- node[el, left, pos=0.45] {no} (ins.north);
+\draw[arr] (s3.south) -- node[el, right, pos=0.45] {yes} (frg.north);
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}, black!50] ($(ins.south west)+(0,-0.08)$) -- ($(frg.south east)+(0,-0.08)$) node[midway, below=4pt, el] {missed pair};
+\end{tikzpicture}
+\end{document}

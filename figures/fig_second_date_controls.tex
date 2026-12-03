@@ -1,0 +1,36 @@
+% Second date in automatic mode: real second date vs controls (test tiles, 3 seeds, 5,935-pair list).
+\documentclass[border=3pt]{standalone}
+\usepackage{libertine}\usepackage[libertine]{newtxmath}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\definecolor{real}{HTML}{0B5CAD}\definecolor{ctrl}{HTML}{8A8F98}\definecolor{base}{HTML}{2B2B2B}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=6pt, yticklabels at=edge left},
+  width=5.6cm, height=4.6cm, xmin=64, xmax=88, ymin=0.5, ymax=5.5,
+  ytick={1,2,3,4,5}, yticklabels={Other tile's 2nd date, Copy of main date, Trained on main date twice, Real 2nd date (28 Sep), One date},
+  xlabel={Separated touching pairs (\%)}, axis line style={draw=none}, tick style={draw=none},
+  xmajorgrids, grid style={black!12}, xtick={65,70,75,80,85}, title style={yshift=-4pt}]
+\nextgroupplot[title={1.6\,m point grid}]
+\draw[base, dashed] (axis cs:72.8,0.5) -- (axis cs:72.8,5.5);
+\addplot[only marks, mark=*, mark size=3pt, ctrl] coordinates {(70.1,1)(74.6,2)(74.2,3)};
+\addplot[only marks, mark=*, mark size=3pt, real] coordinates {(76.3,4)};
+\addplot[only marks, mark=*, mark size=3pt, base] coordinates {(72.8,5)};
+\node[real, right=3pt, font=\footnotesize] at (axis cs:76.3,4) {76.3 (+3.5)};
+\node[base, right=3pt, font=\footnotesize] at (axis cs:72.8,5) {72.8};
+\node[ctrl, right=3pt, font=\footnotesize] at (axis cs:74.2,3) {74.2};
+\node[ctrl, right=3pt, font=\footnotesize] at (axis cs:74.6,2) {74.6};
+\node[ctrl, left=3pt, font=\footnotesize] at (axis cs:70.1,1) {70.1};
+\nextgroupplot[title={0.8\,m point grid}]
+\draw[base, dashed] (axis cs:81.4,0.5) -- (axis cs:81.4,5.5);
+\addplot[only marks, mark=*, mark size=3pt, ctrl] coordinates {(78.6,1)(80.4,2)(81.8,3)};
+\addplot[only marks, mark=*, mark size=3pt, real] coordinates {(83.6,4)};
+\addplot[only marks, mark=*, mark size=3pt, base] coordinates {(81.4,5)};
+\node[real, left=4pt, fill=white, inner sep=1pt, font=\footnotesize] at (axis cs:83.6,4) {(+2.2) 83.6};
+\node[base, left=3pt, font=\footnotesize] at (axis cs:81.4,5) {81.4};
+\node[ctrl, right=3pt, font=\footnotesize] at (axis cs:81.8,3) {81.8};
+\node[ctrl, left=3pt, font=\footnotesize] at (axis cs:80.4,2) {80.4};
+\node[ctrl, left=3pt, font=\footnotesize] at (axis cs:78.6,1) {78.6};
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,26 @@
+% Recovery by error type: denser grid (set A) vs second date at 1.6 m (set B). Pair observations pooled over 3 runs.
+\documentclass[border=3pt]{standalone}
+\usepackage{libertine}\usepackage[libertine]{newtxmath}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\definecolor{grid}{HTML}{0B5CAD}\definecolor{date}{HTML}{C9771A}\definecolor{base}{HTML}{2B2B2B}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+\begin{axis}[width=7.4cm, height=5.0cm, xbar, bar width=7pt,
+  xmin=0, xmax=100, ymin=0.45, ymax=3.55, ytick={1,2,3},
+  yticklabels={Merged, {Missed,\\fragmented}, {Missed, insuff.\\coverage}},
+  yticklabel style={align=right, font=\small},
+  xtick={0,25,50,75,100}, xlabel={Separated after the change (\% of pairs)},
+  axis line style={draw=none}, tick style={draw=none}, xmajorgrids, grid style={black!12},
+  legend style={at={(0.98,0.03)}, anchor=south east, draw=none, fill=white, fill opacity=0.9, text opacity=1, font=\footnotesize, cells={anchor=west}},
+  legend cell align=left, reverse legend, legend image code/.code={\fill[#1] (0cm,-0.08cm) rectangle (0.32cm,0.08cm);},
+  nodes near coords, every node near coord/.append style={font=\footnotesize, anchor=west}, nodes near coords align={horizontal},
+  point meta=explicit symbolic, enlarge y limits=false]
+\addplot[fill=date, draw=none, bar shift=-4.5pt, every node near coord/.append style={text=date}]
+  coordinates {(14.4,1)[14.4\%] (44.3,2)[44.3\%] (34.9,3)[34.9\%]};
+\addlegendentry{Second date, at 1.6\,m}
+\addplot[fill=grid, draw=none, bar shift=4.5pt, every node near coord/.append style={text=grid}]
+  coordinates {(7.6,1)[7.6\%] (37.4,2)[37.4\%] (70.0,3)[70.0\%]};
+\addlegendentry{Denser grid, 1.6\,m to 0.8\,m}
+\end{axis}
+\end{tikzpicture}
+\end{document}
