@@ -9,7 +9,7 @@ We follow 5,935 pairs of touching reference crowns on 33 held-out drone tiles (Q
 
 | Folder | Contents | Paper part | Author |
 | --- | --- | --- | --- |
-| `pipeline/` | Steps 1-5: tiles, SAM 2.1 features, fixed test points, decoder fine-tuning, automatic mode with scoring | Sections 3, 4.1-4.2, set A | Jing |
+| `pipeline/` | Steps 1-5: tiles, SAM 2.1 features, fixed test points, decoder fine-tuning, automatic mode with scoring | Sections 3, 4.1-4.2, set A | Jing, Desmond |
 | `second_date/` | Second-date tiles and features, alignment check, fusion blocks (Temporal Affinity and the others), late fusion, box/point evaluation | Sections 4.3, 5.3, supplement S1-S3, set B | Desmond |
 | `analysis/` | Pair-level evaluation, tables, bootstrap intervals and rule checks | Sections 4.4, 5 | Jing |
 | `figures/` | TikZ/pgfplots sources of every figure and the scripts that make the image panels | all figures | Jing, Desmond |
