@@ -1,0 +1,28 @@
+run P_concat_s1: fusion=concat dates=['sept02', 'sept28'] device=cuda prompt=point
+loaded 147 train / 15 val / 33 test tiles (14425 train crowns) in 0.8 min
+trainable parameters: decoder 4,190,437 + fusion 131,328
+epoch  1/15: loss 0.357 | val IoU 0.668 edge 0.482 | 1.0 min  <- best so far, saved
+epoch  2/15: loss 0.282 | val IoU 0.688 edge 0.502 | 1.0 min  <- best so far, saved
+epoch  3/15: loss 0.273 | val IoU 0.680 edge 0.499 | 1.0 min
+epoch  4/15: loss 0.270 | val IoU 0.686 edge 0.509 | 1.0 min  <- best so far, saved
+epoch  5/15: loss 0.264 | val IoU 0.692 edge 0.514 | 1.0 min  <- best so far, saved
+epoch  6/15: loss 0.255 | val IoU 0.682 edge 0.500 | 1.0 min
+epoch  7/15: loss 0.253 | val IoU 0.679 edge 0.502 | 1.0 min
+epoch  8/15: loss 0.243 | val IoU 0.689 edge 0.518 | 1.0 min  <- best so far, saved
+epoch  9/15: loss 0.236 | val IoU 0.693 edge 0.528 | 1.0 min  <- best so far, saved
+epoch 10/15: loss 0.229 | val IoU 0.694 edge 0.522 | 1.0 min
+epoch 11/15: loss 0.224 | val IoU 0.699 edge 0.531 | 1.0 min  <- best so far, saved
+epoch 12/15: loss 0.219 | val IoU 0.699 edge 0.529 | 1.0 min
+epoch 13/15: loss 0.218 | val IoU 0.697 edge 0.530 | 1.0 min
+epoch 14/15: loss 0.215 | val IoU 0.697 edge 0.527 | 1.0 min
+epoch 15/15: loss 0.214 | val IoU 0.698 edge 0.530 | 1.0 min
+
+best epoch 11 (chosen on validation)
+              crowns  mean_iou  iou_ge_05  mean_bf  median_area_err
+split prompt                                                       
+test  centre    4058     0.710      0.880    0.595           -0.031
+      jitter    4058     0.691      0.845    0.578           -0.026
+val   centre     937     0.699      0.872    0.531           -0.024
+      jitter     937     0.674      0.815    0.511           -0.026
+
+Done in 17.2 min -> D:\QuebecTrees\results\P_concat_s1

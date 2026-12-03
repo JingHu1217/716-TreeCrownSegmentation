@@ -49,8 +49,12 @@ Runs used in the paper (names in `config.py`): plain decoder `R0_plain_test`; ad
 | `train_fusion.py` | Trains the decoder with a fusion block: `--fusion taf` (Temporal Affinity), `avg`, `concat`, `diff`, `attn`, `taf_ms` (multi-scale); `--aux` for the teaching loss |
 | `late_fusion.py` | Late fusion of two single-date decoders |
 | `analyze_touching.py` | Box and point prompts: shared-edge score and spill (supplement S1) |
+| `train_fusion_points.py` | Point-prompt trainer used for every set B decoder (one-date, Temporal Affinity, duplicate-date control, other blocks) |
+| `automatic/auto_mode_two_dates.py` | Automatic mode with one- and two-date decoders (step 5's functions), test-time controls, late fusion |
+| `automatic/rescore_pairs.py`, `report_set_b.py`, `transitions_set_b.py` | Scoring on the 5,935-pair list, set B tables and bootstrap intervals, pair transitions |
+| `supplement/` | S1 (box and point prompts) and S3 (7 October, 0.2 m feature map) scoring and reports |
 
-**To be completed by Desmond** (see `second_date/README.md`): exact commands for every set B run, the duplicate-date control and the test-time controls, the set B scoring script on the 5,935-pair list with its bootstrap intervals, the commands for supplement S1-S3, and the set B result files.
+Exact commands for every set B run, control, table and interval are in `second_date/README.md`; the result files are in `results_paper/set_b/`.
 
 ## Analysis (CPU) - `analysis/`
 
@@ -77,15 +81,15 @@ Image panels: `python figures/make_pipeline_panels.py`, `make_ivc_crop.py`, `mak
 | --- | --- |
 | Table 1 (data) | `data_tables/`, `pipeline/step1_make_tiles.py` |
 | Table 2, set A and plain columns | `analysis/02_overall_table.py` |
-| Table 2, set B columns | set B scoring (Desmond) |
+| Table 2, set B columns | `second_date/automatic/report_set_b.py` -> `results_paper/set_b/paper_auto_test.txt` |
 | Table 3 (plain vs adapted) | `analysis/04_plain_and_sensitivity.py` |
 | Table 4, denser-grid columns; Fig. 5 (grid bars) | `analysis/03_transitions.py` |
-| Table 4, second-date columns; Fig. 5 (date bars) | set B scoring (Desmond) |
+| Table 4, second-date columns; Fig. 5 (date bars) | `second_date/automatic/transitions_set_b.py` -> `results_paper/set_b/transitions_set_b.txt` |
 | Table 5 (species) | `analysis/03_transitions.py` |
 | Table 6 (threshold) | `analysis/04_plain_and_sensitivity.py` |
 | Fig. 1, 3, 4, 7 | `figures/` |
 | Fig. 2 (Temporal Affinity) | `figures/fig_temporal_affinity.tex`; code in `second_date/train_fusion.py` |
-| Fig. 8 (controls), Section 5.3 | set B runs and controls (Desmond) |
+| Fig. 8 (controls), Section 5.3 | `results_paper/set_b/paper_auto_test.txt`, `transitions_set_b.txt` (commands: `second_date/README.md`) |
 | Fig. 6 (crown size) | `analysis/03_transitions.py`, `figures/fig_size.tex` |
 | Supplement S1-S3, Tables S1-S2, Fig. S1 | `second_date/` (Desmond) |
 
