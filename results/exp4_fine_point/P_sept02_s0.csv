@@ -1,5 +1,0 @@
-split,prompt,crowns,mean_iou,iou_ge_05,mean_bf,median_area_err
-test,centre,4058,0.706,0.88,0.59,-0.03
-test,jitter,4058,0.685,0.84,0.572,-0.026
-val,centre,937,0.697,0.863,0.53,-0.026
-val,jitter,937,0.671,0.819,0.511,-0.027
