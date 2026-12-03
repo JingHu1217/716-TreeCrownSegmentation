@@ -1,9 +1,0 @@
-model,date,prompt,crowns,mean_iou,mean_bf
-finetuned,sept02,jitter,4058,0.799,0.71
-finetuned,sept02,tight,4058,0.812,0.734
-finetuned,sept28,jitter,4058,0.733,0.532
-finetuned,sept28,tight,4058,0.751,0.567
-plain,sept02,jitter,4058,0.751,0.617
-plain,sept02,tight,4058,0.759,0.629
-plain,sept28,jitter,4058,0.68,0.475
-plain,sept28,tight,4058,0.688,0.485

@@ -1,0 +1,28 @@
+% Share of missed / merged pairs at 1.6 m that were separated at 0.8 m, by area of the smaller crown (set A, 3 runs pooled).
+\documentclass[border=3pt]{standalone}
+\usepackage{libertine}\usepackage[libertine]{newtxmath}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\definecolor{miss}{HTML}{2B2B2B}\definecolor{mrg}{HTML}{C9771A}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+\begin{axis}[width=7.6cm, height=5.0cm, xmin=-0.3, xmax=5.3, ymin=-5, ymax=80,
+  xtick={0,1,2,3,4}, xticklabels={$<$2, 2--4, 4--6, 6--10, $>$10},
+  xlabel={Area of the smaller crown in the pair (m$^2$)}, ylabel={Separated at 0.8\,m (\%)},
+  axis line style={draw=none}, tick style={draw=none}, ymajorgrids, grid style={black!12}, ytick={0,20,40,60,80}]
+\addplot[miss, line width=1pt, mark=*, mark size=2.2pt] coordinates {(0,62.5)(1,66.5)(2,43.7)(3,37.0)(4,31.6)};
+\addplot[mrg, line width=1pt, mark=*, mark size=2.2pt] coordinates {(0,8.9)(1,9.7)(2,7.5)(3,3.8)(4,2.4)};
+\node[miss, anchor=west, font=\footnotesize] at (axis cs:4.1,31.6) {missed};
+\node[mrg, anchor=west, font=\footnotesize] at (axis cs:4.1,2.4) {merged};
+\node[font=\scriptsize, text=black!50, anchor=south, yshift=2pt] at (axis cs:0,62.5) {1{,}180};
+\node[font=\scriptsize, text=black!50, anchor=south, yshift=2pt] at (axis cs:1,66.5) {1{,}154};
+\node[font=\scriptsize, text=black!50, anchor=south, yshift=2pt] at (axis cs:2,43.7) {494};
+\node[font=\scriptsize, text=black!50, anchor=south, yshift=2pt] at (axis cs:3,37.0) {438};
+\node[font=\scriptsize, text=black!50, anchor=south, yshift=2pt] at (axis cs:4,31.6) {469};
+\node[font=\scriptsize, text=mrg!80!black, anchor=south, yshift=2pt] at (axis cs:0,8.9) {349};
+\node[font=\scriptsize, text=mrg!80!black, anchor=south, yshift=2pt] at (axis cs:1,9.7) {310};
+\node[font=\scriptsize, text=mrg!80!black, anchor=south, yshift=2pt] at (axis cs:2,7.5) {174};
+\node[font=\scriptsize, text=mrg!80!black, anchor=south, yshift=2pt] at (axis cs:3,3.8) {157};
+\node[font=\scriptsize, text=mrg!80!black, anchor=south, yshift=2pt] at (axis cs:4,2.4) {84};
+\end{axis}
+\end{tikzpicture}
+\end{document}

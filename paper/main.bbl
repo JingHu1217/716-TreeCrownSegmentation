@@ -1,0 +1,352 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{22}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Ball et~al\mbox{.}(2023)]%
+        {ball2023}
+\bibfield{author}{\bibinfo{person}{James G.~C. Ball},
+  \bibinfo{person}{Sebastian H.~M. Hickman}, \bibinfo{person}{Tobias~D.
+  Jackson}, \bibinfo{person}{Xian~Jing Koay}, \bibinfo{person}{James Hirst},
+  \bibinfo{person}{William Jay}, \bibinfo{person}{Matthew Archer},
+  \bibinfo{person}{M{\'e}laine Aubry-Kientz}, \bibinfo{person}{Gr{\'e}goire
+  Vincent}, {and} \bibinfo{person}{David~A. Coomes}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Accurate delineation of individual tree crowns in
+  tropical forests from aerial {RGB} imagery using {Mask R-CNN}}.
+\newblock \bibinfo{journal}{\emph{Remote Sensing in Ecology and Conservation}}
+  \bibinfo{volume}{9}, \bibinfo{number}{5} (\bibinfo{year}{2023}),
+  \bibinfo{pages}{641--655}.
+\newblock
+
+
+\bibitem[Battison et~al\mbox{.}(2024)]%
+        {battison2024}
+\bibfield{author}{\bibinfo{person}{Robin~R. Battison}, \bibinfo{person}{Suzanne
+  Prober}, \bibinfo{person}{Katherine Zdunic}, \bibinfo{person}{Toby~D.
+  Jackson}, \bibinfo{person}{Fabian~J. Fischer}, {and} \bibinfo{person}{Tommaso
+  Jucker}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Tracking tree demography and forest dynamics at
+  scale using remote sensing}.
+\newblock \bibinfo{journal}{\emph{New Phytologist}} \bibinfo{volume}{244},
+  \bibinfo{number}{6} (\bibinfo{year}{2024}), \bibinfo{pages}{2251--2266}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1111/nph.20199}
+\showDOI{\tempurl}
+
+
+\bibitem[Braga et~al\mbox{.}(2020)]%
+        {braga2020}
+\bibfield{author}{\bibinfo{person}{Jos{\'e} R.~G. Braga},
+  \bibinfo{person}{Vin{\'i}cius Peripato}, \bibinfo{person}{Ricardo Dalagnol},
+  \bibinfo{person}{Matheus~P. Ferreira}, \bibinfo{person}{Yuliya Tarabalka},
+  \bibinfo{person}{Luiz E. O.~C. Arag{\~a}o}, \bibinfo{person}{Haroldo~F. de
+  Campos~Velho}, \bibinfo{person}{Elcio~H. Shiguemori}, {and}
+  \bibinfo{person}{Fabien~H. Wagner}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Tree crown delineation algorithm based on a
+  convolutional neural network}.
+\newblock \bibinfo{journal}{\emph{Remote Sensing}} \bibinfo{volume}{12},
+  \bibinfo{number}{8} (\bibinfo{year}{2020}), \bibinfo{pages}{1288}.
+\newblock
+
+
+\bibitem[Chen et~al\mbox{.}(2025)]%
+        {chen2025zeroshot}
+\bibfield{author}{\bibinfo{person}{Michelle Chen}, \bibinfo{person}{David
+  Russell}, \bibinfo{person}{Amritha Pallavoor}, \bibinfo{person}{Derek Young},
+  {and} \bibinfo{person}{Jane Wu}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Zero-shot tree detection and segmentation from
+  aerial forest imagery}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2506.03114}}
+  (\bibinfo{year}{2025}).
+\newblock
+
+
+\bibitem[Cloutier et~al\mbox{.}(2023a)]%
+        {cloutier2023}
+\bibfield{author}{\bibinfo{person}{Myriam Cloutier},
+  \bibinfo{person}{Micka{\"e}l Germain}, {and} \bibinfo{person}{Etienne
+  Lalibert{\'e}}.} \bibinfo{year}{2023}\natexlab{a}.
+\newblock \showarticletitle{Influence of temperate forest autumn leaf phenology
+  on segmentation of tree species from {UAV} imagery using deep learning}.
+\newblock \bibinfo{journal}{\emph{bioRxiv}} (\bibinfo{year}{2023}),
+  \bibinfo{pages}{2023.08.03.548604}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1101/2023.08.03.548604}
+\showDOI{\tempurl}
+
+
+\bibitem[Cloutier et~al\mbox{.}(2023b)]%
+        {cloutier2023data}
+\bibfield{author}{\bibinfo{person}{Myriam Cloutier},
+  \bibinfo{person}{Micka{\"e}l Germain}, {and} \bibinfo{person}{Etienne
+  Lalibert{\'e}}.} \bibinfo{year}{2023}\natexlab{b}.
+\newblock \bibinfo{title}{Quebec Trees Dataset}.
+\newblock \bibinfo{howpublished}{Zenodo}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.5281/zenodo.8148479}
+\showDOI{\tempurl}
+
+
+\bibitem[Duguay et~al\mbox{.}(2026)]%
+        {duguay2026selvamask}
+\bibfield{author}{\bibinfo{person}{Simon-Olivier Duguay}, \bibinfo{person}{Hugo
+  Baudchon}, \bibinfo{person}{Etienne Lalibert{\'e}}, \bibinfo{person}{Helene
+  Muller-Landau}, \bibinfo{person}{Gonzalo Rivas-Torres}, {and}
+  \bibinfo{person}{Arthur Ouaknine}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{SelvaMask}: Segmenting trees in tropical forests
+  and beyond}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2602.02426}}
+  (\bibinfo{year}{2026}).
+\newblock
+
+
+\bibitem[Freudenberg et~al\mbox{.}(2022)]%
+        {freudenberg2022}
+\bibfield{author}{\bibinfo{person}{Maximilian Freudenberg},
+  \bibinfo{person}{Paul Magdon}, {and} \bibinfo{person}{Nils N{\"o}lke}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Individual tree crown delineation in
+  high-resolution remote sensing images based on {U-Net}}.
+\newblock \bibinfo{journal}{\emph{Neural Computing and Applications}}
+  \bibinfo{volume}{34} (\bibinfo{year}{2022}), \bibinfo{pages}{22197--22207}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.1007/s00521-022-07640-4}
+\showDOI{\tempurl}
+
+
+\bibitem[He et~al\mbox{.}(2017)]%
+        {he2017maskrcnn}
+\bibfield{author}{\bibinfo{person}{Kaiming He}, \bibinfo{person}{Georgia
+  Gkioxari}, \bibinfo{person}{Piotr Doll{\'a}r}, {and} \bibinfo{person}{Ross
+  Girshick}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Mask {R-CNN}}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE International Conference on
+  Computer Vision (ICCV)}}. \bibinfo{pages}{2961--2969}.
+\newblock
+
+
+\bibitem[Ke and Quackenbush(2011)]%
+        {ke2011review}
+\bibfield{author}{\bibinfo{person}{Yinghai Ke} {and} \bibinfo{person}{Lindi~J.
+  Quackenbush}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{A review of methods for automatic individual
+  tree-crown detection and delineation from passive remote sensing}.
+\newblock \bibinfo{journal}{\emph{International Journal of Remote Sensing}}
+  \bibinfo{volume}{32}, \bibinfo{number}{17} (\bibinfo{year}{2011}),
+  \bibinfo{pages}{4725--4747}.
+\newblock
+
+
+\bibitem[Kirillov et~al\mbox{.}(2023)]%
+        {kirillov2023sam}
+\bibfield{author}{\bibinfo{person}{Alexander Kirillov}, \bibinfo{person}{Eric
+  Mintun}, \bibinfo{person}{Nikhila Ravi}, \bibinfo{person}{Hanzi Mao},
+  \bibinfo{person}{Chloe Rolland}, \bibinfo{person}{Laura Gustafson},
+  \bibinfo{person}{Tete Xiao}, \bibinfo{person}{Spencer Whitehead},
+  \bibinfo{person}{Alexander~C. Berg}, \bibinfo{person}{Wan-Yen Lo},
+  \bibinfo{person}{Piotr Doll{\'a}r}, {and} \bibinfo{person}{Ross Girshick}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Segment Anything}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE/CVF International
+  Conference on Computer Vision (ICCV)}}. \bibinfo{pages}{4015--4026}.
+\newblock
+
+
+\bibitem[Lin et~al\mbox{.}(2026)]%
+        {lin2026}
+\bibfield{author}{\bibinfo{person}{Weihong Lin}, \bibinfo{person}{Hao Jiang},
+  \bibinfo{person}{Mengjun Ku}, \bibinfo{person}{Jing Zhang}, {and}
+  \bibinfo{person}{Baomin Wang}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{A Multi-Temporal Instance Segmentation Framework
+  and Exhaustively Annotated Tree Crown Dataset for a Subtropical Urban Forest
+  Case}.
+\newblock \bibinfo{journal}{\emph{Remote Sensing}} \bibinfo{volume}{18},
+  \bibinfo{number}{7} (\bibinfo{year}{2026}), \bibinfo{pages}{1082}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.3390/rs18071082}
+\showDOI{\tempurl}
+
+
+\bibitem[Naveed et~al\mbox{.}(2019)]%
+        {naveed2019}
+\bibfield{author}{\bibinfo{person}{Faizaan Naveed}, \bibinfo{person}{Baoxin
+  Hu}, \bibinfo{person}{Jianguo Wang}, {and} \bibinfo{person}{G.~Brent Hall}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Individual tree crown delineation using
+  multispectral {LiDAR} data}.
+\newblock \bibinfo{journal}{\emph{Sensors}} \bibinfo{volume}{19},
+  \bibinfo{number}{24} (\bibinfo{year}{2019}), \bibinfo{pages}{5421}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.3390/s19245421}
+\showDOI{\tempurl}
+
+
+\bibitem[Osco et~al\mbox{.}(2023)]%
+        {osco2023sam}
+\bibfield{author}{\bibinfo{person}{Lucas~Prado Osco}, \bibinfo{person}{Qiusheng
+  Wu}, \bibinfo{person}{Eduardo~Lopes de Lemos}, \bibinfo{person}{Wesley~Nunes
+  Gon{\c{c}}alves}, \bibinfo{person}{Ana Paula~Marques Ramos},
+  \bibinfo{person}{Jonathan Li}, {and} \bibinfo{person}{Jos{\'e}
+  Marcato~Junior}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{The {Segment Anything Model (SAM)} for remote
+  sensing applications: From zero to one shot}.
+\newblock \bibinfo{journal}{\emph{International Journal of Applied Earth
+  Observation and Geoinformation}}  \bibinfo{volume}{124}
+  (\bibinfo{year}{2023}), \bibinfo{pages}{103540}.
+\newblock
+
+
+\bibitem[Ravi et~al\mbox{.}(2024)]%
+        {ravi2024sam2}
+\bibfield{author}{\bibinfo{person}{Nikhila Ravi}, \bibinfo{person}{Valentin
+  Gabeur}, \bibinfo{person}{Yuan-Ting Hu}, \bibinfo{person}{Ronghang Hu},
+  \bibinfo{person}{Chaitanya Ryali}, \bibinfo{person}{Tengyu Ma},
+  \bibinfo{person}{Haitham Khedr}, \bibinfo{person}{Roman R{\"a}dle},
+  \bibinfo{person}{Chloe Rolland}, \bibinfo{person}{Laura Gustafson},
+  {et~al\mbox{.}}} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{SAM} 2: Segment Anything in Images and Videos}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2408.00714}}
+  (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[Shi et~al\mbox{.}(2026)]%
+        {shi2026annotationfree}
+\bibfield{author}{\bibinfo{person}{Ge Shi}, \bibinfo{person}{Haoran Tang},
+  \bibinfo{person}{Wei Wang}, \bibinfo{person}{Chuang Chen}, {and}
+  \bibinfo{person}{Jiantao Shi}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Automating tree crown delineation in {UAV}
+  orthomosaics without annotation: An annotation-free framework coupling
+  {DeepForest}, {Segment Anything}, and unsupervised clustering}.
+\newblock \bibinfo{journal}{\emph{Remote Sensing}} \bibinfo{volume}{18},
+  \bibinfo{number}{17} (\bibinfo{year}{2026}), \bibinfo{pages}{2897}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.3390/rs18172897}
+\showDOI{\tempurl}
+
+
+\bibitem[Teng et~al\mbox{.}(2025a)]%
+        {teng2025assess}
+\bibfield{author}{\bibinfo{person}{M{\'e}lisande Teng}, \bibinfo{person}{Arthur
+  Ouaknine}, \bibinfo{person}{Etienne Lalibert{\'e}}, \bibinfo{person}{Yoshua
+  Bengio}, \bibinfo{person}{David Rolnick}, {and} \bibinfo{person}{Hugo
+  Larochelle}.} \bibinfo{year}{2025}\natexlab{a}.
+\newblock \showarticletitle{Assessing {SAM} for tree crown instance
+  segmentation from drone imagery}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2503.20199}}
+  (\bibinfo{year}{2025}).
+\newblock
+
+
+\bibitem[Teng et~al\mbox{.}(2025b)]%
+        {teng2025balsam}
+\bibfield{author}{\bibinfo{person}{M{\'e}lisande Teng}, \bibinfo{person}{Arthur
+  Ouaknine}, \bibinfo{person}{Etienne Lalibert{\'e}}, \bibinfo{person}{Yoshua
+  Bengio}, \bibinfo{person}{David Rolnick}, {and} \bibinfo{person}{Hugo
+  Larochelle}.} \bibinfo{year}{2025}\natexlab{b}.
+\newblock \showarticletitle{Bringing {SAM} to new heights: Leveraging elevation
+  data for tree crown segmentation from drone imagery}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2506.04970}}
+  (\bibinfo{year}{2025}).
+\newblock
+
+
+\bibitem[Veitch-Michaelis et~al\mbox{.}(2024)]%
+        {veitch2024oamtcd}
+\bibfield{author}{\bibinfo{person}{Josh Veitch-Michaelis},
+  \bibinfo{person}{Andrew Cottam}, \bibinfo{person}{Daniella Schweizer},
+  \bibinfo{person}{Eben~N. Broadbent}, \bibinfo{person}{David Dao},
+  \bibinfo{person}{Ce Zhang}, \bibinfo{person}{Angelica Almeyda~Zambrano},
+  {and} \bibinfo{person}{Simeon Max}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{OAM-TCD}: A globally diverse dataset of
+  high-resolution tree cover maps}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2407.11743}}
+  (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[Wang et~al\mbox{.}(2025)]%
+        {wang2025canopy}
+\bibfield{author}{\bibinfo{person}{Shiji Wang}, \bibinfo{person}{Jie Ji},
+  \bibinfo{person}{Lijun Zhao}, \bibinfo{person}{Jiacheng Li},
+  \bibinfo{person}{Mian Zhang}, {and} \bibinfo{person}{Shengling Li}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Canopy segmentation of overlapping fruit trees
+  based on unmanned aerial vehicle {LiDAR}}.
+\newblock \bibinfo{journal}{\emph{Agriculture}} \bibinfo{volume}{15},
+  \bibinfo{number}{3} (\bibinfo{year}{2025}), \bibinfo{pages}{295}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.3390/agriculture15030295}
+\showDOI{\tempurl}
+
+
+\bibitem[Weinstein et~al\mbox{.}(2020)]%
+        {weinstein2020deepforest}
+\bibfield{author}{\bibinfo{person}{Ben~G. Weinstein}, \bibinfo{person}{Sergio
+  Marconi}, \bibinfo{person}{M{\'e}laine Aubry-Kientz},
+  \bibinfo{person}{Gregoire Vincent}, \bibinfo{person}{Henry Senyondo}, {and}
+  \bibinfo{person}{Ethan~P. White}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{DeepForest}: A {Python} package for {RGB} deep
+  learning tree crown delineation}.
+\newblock \bibinfo{journal}{\emph{Methods in Ecology and Evolution}}
+  \bibinfo{volume}{11}, \bibinfo{number}{12} (\bibinfo{year}{2020}),
+  \bibinfo{pages}{1743--1751}.
+\newblock
+
+
+\bibitem[Weinstein et~al\mbox{.}(2019)]%
+        {weinstein2019}
+\bibfield{author}{\bibinfo{person}{Ben~G. Weinstein}, \bibinfo{person}{Sergio
+  Marconi}, \bibinfo{person}{Stephanie Bohlman}, \bibinfo{person}{Alina Zare},
+  {and} \bibinfo{person}{Ethan White}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Individual tree-crown detection in {RGB} imagery
+  using semi-supervised deep learning neural networks}.
+\newblock \bibinfo{journal}{\emph{Remote Sensing}} \bibinfo{volume}{11},
+  \bibinfo{number}{11} (\bibinfo{year}{2019}), \bibinfo{pages}{1309}.
+\newblock
+
+
+\end{thebibliography}

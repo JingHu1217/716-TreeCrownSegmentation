@@ -1,0 +1,35 @@
+% A real merge (test tile r02_c00, crowns 1317/1318, set A run 0, 1.6 m): coverage rule vs IoU rule.
+% Panels: ivc_ref.png and ivc_pred.png from make_ivc_crop.py.
+\documentclass[border=3pt]{standalone}
+\usepackage{libertine}\usepackage[libertine]{newtxmath}
+\usepackage{booktabs}\usepackage{tikz}\usetikzlibrary{calc}
+\definecolor{frz}{HTML}{8A8F98}\definecolor{pcol}{HTML}{C9771A}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  pan/.style={inner sep=0, draw=frz, line width=0.4pt},
+  ttl/.style={font=\small, anchor=south west, inner sep=0pt}]
+\def\s{4.1cm}
+\node[pan, anchor=south west] (a) at (0,0) {\includegraphics[width=\s]{ivc_ref.png}};
+\node[pan, anchor=south west] (b) at (4.45,0) {\includegraphics[width=\s]{ivc_pred.png}};
+\foreach \p in {a,b} {
+  \node[text=white, font=\bfseries] at ($(\p.south west)+(0.619*4.1,0.346*4.1)$) {A};
+  \node[text=white, font=\bfseries] at ($(\p.south west)+(0.626*4.1,0.669*4.1)$) {B};
+}
+\node[ttl] at ($(a.north west)+(0,0.12)$) {(a) Reference crowns A and B};
+\node[ttl] at ($(b.north west)+(0,0.12)$) {(b) Predicted crown \textcolor{pcol}{P}};
+\node[anchor=north west, font=\footnotesize, text=black!70, inner sep=0pt] at ($(a.south west)+(0,-0.12)$) {A: 9.5\,m$^2$, B: 9.4\,m$^2$};
+\node[anchor=north west, font=\footnotesize, text=black!70, inner sep=0pt] at ($(b.south west)+(0,-0.12)$) {P: 25.6\,m$^2$};
+\node[anchor=west, inner sep=0] (t) at (9.05,2.05) {%
+  \begin{tabular}{@{}lccl@{}}
+  \multicolumn{4}{@{}l}{(c) Matching P to the two crowns}\\[3pt]
+  \toprule
+  Rule & A & B & Pair outcome \\
+  \midrule
+  Share of the crown covered by P & 95\% & 90\% & merged \\
+  \quad (own outline if $\geq$\,50\%) & & & \\[2pt]
+  IoU between P and the crown & 0.35 & 0.32 & two missed crowns \\
+  \quad (match if $>$\,0.5) & & & \\
+  \bottomrule
+  \end{tabular}};
+\end{tikzpicture}
+\end{document}

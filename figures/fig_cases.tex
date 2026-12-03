@@ -1,0 +1,20 @@
+% Four example transitions from 1.6 m to 0.8 m (set A run 0). Panels: case_r_j.png from make_cases_panels.py.
+\documentclass[border=3pt]{standalone}
+\usepackage{libertine}\usepackage[libertine]{newtxmath}
+\usepackage{tikz}\usetikzlibrary{positioning,calc}
+\definecolor{frz}{HTML}{8A8F98}\definecolor{taf}{HTML}{0B5CAD}
+\begin{document}
+\begin{tikzpicture}[font=\small,
+  pan/.style={inner sep=0, draw=frz, line width=0.4pt},
+  hd/.style={font=\small\bfseries, anchor=south, text=black!85},
+  rl/.style={font=\footnotesize, rotate=90, anchor=south, align=center, text=black!80}]
+\def\s{2.55}\def\g{0.08}
+\foreach \c/\t in {0/Reference pair,1/1.6\,m grid,2/0.8\,m grid}
+  \node[hd] at ({\c*(\s+\g)+\s/2}, 0.05) {\t};
+\foreach \r/\l in {1/{Under-covered crown\\recovered},2/{Fragments\\persist},3/{Merge\\persists},4/{New merge\\at 0.8\,m}} {
+  \foreach \c in {0,1,2}
+    \node[pan, anchor=north west] at ({\c*(\s+\g)}, {-(\r-1)*(\s+\g)}) {\includegraphics[width=\s cm]{case_\r_\c.png}};
+  \node[rl] at (-0.08, {-(\r-1)*(\s+\g)-\s/2}) {\l};
+}
+\end{tikzpicture}
+\end{document}

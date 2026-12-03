@@ -1,0 +1,9 @@
+# SETUP.bat installs these for you.
+# PyTorch (GPU build) is installed first by SETUP.bat:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+ultralytics==8.4.183
+numpy
+scipy
+pandas
+matplotlib
+tqdm
