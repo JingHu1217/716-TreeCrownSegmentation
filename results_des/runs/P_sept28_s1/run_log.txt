@@ -1,0 +1,28 @@
+run P_sept28_s1: fusion=none dates=['sept28'] device=cuda prompt=point
+loaded 147 train / 15 val / 33 test tiles (14425 train crowns) in 0.8 min
+trainable parameters: decoder 4,190,437 + fusion 0
+epoch  1/15: loss 0.455 | val IoU 0.594 edge 0.328 | 1.0 min  <- best so far, saved
+epoch  2/15: loss 0.360 | val IoU 0.607 edge 0.335 | 0.9 min  <- best so far, saved
+epoch  3/15: loss 0.352 | val IoU 0.613 edge 0.341 | 0.9 min  <- best so far, saved
+epoch  4/15: loss 0.344 | val IoU 0.618 edge 0.347 | 1.0 min  <- best so far, saved
+epoch  5/15: loss 0.340 | val IoU 0.614 edge 0.342 | 0.9 min
+epoch  6/15: loss 0.331 | val IoU 0.620 edge 0.348 | 1.0 min  <- best so far, saved
+epoch  7/15: loss 0.330 | val IoU 0.610 edge 0.342 | 0.9 min
+epoch  8/15: loss 0.323 | val IoU 0.618 edge 0.350 | 0.9 min  <- best so far, saved
+epoch  9/15: loss 0.316 | val IoU 0.622 edge 0.351 | 0.9 min  <- best so far, saved
+epoch 10/15: loss 0.311 | val IoU 0.624 edge 0.352 | 0.9 min  <- best so far, saved
+epoch 11/15: loss 0.306 | val IoU 0.624 edge 0.353 | 0.9 min  <- best so far, saved
+epoch 12/15: loss 0.301 | val IoU 0.626 edge 0.355 | 0.9 min  <- best so far, saved
+epoch 13/15: loss 0.299 | val IoU 0.625 edge 0.354 | 1.0 min
+epoch 14/15: loss 0.297 | val IoU 0.626 edge 0.354 | 0.9 min
+epoch 15/15: loss 0.296 | val IoU 0.624 edge 0.353 | 0.9 min
+
+best epoch 12 (chosen on validation)
+              crowns  mean_iou  iou_ge_05  mean_bf  median_area_err
+split prompt                                                       
+test  centre    4058     0.621      0.777    0.407            0.003
+      jitter    4058     0.597      0.725    0.386            0.014
+val   centre     937     0.626      0.776    0.355            0.004
+      jitter     937     0.601      0.730    0.339            0.008
+
+Done in 17.0 min -> D:\QuebecTrees\results\P_sept28_s1

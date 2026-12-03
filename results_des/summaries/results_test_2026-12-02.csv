@@ -1,0 +1,13 @@
+model,separated_pct_1.6m,separated_pct_0.8m,merged_pct_1.6m,missed_pct_1.6m,F1_pct_1.6m,F1_pct_0.8m
+Plain SAM (filters tuned on validation),4.8,,92.6,2.6,10.4,
+Sept 2 alone,72.8,81.4,6.1,21.1,70.1,70.1
+Sept 28 alone,62.1,69.6,6.6,31.4,58.4,58.8
+TAF (Sept 2 + Sept 28),76.3,83.6,6.4,17.3,72.8,72.4
+TAF trained on Sept 2 twice (capacity control),74.2,81.8,6.6,19.2,71.0,70.9
+TAF + teaching loss,75.4,83.1,6.1,18.6,72.1,71.9
+TAF multi-scale,75.1,83.3,5.8,19.1,72.6,72.3
+Join (concat),75.1,83.1,6.0,18.9,72.7,72.2
+Difference,74.9,82.5,6.6,18.5,72.2,71.9
+Attention,74.6,82.8,6.0,19.4,71.3,70.9
+Average,73.1,80.0,5.7,21.2,69.6,69.7
+Late fusion (outputs averaged),70.4,78.9,4.9,24.7,68.8,69.4

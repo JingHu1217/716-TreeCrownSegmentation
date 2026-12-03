@@ -1,0 +1,29 @@
+run F5_attn_s2: fusion=attn dates=['sept02', 'sept28'] device=cuda
+loaded 147 train / 15 val / 33 test tiles (14425 train crowns) in 0.5 min
+trainable parameters: decoder 4,190,437 + fusion 32,963
+epoch  1/15: loss 0.164 | val IoU 0.776 edge 0.598 | 1.1 min  <- best so far, saved
+epoch  2/15: loss 0.155 | val IoU 0.765 edge 0.588 | 1.0 min
+epoch  3/15: loss 0.151 | val IoU 0.789 edge 0.618 | 1.0 min  <- best so far, saved
+epoch  4/15: loss 0.148 | val IoU 0.788 edge 0.623 | 1.0 min  <- best so far, saved
+epoch  5/15: loss 0.145 | val IoU 0.785 edge 0.612 | 1.0 min
+epoch  6/15: loss 0.142 | val IoU 0.786 edge 0.623 | 1.0 min
+epoch  7/15: loss 0.139 | val IoU 0.789 edge 0.630 | 1.0 min  <- best so far, saved
+epoch  8/15: loss 0.137 | val IoU 0.790 edge 0.629 | 1.0 min
+epoch  9/15: loss 0.135 | val IoU 0.794 edge 0.628 | 1.0 min
+epoch 10/15: loss 0.132 | val IoU 0.795 edge 0.633 | 1.0 min  <- best so far, saved
+epoch 11/15: loss 0.131 | val IoU 0.793 edge 0.634 | 1.0 min  <- best so far, saved
+epoch 12/15: loss 0.128 | val IoU 0.795 edge 0.631 | 1.0 min
+epoch 13/15: loss 0.127 | val IoU 0.795 edge 0.636 | 1.0 min  <- best so far, saved
+epoch 14/15: loss 0.125 | val IoU 0.794 edge 0.636 | 1.0 min  <- best so far, saved
+epoch 15/15: loss 0.126 | val IoU 0.795 edge 0.637 | 1.0 min  <- best so far, saved
+
+best epoch 15 (chosen on validation)
+              crowns  mean_iou  iou_ge_05  mean_bf  median_area_err
+split prompt                                                       
+test  jitter    4058     0.801      0.992    0.713           -0.013
+      tight     4058     0.812      0.995    0.736           -0.012
+val   jitter     937     0.795      0.985    0.637            0.000
+      tight      937     0.807      0.990    0.657            0.003
+attention gate = 0.180
+
+Done in 17.4 min -> D:\QuebecTrees\results\F5_attn_s2

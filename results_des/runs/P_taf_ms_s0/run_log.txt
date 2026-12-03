@@ -1,0 +1,28 @@
+run P_taf_ms_s0: fusion=taf_ms dates=['sept02', 'sept28'] device=cuda prompt=point
+loaded 147 train / 15 val / 33 test tiles (14425 train crowns) in 0.8 min
+trainable parameters: decoder 4,190,437 + fusion 168,640
+epoch  1/15: loss 0.390 | val IoU 0.671 edge 0.486 | 1.1 min  <- best so far, saved
+epoch  2/15: loss 0.287 | val IoU 0.673 edge 0.490 | 1.0 min  <- best so far, saved
+epoch  3/15: loss 0.275 | val IoU 0.680 edge 0.500 | 1.0 min  <- best so far, saved
+epoch  4/15: loss 0.267 | val IoU 0.678 edge 0.503 | 1.1 min  <- best so far, saved
+epoch  5/15: loss 0.262 | val IoU 0.692 edge 0.512 | 1.0 min  <- best so far, saved
+epoch  6/15: loss 0.255 | val IoU 0.691 edge 0.511 | 1.1 min
+epoch  7/15: loss 0.250 | val IoU 0.695 edge 0.523 | 1.1 min  <- best so far, saved
+epoch  8/15: loss 0.244 | val IoU 0.689 edge 0.519 | 1.1 min
+epoch  9/15: loss 0.240 | val IoU 0.691 edge 0.521 | 1.1 min
+epoch 10/15: loss 0.232 | val IoU 0.699 edge 0.527 | 1.1 min  <- best so far, saved
+epoch 11/15: loss 0.226 | val IoU 0.696 edge 0.530 | 1.1 min  <- best so far, saved
+epoch 12/15: loss 0.223 | val IoU 0.699 edge 0.532 | 1.1 min  <- best so far, saved
+epoch 13/15: loss 0.217 | val IoU 0.700 edge 0.533 | 1.1 min  <- best so far, saved
+epoch 14/15: loss 0.214 | val IoU 0.696 edge 0.530 | 1.1 min
+epoch 15/15: loss 0.214 | val IoU 0.696 edge 0.531 | 1.1 min
+
+best epoch 13 (chosen on validation)
+              crowns  mean_iou  iou_ge_05  mean_bf  median_area_err
+split prompt                                                       
+test  centre    4058     0.710      0.882    0.597           -0.031
+      jitter    4058     0.691      0.844    0.581           -0.021
+val   centre     937     0.700      0.869    0.533           -0.019
+      jitter     937     0.679      0.822    0.516           -0.017
+
+Done in 18.5 min -> D:\QuebecTrees\results\P_taf_ms_s0

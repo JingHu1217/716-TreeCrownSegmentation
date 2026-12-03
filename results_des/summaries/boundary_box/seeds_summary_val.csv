@@ -1,0 +1,49 @@
+prompt,subset,metric,group,mean,vs Sept 2 alone,vs attention
+jitter,all crowns,iou,Sept 2 alone,0.7925588528871785,,
+jitter,all crowns,iou,attention,0.7950219532231569,"+0.0025 [+0.0015, +0.0036]",
+jitter,all crowns,iou,"attention, Sept 28 replaced by Sept 2 copy",0.7915512990069952,"-0.0010 [-0.0025, +0.0002]","-0.0035 [-0.0052, -0.0022]"
+jitter,all crowns,iou,"attention, Sept 28 from another tile",0.7912345976920572,"-0.0013 [-0.0026, -0.0002]","-0.0038 [-0.0058, -0.0021]"
+jitter,all crowns,bf2,Sept 2 alone,0.6336782909180283,,
+jitter,all crowns,bf2,attention,0.6373834784780548,"+0.0037 [+0.0020, +0.0058]",
+jitter,all crowns,bf2,"attention, Sept 28 replaced by Sept 2 copy",0.6356397589715665,"+0.0020 [+0.0008, +0.0032]","-0.0017 [-0.0036, -0.0001]"
+jitter,all crowns,bf2,"attention, Sept 28 from another tile",0.6295053977011381,"-0.0042 [-0.0054, -0.0030]","-0.0079 [-0.0106, -0.0054]"
+point1,all crowns,iou,Sept 2 alone,0.5340549396263169,,
+point1,all crowns,iou,attention,0.539937598119167,"+0.0059 [-0.0001, +0.0122]",
+point1,all crowns,iou,"attention, Sept 28 replaced by Sept 2 copy",0.5290560996157229,"-0.0050 [-0.0100, -0.0007]","-0.0109 [-0.0147, -0.0071]"
+point1,all crowns,iou,"attention, Sept 28 from another tile",0.5337669831780131,"-0.0003 [-0.0052, +0.0037]","-0.0062 [-0.0119, -0.0002]"
+point1,all crowns,bf2,Sept 2 alone,0.39122513669033954,,
+point1,all crowns,bf2,attention,0.39446355734384764,"+0.0032 [-0.0025, +0.0090]",
+point1,all crowns,bf2,"attention, Sept 28 replaced by Sept 2 copy",0.38800875767657317,"-0.0032 [-0.0089, +0.0008]","-0.0065 [-0.0101, -0.0035]"
+point1,all crowns,bf2,"attention, Sept 28 from another tile",0.3861562223092561,"-0.0051 [-0.0102, -0.0004]","-0.0083 [-0.0152, -0.0016]"
+jitter,different species,f2,Sept 2 alone,0.6244969664570384,,
+jitter,different species,f2,attention,0.630458137076073,"+0.0060 [+0.0023, +0.0093]",
+jitter,different species,f2,"attention, Sept 28 replaced by Sept 2 copy",0.6274971310473315,"+0.0030 [+0.0016, +0.0042]","-0.0030 [-0.0057, +0.0001]"
+jitter,different species,f2,"attention, Sept 28 from another tile",0.6213542755637821,"-0.0031 [-0.0077, +0.0004]","-0.0091 [-0.0127, -0.0061]"
+jitter,different species,spill,Sept 2 alone,1.7568503870372574,,
+jitter,different species,spill,attention,1.712061886670174,"-0.0448 [-0.0898, -0.0096]",
+jitter,different species,spill,"attention, Sept 28 replaced by Sept 2 copy",1.730315761767052,"-0.0265 [-0.0458, -0.0092]","+0.0183 [-0.0101, +0.0528]"
+jitter,different species,spill,"attention, Sept 28 from another tile",1.784706198890317,"+0.0279 [-0.0107, +0.0600]","+0.0726 [+0.0094, +0.1370]"
+jitter,same species,f2,Sept 2 alone,0.5532469929817875,,
+jitter,same species,f2,attention,0.5558548985020387,"+0.0026 [-0.0021, +0.0072]",
+jitter,same species,f2,"attention, Sept 28 replaced by Sept 2 copy",0.5575520995431336,"+0.0043 [+0.0018, +0.0066]","+0.0017 [-0.0016, +0.0044]"
+jitter,same species,f2,"attention, Sept 28 from another tile",0.5476586256734911,"-0.0056 [-0.0092, -0.0023]","-0.0082 [-0.0133, -0.0035]"
+jitter,same species,spill,Sept 2 alone,2.4446370235827577,,
+jitter,same species,spill,attention,2.483442484316989,"+0.0388 [+0.0023, +0.0633]",
+jitter,same species,spill,"attention, Sept 28 replaced by Sept 2 copy",2.441883482752343,"-0.0028 [-0.0362, +0.0276]","-0.0416 [-0.0607, -0.0132]"
+jitter,same species,spill,"attention, Sept 28 from another tile",2.5348636084052587,"+0.0902 [+0.0352, +0.1936]","+0.0514 [-0.0171, +0.1891]"
+point1,different species,f2,Sept 2 alone,0.42701637644723434,,
+point1,different species,f2,attention,0.42800180349824657,"+0.0010 [-0.0069, +0.0108]",
+point1,different species,f2,"attention, Sept 28 replaced by Sept 2 copy",0.4282726908154941,"+0.0013 [-0.0074, +0.0107]","+0.0003 [-0.0050, +0.0057]"
+point1,different species,f2,"attention, Sept 28 from another tile",0.4110089563756563,"-0.0160 [-0.0244, -0.0064]","-0.0170 [-0.0291, -0.0088]"
+point1,different species,spill,Sept 2 alone,15.255693477259552,,
+point1,different species,spill,attention,13.941691986639995,"-1.3140 [-3.7361, +0.6330]",
+point1,different species,spill,"attention, Sept 28 replaced by Sept 2 copy",16.258110621958302,"+1.0024 [-0.5885, +2.4663]","+2.3164 [+0.1781, +5.0876]"
+point1,different species,spill,"attention, Sept 28 from another tile",13.416634245452611,"-1.8391 [-4.0748, +1.0447]","-0.5251 [-3.7385, +2.5792]"
+point1,same species,f2,Sept 2 alone,0.32986637369019245,,
+point1,same species,f2,attention,0.3310265878293121,"+0.0012 [-0.0078, +0.0102]",
+point1,same species,f2,"attention, Sept 28 replaced by Sept 2 copy",0.33050940441096044,"+0.0006 [-0.0066, +0.0079]","-0.0005 [-0.0036, +0.0036]"
+point1,same species,f2,"attention, Sept 28 from another tile",0.3138062248698201,"-0.0161 [-0.0225, -0.0078]","-0.0172 [-0.0228, -0.0083]"
+point1,same species,spill,Sept 2 alone,38.92277252162612,,
+point1,same species,spill,attention,36.31978095844529,"-2.6030 [-6.3034, -0.0134]",
+point1,same species,spill,"attention, Sept 28 replaced by Sept 2 copy",38.353735312677074,"-0.5690 [-2.4186, +1.0264]","+2.0340 [+0.3141, +4.3785]"
+point1,same species,spill,"attention, Sept 28 from another tile",33.48475872226306,"-5.4380 [-9.4807, -2.4897]","-2.8350 [-5.4790, -0.3112]"

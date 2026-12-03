@@ -1,0 +1,5 @@
+split,prompt,crowns,mean_iou,iou_ge_05,mean_bf,median_area_err
+test,jitter,4058,0.798,0.991,0.709,-0.021
+test,tight,4058,0.809,0.994,0.729,-0.018
+val,jitter,937,0.794,0.99,0.64,-0.013
+val,tight,937,0.807,0.993,0.659,-0.012

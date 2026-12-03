@@ -1,0 +1,49 @@
+prompt            subset metric                                      group       mean            vs Sept 2 alone               vs attention
+jitter        all crowns    iou                               Sept 2 alone   0.792559                                                      
+jitter        all crowns    iou                                  attention   0.795022 +0.0025 [+0.0015, +0.0036]                           
+jitter        all crowns    iou attention, Sept 28 replaced by Sept 2 copy   0.791551 -0.0010 [-0.0025, +0.0002] -0.0035 [-0.0052, -0.0022]
+jitter        all crowns    iou       attention, Sept 28 from another tile   0.791235 -0.0013 [-0.0026, -0.0002] -0.0038 [-0.0058, -0.0021]
+jitter        all crowns    bf2                               Sept 2 alone   0.633678                                                      
+jitter        all crowns    bf2                                  attention   0.637383 +0.0037 [+0.0020, +0.0058]                           
+jitter        all crowns    bf2 attention, Sept 28 replaced by Sept 2 copy    0.63564 +0.0020 [+0.0008, +0.0032] -0.0017 [-0.0036, -0.0001]
+jitter        all crowns    bf2       attention, Sept 28 from another tile   0.629505 -0.0042 [-0.0054, -0.0030] -0.0079 [-0.0106, -0.0054]
+point1        all crowns    iou                               Sept 2 alone   0.534055                                                      
+point1        all crowns    iou                                  attention   0.539938 +0.0059 [-0.0001, +0.0122]                           
+point1        all crowns    iou attention, Sept 28 replaced by Sept 2 copy   0.529056 -0.0050 [-0.0100, -0.0007] -0.0109 [-0.0147, -0.0071]
+point1        all crowns    iou       attention, Sept 28 from another tile   0.533767 -0.0003 [-0.0052, +0.0037] -0.0062 [-0.0119, -0.0002]
+point1        all crowns    bf2                               Sept 2 alone   0.391225                                                      
+point1        all crowns    bf2                                  attention   0.394464 +0.0032 [-0.0025, +0.0090]                           
+point1        all crowns    bf2 attention, Sept 28 replaced by Sept 2 copy   0.388009 -0.0032 [-0.0089, +0.0008] -0.0065 [-0.0101, -0.0035]
+point1        all crowns    bf2       attention, Sept 28 from another tile   0.386156 -0.0051 [-0.0102, -0.0004] -0.0083 [-0.0152, -0.0016]
+jitter different species     f2                               Sept 2 alone   0.624497                                                      
+jitter different species     f2                                  attention   0.630458 +0.0060 [+0.0023, +0.0093]                           
+jitter different species     f2 attention, Sept 28 replaced by Sept 2 copy   0.627497 +0.0030 [+0.0016, +0.0042] -0.0030 [-0.0057, +0.0001]
+jitter different species     f2       attention, Sept 28 from another tile   0.621354 -0.0031 [-0.0077, +0.0004] -0.0091 [-0.0127, -0.0061]
+jitter different species  spill                               Sept 2 alone    1.75685                                                      
+jitter different species  spill                                  attention   1.712062 -0.0448 [-0.0898, -0.0096]                           
+jitter different species  spill attention, Sept 28 replaced by Sept 2 copy   1.730316 -0.0265 [-0.0458, -0.0092] +0.0183 [-0.0101, +0.0528]
+jitter different species  spill       attention, Sept 28 from another tile   1.784706 +0.0279 [-0.0107, +0.0600] +0.0726 [+0.0094, +0.1370]
+jitter      same species     f2                               Sept 2 alone   0.553247                                                      
+jitter      same species     f2                                  attention   0.555855 +0.0026 [-0.0021, +0.0072]                           
+jitter      same species     f2 attention, Sept 28 replaced by Sept 2 copy   0.557552 +0.0043 [+0.0018, +0.0066] +0.0017 [-0.0016, +0.0044]
+jitter      same species     f2       attention, Sept 28 from another tile   0.547659 -0.0056 [-0.0092, -0.0023] -0.0082 [-0.0133, -0.0035]
+jitter      same species  spill                               Sept 2 alone   2.444637                                                      
+jitter      same species  spill                                  attention   2.483442 +0.0388 [+0.0023, +0.0633]                           
+jitter      same species  spill attention, Sept 28 replaced by Sept 2 copy   2.441883 -0.0028 [-0.0362, +0.0276] -0.0416 [-0.0607, -0.0132]
+jitter      same species  spill       attention, Sept 28 from another tile   2.534864 +0.0902 [+0.0352, +0.1936] +0.0514 [-0.0171, +0.1891]
+point1 different species     f2                               Sept 2 alone   0.427016                                                      
+point1 different species     f2                                  attention   0.428002 +0.0010 [-0.0069, +0.0108]                           
+point1 different species     f2 attention, Sept 28 replaced by Sept 2 copy   0.428273 +0.0013 [-0.0074, +0.0107] +0.0003 [-0.0050, +0.0057]
+point1 different species     f2       attention, Sept 28 from another tile   0.411009 -0.0160 [-0.0244, -0.0064] -0.0170 [-0.0291, -0.0088]
+point1 different species  spill                               Sept 2 alone  15.255693                                                      
+point1 different species  spill                                  attention  13.941692 -1.3140 [-3.7361, +0.6330]                           
+point1 different species  spill attention, Sept 28 replaced by Sept 2 copy  16.258111 +1.0024 [-0.5885, +2.4663] +2.3164 [+0.1781, +5.0876]
+point1 different species  spill       attention, Sept 28 from another tile  13.416634 -1.8391 [-4.0748, +1.0447] -0.5251 [-3.7385, +2.5792]
+point1      same species     f2                               Sept 2 alone   0.329866                                                      
+point1      same species     f2                                  attention   0.331027 +0.0012 [-0.0078, +0.0102]                           
+point1      same species     f2 attention, Sept 28 replaced by Sept 2 copy   0.330509 +0.0006 [-0.0066, +0.0079] -0.0005 [-0.0036, +0.0036]
+point1      same species     f2       attention, Sept 28 from another tile   0.313806 -0.0161 [-0.0225, -0.0078] -0.0172 [-0.0228, -0.0083]
+point1      same species  spill                               Sept 2 alone  38.922773                                                      
+point1      same species  spill                                  attention  36.319781 -2.6030 [-6.3034, -0.0134]                           
+point1      same species  spill attention, Sept 28 replaced by Sept 2 copy  38.353735 -0.5690 [-2.4186, +1.0264] +2.0340 [+0.3141, +4.3785]
+point1      same species  spill       attention, Sept 28 from another tile  33.484759 -5.4380 [-9.4807, -2.4897] -2.8350 [-5.4790, -0.3112]

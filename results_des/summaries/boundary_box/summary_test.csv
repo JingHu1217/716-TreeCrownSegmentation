@@ -1,0 +1,1373 @@
+model,variant,prompt,subset,metric,cases,mean,reference,diff,lo,hi
+plain_sept02,normal,jitter,all pairs,f1,12021,0.3543640288719894,sept02/normal,-0.09537898480998307,-0.10071436600540797,-0.09050237724936008
+plain_sept02,normal,jitter,all pairs,f2,12021,0.5586525955373769,sept02/normal,-0.10850965648994274,-0.11480823375079512,-0.10313463487965496
+plain_sept02,normal,jitter,all pairs,f4,12021,0.7648560401293647,sept02/normal,-0.0822004155207716,-0.08852159977452187,-0.07718791039601196
+plain_sept02,normal,jitter,all pairs,spill,12021,3.082021179133529,sept02/normal,1.181948351486101,1.005880907636316,1.3655323279639204
+plain_sept02,normal,jitter,different species,f1,7738,0.37064971349575837,sept02/normal,-0.09755881067122132,-0.10430731731363727,-0.0912185296591317
+plain_sept02,normal,jitter,different species,f2,7738,0.5789402908032995,sept02/normal,-0.10859094312898751,-0.11704423327213671,-0.10101621345547447
+plain_sept02,normal,jitter,different species,f4,7738,0.7824151554238415,sept02/normal,-0.07858051663135197,-0.08607673950429945,-0.07212169453736632
+plain_sept02,normal,jitter,different species,spill,7738,2.4992425477911353,sept02/normal,0.8383276124730985,0.720176971035146,0.962517328176096
+plain_sept02,normal,jitter,same species,f1,4283,0.3249410478729878,sept02/normal,-0.09144074233642206,-0.0977211369648129,-0.0846437565341265
+plain_sept02,normal,jitter,same species,f2,4283,0.5219992717064853,sept02/normal,-0.10836279774305302,-0.11624911549174376,-0.10014522261396946
+plain_sept02,normal,jitter,same species,f4,4283,0.7331323805102513,sept02/normal,-0.08874040562264625,-0.09738930114728285,-0.0806662733990463
+plain_sept02,normal,jitter,same species,spill,4283,4.134914256258781,sept02/normal,1.802760230655518,1.3884425690533642,2.2242233937405516
+plain_sept02,normal,jitter,conifer-deciduous,f1,3318,0.3950308933431772,sept02/normal,-0.09811507272337149,-0.10531494358484929,-0.09040233349648494
+plain_sept02,normal,jitter,conifer-deciduous,f2,3318,0.6105768328209371,sept02/normal,-0.10762393584937117,-0.1179176529611807,-0.09888685891493804
+plain_sept02,normal,jitter,conifer-deciduous,f4,3318,0.8097869839471464,sept02/normal,-0.07586478521871197,-0.08568680522150125,-0.0674763642401342
+plain_sept02,normal,jitter,conifer-deciduous,spill,3318,2.398341700044252,sept02/normal,0.7400603680940955,0.5854444733729853,0.8886076391516565
+plain_sept02,normal,jitter,"deciduous-deciduous, different species",f1,3189,0.3331010377882372,sept02/normal,-0.10014332637107937,-0.11309270175451598,-0.08831188168718297
+plain_sept02,normal,jitter,"deciduous-deciduous, different species",f2,3189,0.5297182995167267,sept02/normal,-0.11416286773385731,-0.12825367812637764,-0.10157499054528114
+plain_sept02,normal,jitter,"deciduous-deciduous, different species",f4,3189,0.7393203634655066,sept02/normal,-0.08537632930249615,-0.09598465149995548,-0.07610994698553604
+plain_sept02,normal,jitter,"deciduous-deciduous, different species",spill,3189,2.4935124659359036,sept02/normal,0.8416739098464895,0.6085127235525694,1.0934645923331503
+plain_sept02,normal,jitter,"conifer-conifer, different species",f1,698,0.3670955434232831,sept02/normal,-0.10676955951105234,-0.1230923863459934,-0.08366138881308342
+plain_sept02,normal,jitter,"conifer-conifer, different species",f2,698,0.575732131186215,sept02/normal,-0.12394593261487462,-0.14571908925300403,-0.09430406181952083
+plain_sept02,normal,jitter,"conifer-conifer, different species",f4,698,0.7916972962951588,sept02/normal,-0.08450388185210198,-0.1107590601730644,-0.06514312989224239
+plain_sept02,normal,jitter,"conifer-conifer, different species",spill,698,3.332180428323434,sept02/normal,1.3494469779444447,1.0153693033980475,1.8691900479319998
+plain_sept02,normal,point1,all pairs,f1,12021,0.22753737839408542,sept02/normal,-0.05360905253317351,-0.05979024032469062,-0.04639151477009395
+plain_sept02,normal,point1,all pairs,f2,12021,0.3739258004708129,sept02/normal,-0.07705996340014287,-0.08473107057135439,-0.06842686965535992
+plain_sept02,normal,point1,all pairs,f4,12021,0.5456026444475829,sept02/normal,-0.09011007824256295,-0.09906316230838778,-0.080998968281443
+plain_sept02,normal,point1,all pairs,spill,12021,39.17093008141211,sept02/normal,24.836182232150787,22.043028326526965,27.709335737422336
+plain_sept02,normal,point1,different species,f1,7738,0.25303327545685994,sept02/normal,-0.04624473011402182,-0.052140848935317376,-0.03926313359062938
+plain_sept02,normal,point1,different species,f2,7738,0.41077946963216794,sept02/normal,-0.065205480152485,-0.0728429202012258,-0.05647444405499856
+plain_sept02,normal,point1,different species,f4,7738,0.588444948184878,sept02/normal,-0.07146684358008076,-0.08041833809820066,-0.061505808208496
+plain_sept02,normal,point1,different species,spill,7738,34.082542761499916,sept02/normal,22.44734104466725,19.2367060900347,25.77788166904595
+plain_sept02,normal,point1,same species,f1,4283,0.18147451323607725,sept02/normal,-0.06691400861054819,-0.0749845406042393,-0.05755356172752013
+plain_sept02,normal,point1,same species,f2,4283,0.307343103302808,sept02/normal,-0.09847719229819948,-0.10877354061731875,-0.0876467129003737
+plain_sept02,normal,point1,same species,f4,4283,0.4682004155614775,sept02/normal,-0.12379239199887565,-0.13742604897824712,-0.11039600630477606
+plain_sept02,normal,point1,same species,spill,4283,48.36400528138421,sept02/normal,29.152048005848567,25.377719439861355,33.30866285085028
+plain_sept02,normal,point1,conifer-deciduous,f1,3318,0.26382427589571394,sept02/normal,-0.054078173356429705,-0.06302795145467256,-0.04342734322337267
+plain_sept02,normal,point1,conifer-deciduous,f2,3318,0.42514416428942764,sept02/normal,-0.0752942458125547,-0.0863939205166293,-0.06087038302122751
+plain_sept02,normal,point1,conifer-deciduous,f4,3318,0.6053544214416644,sept02/normal,-0.07882489938475559,-0.09301698102979217,-0.06152985696313915
+plain_sept02,normal,point1,conifer-deciduous,spill,3318,34.09609192910633,sept02/normal,22.22522459980221,17.55568923727023,29.047498676717343
+plain_sept02,normal,point1,"deciduous-deciduous, different species",f1,3189,0.2308341824783804,sept02/normal,-0.04371186535783147,-0.05078940502557536,-0.0362846421536419
+plain_sept02,normal,point1,"deciduous-deciduous, different species",f2,3189,0.3816549264842221,sept02/normal,-0.05768861506624874,-0.06424818102023487,-0.050532450871089485
+plain_sept02,normal,point1,"deciduous-deciduous, different species",f4,3189,0.5559410945567924,sept02/normal,-0.063719963665332,-0.07338495681954794,-0.05282467384855623
+plain_sept02,normal,point1,"deciduous-deciduous, different species",spill,3189,33.07713198733396,sept02/normal,22.34887684349421,17.372106571706485,27.35445195727414
+plain_sept02,normal,point1,"conifer-conifer, different species",f1,698,0.21051927517971905,sept02/normal,-0.07960956319182959,-0.10008271800250279,-0.06219165140735779
+plain_sept02,normal,point1,"conifer-conifer, different species",f2,698,0.35434735619127355,sept02/normal,-0.12266214069077316,-0.1470253537816135,-0.10119715633272575
+plain_sept02,normal,point1,"conifer-conifer, different species",f4,698,0.5323005867129311,sept02/normal,-0.1454729296240469,-0.18843537559760187,-0.11215962490724139
+plain_sept02,normal,point1,"conifer-conifer, different species",spill,698,58.08501407941615,sept02/normal,35.30994914066099,23.373869924220532,54.176290774987045
+plain_sept02,normal,point3,all pairs,f1,12021,0.23513753073856353,sept02/normal,0.013375017955884966,0.006954207210520606,0.0202868386195337
+plain_sept02,normal,point3,all pairs,f2,12021,0.3827156589739988,sept02/normal,0.006211975645938186,-0.002316005928155337,0.015577075980981214
+plain_sept02,normal,point3,all pairs,f4,12021,0.5513491311339819,sept02/normal,-0.016149593009188404,-0.025720141584264365,-0.006488788324544155
+plain_sept02,normal,point3,all pairs,spill,12021,39.21341814201389,sept02/normal,25.175190962213147,22.364696882532943,27.843316633182624
+plain_sept02,normal,point3,different species,f1,7738,0.26182483552403996,sept02/normal,0.027878980047570504,0.02080547368922155,0.035130201497401745
+plain_sept02,normal,point3,different species,f2,7738,0.42119969195404555,sept02/normal,0.026152432886836725,0.017666793657202664,0.0357395850917887
+plain_sept02,normal,point3,different species,f4,7738,0.5955087449784047,sept02/normal,0.008271197843655985,-0.0011436912654913531,0.0186760346376549
+plain_sept02,normal,point3,different species,spill,7738,34.20842354876611,sept02/normal,22.562829630236532,19.534091545231636,25.60861993309364
+plain_sept02,normal,point3,same species,f1,4283,0.18692217598021268,sept02/normal,-0.012828964921878908,-0.021498350132075166,-0.003703059853317475
+plain_sept02,normal,point3,same species,f2,4283,0.31318742007612316,sept02/normal,-0.029814001036310916,-0.0431511253623528,-0.01565291080678151
+plain_sept02,normal,point3,same species,f4,4283,0.47156694763453216,sept02/normal,-0.06027008790045851,-0.07587774297462385,-0.04452111800735803
+plain_sept02,normal,point3,same species,spill,4283,48.25582957384937,sept02/normal,29.89488556572354,25.89149613909991,34.244432296553235
+plain_sept02,normal,point3,conifer-deciduous,f1,3318,0.2710428420346615,sept02/normal,0.028369445744598168,0.0195045073252904,0.03999941567324833
+plain_sept02,normal,point3,conifer-deciduous,f2,3318,0.4340774075803679,sept02/normal,0.025697705653488435,0.013557561559261157,0.041119655729666124
+plain_sept02,normal,point3,conifer-deciduous,f4,3318,0.6093757945433053,sept02/normal,0.004800224297497093,-0.008878424742262556,0.022763608727584417
+plain_sept02,normal,point3,conifer-deciduous,spill,3318,34.31932566217745,sept02/normal,22.79339649874385,18.205885560929758,29.3505754219939
+plain_sept02,normal,point3,"deciduous-deciduous, different species",f1,3189,0.24137736710070148,sept02/normal,0.027482022652732918,0.019678217507440116,0.035987856824783206
+plain_sept02,normal,point3,"deciduous-deciduous, different species",f2,3189,0.3937725425228907,sept02/normal,0.028917821025135976,0.020846753068262346,0.03830115829714991
+plain_sept02,normal,point3,"deciduous-deciduous, different species",f4,3189,0.5675797840787659,sept02/normal,0.016022436604920573,0.004735311579814785,0.029359573491860167
+plain_sept02,normal,point3,"deciduous-deciduous, different species",spill,3189,33.1842065106246,sept02/normal,22.227297156920784,17.119384863300763,27.423047642337075
+plain_sept02,normal,point3,"conifer-conifer, different species",f1,698,0.21867365009743217,sept02/normal,-0.013826894023614663,-0.03340521597599552,0.0015609961366997568
+plain_sept02,normal,point3,"conifer-conifer, different species",f2,698,0.3631988011031939,sept02/normal,-0.03629403226480272,-0.05847859612127968,-0.017792507438882266
+plain_sept02,normal,point3,"conifer-conifer, different species",f4,698,0.5362804588523367,sept02/normal,-0.06407975004919428,-0.09931420910515222,-0.03500848125560891
+plain_sept02,normal,point3,"conifer-conifer, different species",spill,698,57.94452935527289,sept02/normal,34.36470890095892,22.534451683379523,54.20276239948109
+plain_sept02,normal,tight,all pairs,f1,12021,0.36276258410419204,sept02/normal,-0.10688797318394716,-0.11214028064140567,-0.10234387876965402
+plain_sept02,normal,tight,all pairs,f2,12021,0.570513306727821,sept02/normal,-0.12031733016153824,-0.12805366161515855,-0.11376021929014332
+plain_sept02,normal,tight,all pairs,f4,12021,0.7752507003006119,sept02/normal,-0.09201977141544572,-0.10091307043907621,-0.08447720967896089
+plain_sept02,normal,tight,all pairs,spill,12021,2.897285872144333,sept02/normal,1.0986674311132825,0.9469760058023882,1.241940695458407
+plain_sept02,normal,tight,different species,f1,7738,0.37835651134141396,sept02/normal,-0.10812687256971651,-0.11435704452469342,-0.1024435122899201
+plain_sept02,normal,tight,different species,f2,7738,0.5904602334459461,sept02/normal,-0.11893313814729935,-0.12930034480332056,-0.10988689186529417
+plain_sept02,normal,tight,different species,f4,7738,0.7925464823153451,sept02/normal,-0.0872676374567504,-0.09723372494411749,-0.07900839067145296
+plain_sept02,normal,tight,different species,spill,7738,2.3322943810450956,sept02/normal,0.7734882497752429,0.6565574849604986,0.9136227372183072
+plain_sept02,normal,tight,same species,f1,4283,0.33458938565412827,sept02/normal,-0.10464968146153682,-0.11131510784599748,-0.09805345741228567
+plain_sept02,normal,tight,same species,f2,4283,0.534475641786226,sept02/normal,-0.12281811881579471,-0.13056942160967777,-0.11589461359778688
+plain_sept02,normal,tight,same species,f4,4283,0.7440027990094594,sept02/normal,-0.10060534521240685,-0.10930397248001708,-0.09235367773612906
+plain_sept02,normal,tight,same species,spill,4283,3.918043322092009,sept02/normal,1.6861613618146019,1.3596788345811275,1.9701898863080183
+plain_sept02,normal,tight,conifer-deciduous,f1,3318,0.4049921251554389,sept02/normal,-0.10793518564888761,-0.11587052174150161,-0.09982454240698055
+plain_sept02,normal,tight,conifer-deciduous,f2,3318,0.6237040225052569,sept02/normal,-0.11685244171414448,-0.12984334761074953,-0.10559449548650202
+plain_sept02,normal,tight,conifer-deciduous,f4,3318,0.821695141313462,sept02/normal,-0.08064156141016711,-0.09208393884688354,-0.07110307957340903
+plain_sept02,normal,tight,conifer-deciduous,spill,3318,2.1710917855930085,sept02/normal,0.5974737252707706,0.49545622658889227,0.6994743434860915
+plain_sept02,normal,tight,"deciduous-deciduous, different species",f1,3189,0.3388575212142181,sept02/normal,-0.11278003183486579,-0.1230079348213179,-0.10277519729799015
+plain_sept02,normal,tight,"deciduous-deciduous, different species",f2,3189,0.539661344827415,sept02/normal,-0.12582546953904397,-0.14071833293996933,-0.11286296798937748
+plain_sept02,normal,tight,"deciduous-deciduous, different species",f4,3189,0.7485252506771944,sept02/normal,-0.0975336660452907,-0.1092252267070751,-0.0876787787914244
+plain_sept02,normal,tight,"deciduous-deciduous, different species",spill,3189,2.3308276749916867,sept02/normal,0.7845983107801086,0.5723580109574158,0.9761803887231009
+plain_sept02,normal,tight,"conifer-conifer, different species",f1,698,0.3731566028575878,sept02/normal,-0.11564641565704709,-0.12704429453177515,-0.09815241421802616
+plain_sept02,normal,tight,"conifer-conifer, different species",f2,698,0.5906745183093992,sept02/normal,-0.1347954387169173,-0.15324658040526426,-0.1091773222623746
+plain_sept02,normal,tight,"conifer-conifer, different species",f4,698,0.7971465317436705,sept02/normal,-0.10011775685680538,-0.1295245079962031,-0.07995527580465271
+plain_sept02,normal,tight,"conifer-conifer, different species",spill,698,3.437091874459626,sept02/normal,1.5531366671350946,0.7836387867268509,2.633872316307774
+plain_sept02,normal,jitter,all crowns,iou,4058,0.751397968593565,sept02/normal,-0.04752568132783282,-0.049902701195490624,-0.04503614199099446
+plain_sept02,normal,jitter,all crowns,bf1,4058,0.41212304100959984,sept02/normal,-0.08704570072270862,-0.09187897386640521,-0.08279406310971095
+plain_sept02,normal,jitter,all crowns,bf2,4058,0.6171752921044198,sept02/normal,-0.09257395782161376,-0.09778574010839985,-0.08791339615975499
+plain_sept02,normal,jitter,all crowns,bf4,4058,0.7999906516548045,sept02/normal,-0.06793771219409661,-0.07303242704080823,-0.06353261498618391
+plain_sept02,normal,point1,all crowns,iou,4058,0.5127732943925611,sept02/normal,-0.09428703468379437,-0.10126614449506903,-0.08613233465034904
+plain_sept02,normal,point1,all crowns,bf1,4058,0.2597531307226957,sept02/normal,-0.05898761947896169,-0.0638225552830592,-0.05321012880138698
+plain_sept02,normal,point1,all crowns,bf2,4058,0.400496108943373,sept02/normal,-0.08145254926149163,-0.08759429875764593,-0.07403343391506599
+plain_sept02,normal,point1,all crowns,bf4,4058,0.5399624098242941,sept02/normal,-0.09739599209481878,-0.10419929304317191,-0.08869006965172323
+plain_sept02,normal,point3,all crowns,iou,4058,0.5142871654206744,sept02/normal,-0.044205195765690423,-0.05272394180852118,-0.033735726925475856
+plain_sept02,normal,point3,all crowns,bf1,4058,0.26702110445245103,sept02/normal,0.002976940326106191,-0.0025670450173377536,0.009681320612365122
+plain_sept02,normal,point3,all crowns,bf2,4058,0.4087522753818831,sept02/normal,-0.011153269628425503,-0.018585980441676146,-0.0017744936873867279
+plain_sept02,normal,point3,all crowns,bf4,4058,0.5459139791833575,sept02/normal,-0.04061333578311688,-0.05050745874689976,-0.027947138104668486
+plain_sept02,normal,tight,all crowns,iou,4058,0.7592862608118768,sept02/normal,-0.052287048967866755,-0.05516977004086816,-0.04948852497822079
+plain_sept02,normal,tight,all crowns,bf1,4058,0.42090033989034337,sept02/normal,-0.10094565941126685,-0.10620008616906565,-0.09568989325004384
+plain_sept02,normal,tight,all crowns,bf2,4058,0.6291839473766826,sept02/normal,-0.10518242794682149,-0.11195803740943006,-0.0987162963716761
+plain_sept02,normal,tight,all crowns,bf4,4058,0.8107311882873899,sept02/normal,-0.07562682652322994,-0.08145172018217585,-0.07015758540213389
+sept02,normal,jitter,all pairs,f1,12021,0.44974301368197245,,,,
+sept02,normal,jitter,all pairs,f2,12021,0.6671622520273196,,,,
+sept02,normal,jitter,all pairs,f4,12021,0.8470564556501363,,,,
+sept02,normal,jitter,all pairs,spill,12021,1.900072827647429,,,,
+sept02,normal,jitter,different species,f1,7738,0.4682085241669797,,,,
+sept02,normal,jitter,different species,f2,7738,0.6875312339322869,,,,
+sept02,normal,jitter,different species,f4,7738,0.8609956720551937,,,,
+sept02,normal,jitter,different species,spill,7738,1.6609149353180364,,,,
+sept02,normal,jitter,same species,f1,4283,0.4163817902094098,,,,
+sept02,normal,jitter,same species,f2,4283,0.6303620694495383,,,,
+sept02,normal,jitter,same species,f4,4283,0.8218727861328977,,,,
+sept02,normal,jitter,same species,spill,4283,2.332154025603263,,,,
+sept02,normal,jitter,conifer-deciduous,f1,3318,0.4931459660665487,,,,
+sept02,normal,jitter,conifer-deciduous,f2,3318,0.7182007686703084,,,,
+sept02,normal,jitter,conifer-deciduous,f4,3318,0.8856517691658584,,,,
+sept02,normal,jitter,conifer-deciduous,spill,3318,1.6582813319501564,,,,
+sept02,normal,jitter,"deciduous-deciduous, different species",f1,3189,0.43324436415931655,,,,
+sept02,normal,jitter,"deciduous-deciduous, different species",f2,3189,0.6438811672505839,,,,
+sept02,normal,jitter,"deciduous-deciduous, different species",f4,3189,0.824696692768003,,,,
+sept02,normal,jitter,"deciduous-deciduous, different species",spill,3189,1.6518385560894138,,,,
+sept02,normal,jitter,"conifer-conifer, different species",f1,698,0.47386510293433554,,,,
+sept02,normal,jitter,"conifer-conifer, different species",f2,698,0.6996780638010897,,,,
+sept02,normal,jitter,"conifer-conifer, different species",f4,698,0.8762011781472608,,,,
+sept02,normal,jitter,"conifer-conifer, different species",spill,698,1.98273345037899,,,,
+sept02,normal,point1,all pairs,f1,12021,0.28114643092725894,,,,
+sept02,normal,point1,all pairs,f2,12021,0.4509857638709558,,,,
+sept02,normal,point1,all pairs,f4,12021,0.6357127226901459,,,,
+sept02,normal,point1,all pairs,spill,12021,14.334747849261323,,,,
+sept02,normal,point1,different species,f1,7738,0.2992780055708818,,,,
+sept02,normal,point1,different species,f2,7738,0.4759849497846529,,,,
+sept02,normal,point1,different species,f4,7738,0.6599117917649587,,,,
+sept02,normal,point1,different species,spill,7738,11.635201716832674,,,,
+sept02,normal,point1,same species,f1,4283,0.24838852184662544,,,,
+sept02,normal,point1,same species,f2,4283,0.4058202956010076,,,,
+sept02,normal,point1,same species,f4,4283,0.5919928075603531,,,,
+sept02,normal,point1,same species,spill,4283,19.21195727553564,,,,
+sept02,normal,point1,conifer-deciduous,f1,3318,0.31790244925214367,,,,
+sept02,normal,point1,conifer-deciduous,f2,3318,0.5004384101019824,,,,
+sept02,normal,point1,conifer-deciduous,f4,3318,0.6841793208264201,,,,
+sept02,normal,point1,conifer-deciduous,spill,3318,11.870867329304119,,,,
+sept02,normal,point1,"deciduous-deciduous, different species",f1,3189,0.2745460478362119,,,,
+sept02,normal,point1,"deciduous-deciduous, different species",f2,3189,0.4393435415504709,,,,
+sept02,normal,point1,"deciduous-deciduous, different species",f4,3189,0.6196610582221244,,,,
+sept02,normal,point1,"deciduous-deciduous, different species",spill,3189,10.72825514383975,,,,
+sept02,normal,point1,"conifer-conifer, different species",f1,698,0.29012883837154857,,,,
+sept02,normal,point1,"conifer-conifer, different species",f2,698,0.47700949688204675,,,,
+sept02,normal,point1,"conifer-conifer, different species",f4,698,0.6777735163369781,,,,
+sept02,normal,point1,"conifer-conifer, different species",spill,698,22.775064938755158,,,,
+sept02,normal,point3,all pairs,f1,12021,0.22176251278267856,,,,
+sept02,normal,point3,all pairs,f2,12021,0.3765036833280606,,,,
+sept02,normal,point3,all pairs,f4,12021,0.5674987241431704,,,,
+sept02,normal,point3,all pairs,spill,12021,14.038227179800748,,,,
+sept02,normal,point3,different species,f1,7738,0.23394585547646943,,,,
+sept02,normal,point3,different species,f2,7738,0.39504725906720883,,,,
+sept02,normal,point3,different species,f4,7738,0.5872375471347486,,,,
+sept02,normal,point3,different species,spill,7738,11.64559391852958,,,,
+sept02,normal,point3,same species,f1,4283,0.19975114090209162,,,,
+sept02,normal,point3,same species,f2,4283,0.34300142111243404,,,,
+sept02,normal,point3,same species,f4,4283,0.5318370355349907,,,,
+sept02,normal,point3,same species,spill,4283,18.36094400812583,,,,
+sept02,normal,point3,conifer-deciduous,f1,3318,0.24267339629006332,,,,
+sept02,normal,point3,conifer-deciduous,f2,3318,0.40837970192687956,,,,
+sept02,normal,point3,conifer-deciduous,f4,3318,0.6045755702458081,,,,
+sept02,normal,point3,conifer-deciduous,spill,3318,11.525929163433604,,,,
+sept02,normal,point3,"deciduous-deciduous, different species",f1,3189,0.2138953444479686,,,,
+sept02,normal,point3,"deciduous-deciduous, different species",f2,3189,0.3648547214977547,,,,
+sept02,normal,point3,"deciduous-deciduous, different species",f4,3189,0.5515573474738452,,,,
+sept02,normal,point3,"deciduous-deciduous, different species",spill,3189,10.95690935370381,,,,
+sept02,normal,point3,"conifer-conifer, different species",f1,698,0.23250054412104684,,,,
+sept02,normal,point3,"conifer-conifer, different species",f2,698,0.39949283336799657,,,,
+sept02,normal,point3,"conifer-conifer, different species",f4,698,0.6003602089015309,,,,
+sept02,normal,point3,"conifer-conifer, different species",spill,698,23.579820454313975,,,,
+sept02,normal,tight,all pairs,f1,12021,0.4696505572881391,,,,
+sept02,normal,tight,all pairs,f2,12021,0.6908306368893592,,,,
+sept02,normal,tight,all pairs,f4,12021,0.8672704717160575,,,,
+sept02,normal,tight,all pairs,spill,12021,1.7986184410310502,,,,
+sept02,normal,tight,different species,f1,7738,0.48648338391113044,,,,
+sept02,normal,tight,different species,f2,7738,0.7093933715932454,,,,
+sept02,normal,tight,different species,f4,7738,0.8798141197720954,,,,
+sept02,normal,tight,different species,spill,7738,1.5588061312698531,,,,
+sept02,normal,tight,same species,f1,4283,0.4392390671156651,,,,
+sept02,normal,tight,same species,f2,4283,0.6572937606020206,,,,
+sept02,normal,tight,same species,f4,4283,0.8446081442218664,,,,
+sept02,normal,tight,same species,spill,4283,2.2318819602774065,,,,
+sept02,normal,tight,conifer-deciduous,f1,3318,0.5129273108043265,,,,
+sept02,normal,tight,conifer-deciduous,f2,3318,0.7405564642194015,,,,
+sept02,normal,tight,conifer-deciduous,f4,3318,0.9023367027236293,,,,
+sept02,normal,tight,conifer-deciduous,spill,3318,1.573618060322238,,,,
+sept02,normal,tight,"deciduous-deciduous, different species",f1,3189,0.45163755304908393,,,,
+sept02,normal,tight,"deciduous-deciduous, different species",f2,3189,0.6654868143664591,,,,
+sept02,normal,tight,"deciduous-deciduous, different species",f4,3189,0.8460589167224851,,,,
+sept02,normal,tight,"deciduous-deciduous, different species",spill,3189,1.546229364211578,,,,
+sept02,normal,tight,"conifer-conifer, different species",f1,698,0.4888030185146349,,,,
+sept02,normal,tight,"conifer-conifer, different species",f2,698,0.7254699570263164,,,,
+sept02,normal,tight,"conifer-conifer, different species",f4,698,0.8972642886004759,,,,
+sept02,normal,tight,"conifer-conifer, different species",spill,698,1.8839552073245314,,,,
+sept02,normal,jitter,all crowns,iou,4058,0.7989236499213977,,,,
+sept02,normal,jitter,all crowns,bf1,4058,0.49916874173230846,,,,
+sept02,normal,jitter,all crowns,bf2,4058,0.7097492499260336,,,,
+sept02,normal,jitter,all crowns,bf4,4058,0.8679283638489012,,,,
+sept02,normal,point1,all crowns,iou,4058,0.6070603290763555,,,,
+sept02,normal,point1,all crowns,bf1,4058,0.31874075020165743,,,,
+sept02,normal,point1,all crowns,bf2,4058,0.48194865820486466,,,,
+sept02,normal,point1,all crowns,bf4,4058,0.6373584019191129,,,,
+sept02,normal,point3,all crowns,iou,4058,0.5584923611863649,,,,
+sept02,normal,point3,all crowns,bf1,4058,0.26404416412634474,,,,
+sept02,normal,point3,all crowns,bf2,4058,0.4199055450103086,,,,
+sept02,normal,point3,all crowns,bf4,4058,0.5865273149664744,,,,
+sept02,normal,tight,all crowns,iou,4058,0.8115733097797436,,,,
+sept02,normal,tight,all crowns,bf1,4058,0.5218459993016104,,,,
+sept02,normal,tight,all crowns,bf2,4058,0.734366375323504,,,,
+sept02,normal,tight,all crowns,bf4,4058,0.8863580148106197,,,,
+sept02,amp,jitter,all pairs,f1,12021,0.4487969725157075,,,,
+sept02,amp,jitter,all pairs,f2,12021,0.6655207336718528,,,,
+sept02,amp,jitter,all pairs,f4,12021,0.8462678785172134,,,,
+sept02,amp,jitter,all pairs,spill,12021,1.9016704724515614,,,,
+sept02,amp,jitter,different species,f1,7738,0.4671958315362661,,,,
+sept02,amp,jitter,different species,f2,7738,0.6855650375694708,,,,
+sept02,amp,jitter,different species,f4,7738,0.860277843051714,,,,
+sept02,amp,jitter,different species,spill,7738,1.666196945918608,,,,
+sept02,amp,jitter,same species,f1,4283,0.41555616674846924,,,,
+sept02,amp,jitter,same species,f2,4283,0.6293071395649725,,,,
+sept02,amp,jitter,same species,f4,4283,0.8209563899419242,,,,
+sept02,amp,jitter,same species,spill,4283,2.327095209391088,,,,
+sept02,amp,jitter,conifer-deciduous,f1,3318,0.49175241450420143,,,,
+sept02,amp,jitter,conifer-deciduous,f2,3318,0.715012833337913,,,,
+sept02,amp,jitter,conifer-deciduous,f4,3318,0.884636889435765,,,,
+sept02,amp,jitter,conifer-deciduous,spill,3318,1.6796108200479523,,,,
+sept02,amp,jitter,"deciduous-deciduous, different species",f1,3189,0.43312791646555854,,,,
+sept02,amp,jitter,"deciduous-deciduous, different species",f2,3189,0.6434729113978029,,,,
+sept02,amp,jitter,"deciduous-deciduous, different species",f4,3189,0.8249205337528163,,,,
+sept02,amp,jitter,"deciduous-deciduous, different species",spill,3189,1.6435758390483766,,,,
+sept02,amp,jitter,"conifer-conifer, different species",f1,698,0.472992804096137,,,,
+sept02,amp,jitter,"conifer-conifer, different species",f2,698,0.6952901118155719,,,,
+sept02,amp,jitter,"conifer-conifer, different species",f4,698,0.8738162736608519,,,,
+sept02,amp,jitter,"conifer-conifer, different species",spill,698,1.979893616597796,,,,
+sept02,amp,point1,all pairs,f1,12021,0.28190596970310383,,,,
+sept02,amp,point1,all pairs,f2,12021,0.4504989958506119,,,,
+sept02,amp,point1,all pairs,f4,12021,0.6352248346599146,,,,
+sept02,amp,point1,all pairs,spill,12021,14.287706131936355,,,,
+sept02,amp,point1,different species,f1,7738,0.2992894344991578,,,,
+sept02,amp,point1,different species,f2,7738,0.474631128521598,,,,
+sept02,amp,point1,different species,f4,7738,0.65906151209278,,,,
+sept02,amp,point1,different species,spill,7738,11.376064357078462,,,,
+sept02,amp,point1,same species,f1,4283,0.2504996538983255,,,,
+sept02,amp,point1,same species,f2,4283,0.4069000132197246,,,,
+sept02,amp,point1,same species,f4,4283,0.5921596443784504,,,,
+sept02,amp,point1,same species,spill,4283,19.548103996482315,,,,
+sept02,amp,point1,conifer-deciduous,f1,3318,0.3176573329324759,,,,
+sept02,amp,point1,conifer-deciduous,f2,3318,0.499479551305909,,,,
+sept02,amp,point1,conifer-deciduous,f4,3318,0.684939715987698,,,,
+sept02,amp,point1,conifer-deciduous,spill,3318,11.112839264491061,,,,
+sept02,amp,point1,"deciduous-deciduous, different species",f1,3189,0.2733170266099252,,,,
+sept02,amp,point1,"deciduous-deciduous, different species",f2,3189,0.4368094392243508,,,,
+sept02,amp,point1,"deciduous-deciduous, different species",f4,3189,0.6165563310474033,,,,
+sept02,amp,point1,"deciduous-deciduous, different species",spill,3189,10.67821303566534,,,,
+sept02,amp,point1,"conifer-conifer, different species",f1,698,0.2915670869532968,,,,
+sept02,amp,point1,"conifer-conifer, different species",f2,698,0.471965370471696,,,,
+sept02,amp,point1,"conifer-conifer, different species",f4,698,0.6700952152169699,,,,
+sept02,amp,point1,"conifer-conifer, different species",spill,698,23.697665408797082,,,,
+sept02,amp,point3,all pairs,f1,12021,0.22106565897567182,,,,
+sept02,amp,point3,all pairs,f2,12021,0.37543147340405375,,,,
+sept02,amp,point3,all pairs,f4,12021,0.5661209266626527,,,,
+sept02,amp,point3,all pairs,spill,12021,14.174750773777006,,,,
+sept02,amp,point3,different species,f1,7738,0.23272283833696863,,,,
+sept02,amp,point3,different species,f2,7738,0.3933511884099825,,,,
+sept02,amp,point3,different species,f4,7738,0.5857266124688206,,,,
+sept02,amp,point3,different species,spill,7738,11.709332636058479,,,,
+sept02,amp,point3,same species,f1,4283,0.2000048945820892,,,,
+sept02,amp,point3,same species,f2,4283,0.34305632637723227,,,,
+sept02,amp,point3,same species,f4,4283,0.5306997740200828,,,,
+sept02,amp,point3,same species,spill,4283,18.62896640526567,,,,
+sept02,amp,point3,conifer-deciduous,f1,3318,0.24087721131241493,,,,
+sept02,amp,point3,conifer-deciduous,f2,3318,0.4063377234862165,,,,
+sept02,amp,point3,conifer-deciduous,f4,3318,0.6030330313102447,,,,
+sept02,amp,point3,conifer-deciduous,spill,3318,11.556128304249393,,,,
+sept02,amp,point3,"deciduous-deciduous, different species",f1,3189,0.21320138663956487,,,,
+sept02,amp,point3,"deciduous-deciduous, different species",f2,3189,0.363764102061131,,,,
+sept02,amp,point3,"deciduous-deciduous, different species",f4,3189,0.5499093915543635,,,,
+sept02,amp,point3,"deciduous-deciduous, different species",spill,3189,10.977657899883557,,,,
+sept02,amp,point3,"conifer-conifer, different species",f1,698,0.23267405557289614,,,,
+sept02,amp,point3,"conifer-conifer, different species",f2,698,0.3969406806518175,,,,
+sept02,amp,point3,"conifer-conifer, different species",f4,698,0.5993575597830967,,,,
+sept02,amp,point3,"conifer-conifer, different species",spill,698,24.091466845243353,,,,
+sept02,amp,tight,all pairs,f1,12021,0.46825582667606536,,,,
+sept02,amp,tight,all pairs,f2,12021,0.6898415624811257,,,,
+sept02,amp,tight,all pairs,f4,12021,0.86678393896677,,,,
+sept02,amp,tight,all pairs,spill,12021,1.8107261092092588,,,,
+sept02,amp,tight,different species,f1,7738,0.48559409983798446,,,,
+sept02,amp,tight,different species,f2,7738,0.7088373250595232,,,,
+sept02,amp,tight,different species,f4,7738,0.8795300603498533,,,,
+sept02,amp,tight,different species,spill,7738,1.5714719109596402,,,,
+sept02,amp,tight,same species,f1,4283,0.43693115758268913,,,,
+sept02,amp,tight,same species,f2,4283,0.6555223444489895,,,,
+sept02,amp,tight,same species,f4,4283,0.8437558074556101,,,,
+sept02,amp,tight,same species,spill,4283,2.242981300910297,,,,
+sept02,amp,tight,conifer-deciduous,f1,3318,0.5115149525790507,,,,
+sept02,amp,tight,conifer-deciduous,f2,3318,0.7390984691075958,,,,
+sept02,amp,tight,conifer-deciduous,f4,3318,0.9023036531631841,,,,
+sept02,amp,tight,conifer-deciduous,spill,3318,1.5983027203470772,,,,
+sept02,amp,tight,"deciduous-deciduous, different species",f1,3189,0.45079347079632104,,,,
+sept02,amp,tight,"deciduous-deciduous, different species",f2,3189,0.6656785347958486,,,,
+sept02,amp,tight,"deciduous-deciduous, different species",f4,3189,0.8453997726883807,,,,
+sept02,amp,tight,"deciduous-deciduous, different species",spill,3189,1.5466354461540393,,,,
+sept02,amp,tight,"conifer-conifer, different species",f1,698,0.4887653237390472,,,,
+sept02,amp,tight,"conifer-conifer, different species",f2,698,0.7239895907791223,,,,
+sept02,amp,tight,"conifer-conifer, different species",f4,698,0.8961239740476784,,,,
+sept02,amp,tight,"conifer-conifer, different species",spill,698,1.871252850275749,,,,
+sept02,amp,jitter,all crowns,iou,4058,0.7984113523650739,,,,
+sept02,amp,jitter,all crowns,bf1,4058,0.49859249768803976,,,,
+sept02,amp,jitter,all crowns,bf2,4058,0.7088733730550159,,,,
+sept02,amp,jitter,all crowns,bf4,4058,0.8674690791669032,,,,
+sept02,amp,point1,all crowns,iou,4058,0.6060126672119913,,,,
+sept02,amp,point1,all crowns,bf1,4058,0.31741910590739103,,,,
+sept02,amp,point1,all crowns,bf2,4058,0.479894817400696,,,,
+sept02,amp,point1,all crowns,bf4,4058,0.636031856527061,,,,
+sept02,amp,point3,all crowns,iou,4058,0.557362095100722,,,,
+sept02,amp,point3,all crowns,bf1,4058,0.26340624782803496,,,,
+sept02,amp,point3,all crowns,bf2,4058,0.4186662568380583,,,,
+sept02,amp,point3,all crowns,bf4,4058,0.5852846242010769,,,,
+sept02,amp,tight,all crowns,iou,4058,0.8109289006391183,,,,
+sept02,amp,tight,all crowns,bf1,4058,0.5204969609306876,,,,
+sept02,amp,tight,all crowns,bf2,4058,0.733208522115984,,,,
+sept02,amp,tight,all crowns,bf4,4058,0.8857674223729909,,,,
+sept28,normal,jitter,all pairs,f1,12021,0.28930527858075245,sept02/normal,-0.16043773510122003,-0.17035554985927023,-0.14930037811036448
+sept28,normal,jitter,all pairs,f2,12021,0.47955329796871043,sept02/normal,-0.18760895405860917,-0.19750567714499948,-0.17639586655638514
+sept28,normal,jitter,all pairs,f4,12021,0.7093009907025499,sept02/normal,-0.1377554649475864,-0.14949318498165726,-0.12632864285789813
+sept28,normal,jitter,all pairs,spill,12021,2.862266056537927,sept02/normal,0.9621932288904984,0.8329787279272771,1.070792463331036
+sept28,normal,jitter,different species,f1,7738,0.2992000184089926,sept02/normal,-0.16900850575798704,-0.18161333212703037,-0.1556878851666726
+sept28,normal,jitter,different species,f2,7738,0.49394778608505224,sept02/normal,-0.19358344784723458,-0.20655324016296953,-0.1807546095084376
+sept28,normal,jitter,different species,f4,7738,0.7248140266399153,sept02/normal,-0.13618164541527827,-0.14960891723491623,-0.12251551716076578
+sept28,normal,jitter,different species,spill,7738,2.585791644562764,sept02/normal,0.9248767092447274,0.7688753328271635,1.0640369516264099
+sept28,normal,jitter,same species,f1,4283,0.271428674146729,sept02/normal,-0.14495311606268085,-0.155827677313575,-0.1325030130992207
+sept28,normal,jitter,same species,f2,4283,0.45354709926587283,sept02/normal,-0.17681497018366552,-0.19202158916252818,-0.1612714480377394
+sept28,normal,jitter,same species,f4,4283,0.6812739367489348,sept02/normal,-0.14059884938396283,-0.1571306885480883,-0.12433720114130888
+sept28,normal,jitter,same species,spill,4283,3.3617661732467328,sept02/normal,1.0296121476434696,0.8489827556321325,1.2003380491584479
+sept28,normal,jitter,conifer-deciduous,f1,3318,0.3281655021889485,sept02/normal,-0.1649804638776002,-0.17919276950752616,-0.14680004615574244
+sept28,normal,jitter,conifer-deciduous,f2,3318,0.5378725894999747,sept02/normal,-0.18032817917033356,-0.19259961157975486,-0.16608714971126312
+sept28,normal,jitter,conifer-deciduous,f4,3318,0.7716086218216058,sept02/normal,-0.11404314734425264,-0.12643176509146595,-0.10324950819990343
+sept28,normal,jitter,conifer-deciduous,spill,3318,2.444668582580596,sept02/normal,0.7863872506304391,0.6131117992802013,0.9525211448113566
+sept28,normal,jitter,"deciduous-deciduous, different species",f1,3189,0.2515614312521645,sept02/normal,-0.18168293290715204,-0.19651962035824155,-0.16560312336156435
+sept28,normal,jitter,"deciduous-deciduous, different species",f2,3189,0.42481595186056276,sept02/normal,-0.2190652153900211,-0.23612889112108018,-0.20139333018594274
+sept28,normal,jitter,"deciduous-deciduous, different species",f4,3189,0.6497623843097053,sept02/normal,-0.1749343084582976,-0.18773138191382807,-0.16229114502869713
+sept28,normal,jitter,"deciduous-deciduous, different species",spill,3189,2.7806792241765175,sept02/normal,1.1288406680871035,0.8985234008635454,1.34474241569107
+sept28,normal,jitter,"conifer-conifer, different species",f1,698,0.3520303578847958,sept02/normal,-0.12183474504953967,-0.1446610115110749,-0.10538776691066047
+sept28,normal,jitter,"conifer-conifer, different species",f2,698,0.5620641402798564,sept02/normal,-0.13761392352123328,-0.16191498039929889,-0.11961144319749507
+sept28,normal,jitter,"conifer-conifer, different species",f4,698,0.799214375377084,sept02/normal,-0.07698680277017683,-0.10016928368985625,-0.06094704740100403
+sept28,normal,jitter,"conifer-conifer, different species",spill,698,2.5323552709348025,sept02/normal,0.5496218205558129,0.2381633856005913,0.9363771335019231
+sept28,normal,point1,all pairs,f1,12021,0.18553223321066295,sept02/normal,-0.095614197716596,-0.10621230693843559,-0.0827933775032097
+sept28,normal,point1,all pairs,f2,12021,0.31782552077034165,sept02/normal,-0.13316024310061414,-0.14696575341051427,-0.11661514565122108
+sept28,normal,point1,all pairs,f4,12021,0.5066630708070368,sept02/normal,-0.12904965188310905,-0.14223733593242754,-0.11343260159721939
+sept28,normal,point1,all pairs,spill,12021,20.146184167119806,sept02/normal,5.811436317858486,1.5322916159826008,9.94648157467772
+sept28,normal,point1,different species,f1,7738,0.2005903811801895,sept02/normal,-0.0986876243906923,-0.11001985389039481,-0.08568205987915153
+sept28,normal,point1,different species,f2,7738,0.3409762365506797,sept02/normal,-0.1350087132339731,-0.15041831496563957,-0.11758837136317059
+sept28,normal,point1,different species,f4,7738,0.5385982541738961,sept02/normal,-0.1213135375910627,-0.1377338711384899,-0.10352615564810828
+sept28,normal,point1,different species,spill,7738,13.582375014893003,sept02/normal,1.9471732980603311,-3.606830766606565,6.927951141102122
+sept28,normal,point1,same species,f1,4283,0.15832701514197361,sept02/normal,-0.09006150670465182,-0.10455378754283379,-0.0734017663856155
+sept28,normal,point1,same species,f2,4283,0.27599964201520344,sept02/normal,-0.12982065358580405,-0.14903089345467072,-0.10891305922994751
+sept28,normal,point1,same species,f4,4283,0.44896649156520707,sept02/normal,-0.14302631599514606,-0.1606469349276983,-0.12252744837832469
+sept28,normal,point1,same species,spill,4283,32.00487088669278,sept02/normal,12.792913611157138,8.644854077716476,16.899988024710357
+sept28,normal,point1,conifer-deciduous,f1,3318,0.21714895160800252,sept02/normal,-0.10075349764414113,-0.11273509058293797,-0.08490018323935809
+sept28,normal,point1,conifer-deciduous,f2,3318,0.3687714369322788,sept02/normal,-0.13166697316970355,-0.14844182768409742,-0.10911449557699482
+sept28,normal,point1,conifer-deciduous,f4,3318,0.5774215295205853,sept02/normal,-0.10675779130583479,-0.12413527684259021,-0.08642461639026804
+sept28,normal,point1,conifer-deciduous,spill,3318,10.065769712737765,sept02/normal,-1.8050976165663555,-7.598483597252737,2.122643341050571
+sept28,normal,point1,"deciduous-deciduous, different species",f1,3189,0.17137478262272493,sept02/normal,-0.1031712652134869,-0.11984758256730116,-0.08534081736173947
+sept28,normal,point1,"deciduous-deciduous, different species",f2,3189,0.2938073129531569,sept02/normal,-0.14553622859731405,-0.1690195124512184,-0.12141255812766817
+sept28,normal,point1,"deciduous-deciduous, different species",f4,3189,0.47598961080193697,sept02/normal,-0.14367144742018736,-0.1689807003868206,-0.11772712526240116
+sept28,normal,point1,"deciduous-deciduous, different species",spill,3189,15.069255749534362,sept02/normal,4.341000605694611,-2.2304955402720914,14.34155654648003
+sept28,normal,point1,"conifer-conifer, different species",f1,698,0.2078006309880122,sept02/normal,-0.08232820738353641,-0.10383200946828335,-0.06498902090382593
+sept28,normal,point1,"conifer-conifer, different species",f2,698,0.3542714743828361,sept02/normal,-0.12273802249921067,-0.14747997949525363,-0.09935394862186214
+sept28,normal,point1,"conifer-conifer, different species",f4,698,0.5717664310584314,sept02/normal,-0.10600708527854659,-0.1375105313862619,-0.07581501170584717
+sept28,normal,point1,"conifer-conifer, different species",spill,698,29.763111489028848,sept02/normal,6.988046550273692,-11.29100959918363,23.642231453039166
+sept28,normal,point3,all pairs,f1,12021,0.1667383903445683,sept02/normal,-0.05502412243811026,-0.06361379469222639,-0.0449447932174326
+sept28,normal,point3,all pairs,f2,12021,0.2893054132764563,sept02/normal,-0.0871982700516043,-0.09889777021906415,-0.0731158776592955
+sept28,normal,point3,all pairs,f4,12021,0.47082963568380926,sept02/normal,-0.09666908845936101,-0.1099882837207706,-0.08057106121230348
+sept28,normal,point3,all pairs,spill,12021,19.26244547133707,sept02/normal,5.224218291536324,0.7565388380501652,9.498021594419654
+sept28,normal,point3,different species,f1,7738,0.17969494865018942,sept02/normal,-0.05425090682628,-0.06395194839015168,-0.043106115423159445
+sept28,normal,point3,different species,f2,7738,0.3092126051189833,sept02/normal,-0.08583465394822554,-0.0991511240177119,-0.07107448588831891
+sept28,normal,point3,different species,f4,7738,0.49951391991488997,sept02/normal,-0.08772362721985871,-0.10444729003051755,-0.06886562161180275
+sept28,normal,point3,different species,spill,7738,12.972631251707254,sept02/normal,1.327037333177675,-4.234455060477018,6.441074565446136
+sept28,normal,point3,same species,f1,4283,0.14333006716714675,sept02/normal,-0.056421073734944836,-0.06797436689023953,-0.04316709375495809
+sept28,normal,point3,same species,f2,4283,0.2533395364430514,sept02/normal,-0.08966188466938269,-0.1067367290328201,-0.071450408989012
+sept28,normal,point3,same species,f4,4283,0.419006382968399,sept02/normal,-0.11283065256659168,-0.12829811339106983,-0.09404744819242748
+sept28,normal,point3,same species,spill,4283,30.626111693960365,sept02/normal,12.265167685834536,8.092054348211699,16.586038186875385
+sept28,normal,point3,conifer-deciduous,f1,3318,0.1917636885756732,sept02/normal,-0.05090970771439014,-0.06159445892603951,-0.03804780422984823
+sept28,normal,point3,conifer-deciduous,f2,3318,0.3304284750936545,sept02/normal,-0.07795122683322499,-0.09194956909393237,-0.06099971561191114
+sept28,normal,point3,conifer-deciduous,f4,3318,0.5329599549938492,sept02/normal,-0.07161561525195896,-0.08932068041921265,-0.050508316833265315
+sept28,normal,point3,conifer-deciduous,spill,3318,9.139516978901378,sept02/normal,-2.3864121845322255,-8.42133860533247,1.817441992540653
+sept28,normal,point3,"deciduous-deciduous, different species",f1,3189,0.15582335253808718,sept02/normal,-0.058071991909881396,-0.07378916389266359,-0.042069241647023706
+sept28,normal,point3,"deciduous-deciduous, different species",f2,3189,0.26879753741148127,sept02/normal,-0.09605718408627345,-0.11728894985687814,-0.07391161319475933
+sept28,normal,point3,"deciduous-deciduous, different species",f4,3189,0.441488644004514,sept02/normal,-0.11006870346933115,-0.1352656059232038,-0.08351520289795686
+sept28,normal,point3,"deciduous-deciduous, different species",spill,3189,14.820891190443241,sept02/normal,3.8639818367394296,-2.4929692205475726,13.65778836931362
+sept28,normal,point3,"conifer-conifer, different species",f1,698,0.18859489626583031,sept02/normal,-0.04390564785521654,-0.06822597942848975,-0.021553254908669498
+sept28,normal,point3,"conifer-conifer, different species",f2,698,0.3279445802216373,sept02/normal,-0.07154825314635933,-0.10442641175850169,-0.0431302135074524
+sept28,normal,point3,"conifer-conifer, different species",f4,698,0.5319513419298425,sept02/normal,-0.0684088669716885,-0.1070047930097637,-0.031438987784535195
+sept28,normal,point3,"conifer-conifer, different species",spill,698,28.804245957473537,sept02/normal,5.224425503159555,-15.365062794753587,23.216007795234987
+sept28,normal,tight,all pairs,f1,12021,0.31213859293811114,sept02/normal,-0.157511964350028,-0.16718475057672622,-0.14683093722103466
+sept28,normal,tight,all pairs,f2,12021,0.5116780428510901,sept02/normal,-0.17915259403826914,-0.19029292715722426,-0.16752108340770414
+sept28,normal,tight,all pairs,f4,12021,0.7416146729768965,sept02/normal,-0.1256557987391611,-0.1386998700770043,-0.1143242789830294
+sept28,normal,tight,all pairs,spill,12021,2.7004640042409713,sept02/normal,0.9018455632099212,0.7626723417415483,1.0198591916428137
+sept28,normal,tight,different species,f1,7738,0.32155472959921466,sept02/normal,-0.16492865431191572,-0.17680181023647637,-0.15226547294455378
+sept28,normal,tight,different species,f2,7738,0.5263338855665558,sept02/normal,-0.18305948602668967,-0.1958868109867885,-0.17033623277046026
+sept28,normal,tight,different species,f4,7738,0.7555850410729317,sept02/normal,-0.12422907869916386,-0.13868541942424586,-0.11147214875721563
+sept28,normal,tight,different species,spill,7738,2.4308933156356143,sept02/normal,0.872087184365761,0.7180969500588938,1.0010595343075057
+sept28,normal,tight,same species,f1,4283,0.29512667010747395,sept02/normal,-0.14411239700819117,-0.15603324540682662,-0.13123193943358047
+sept28,normal,tight,same species,f2,4283,0.4851996606581708,sept02/normal,-0.17209409994384978,-0.18708517173466055,-0.15657461674401718
+sept28,normal,tight,same species,f4,4283,0.7163747223985356,sept02/normal,-0.12823342182333075,-0.14463773534177654,-0.11276383750652505
+sept28,normal,tight,same species,spill,4283,3.1874913188401437,sept02/normal,0.9556093585627368,0.7571675273198838,1.1574058497255961
+sept28,normal,tight,conifer-deciduous,f1,3318,0.3561848005068545,sept02/normal,-0.15674251029747208,-0.1700740089916175,-0.1404992421502903
+sept28,normal,tight,conifer-deciduous,f2,3318,0.5738778719138954,sept02/normal,-0.16667859230550605,-0.18048612102814077,-0.15101527961954272
+sept28,normal,tight,conifer-deciduous,f4,3318,0.8025994924492506,sept02/normal,-0.0997372102743788,-0.1147513545463316,-0.0883795289152871
+sept28,normal,tight,conifer-deciduous,spill,3318,2.291866680775141,sept02/normal,0.7182486204529026,0.5375045802255972,0.8831501437650333
+sept28,normal,tight,"deciduous-deciduous, different species",f1,3189,0.2700691352591975,sept02/normal,-0.1815684177898864,-0.19470912464290782,-0.16739791765168424
+sept28,normal,tight,"deciduous-deciduous, different species",f2,3189,0.45570544748632524,sept02/normal,-0.20978136688013377,-0.22374348780578227,-0.19525883218801915
+sept28,normal,tight,"deciduous-deciduous, different species",f4,3189,0.6834236750318351,sept02/normal,-0.16263524169065005,-0.17572343983153837,-0.1506818412286101
+sept28,normal,tight,"deciduous-deciduous, different species",spill,3189,2.5531637002593244,sept02/normal,1.0069343360477465,0.7877944711920432,1.2287820089632033
+sept28,normal,tight,"conifer-conifer, different species",f1,698,0.36240508212964956,sept02/normal,-0.1263979363849853,-0.15033160894834452,-0.10859093151607521
+sept28,normal,tight,"conifer-conifer, different species",f2,698,0.5839451546380908,sept02/normal,-0.14152480238822565,-0.1693769329316553,-0.12109797515837167
+sept28,normal,tight,"conifer-conifer, different species",f4,698,0.8228586440746917,sept02/normal,-0.0744056445257842,-0.09374778948361896,-0.060623170529035264
+sept28,normal,tight,"conifer-conifer, different species",spill,698,2.5126755681465496,sept02/normal,0.6287203608220182,0.4368672801185687,0.8850742229568532
+sept28,normal,jitter,all crowns,iou,4058,0.73268713674065,sept02/normal,-0.06623651318074773,-0.07070397092252725,-0.060888053629993506
+sept28,normal,jitter,all crowns,bf1,4058,0.3355903563685503,sept02/normal,-0.16357838536375818,-0.17205575019713615,-0.1538764664897352
+sept28,normal,jitter,all crowns,bf2,4058,0.5323414717123313,sept02/normal,-0.17740777821370227,-0.1865234231861031,-0.16625849221133013
+sept28,normal,jitter,all crowns,bf4,4058,0.751136459558827,sept02/normal,-0.11679190429007415,-0.12813751069568993,-0.10526854165108561
+sept28,normal,point1,all crowns,iou,4058,0.5210506439625874,sept02/normal,-0.08600968511376822,-0.10058520063513804,-0.06917237724393792
+sept28,normal,point1,all crowns,bf1,4058,0.2066490216375715,sept02/normal,-0.11209172856408586,-0.12443871197299941,-0.09709963690634853
+sept28,normal,point1,all crowns,bf2,4058,0.3364949801368504,sept02/normal,-0.14545367806801426,-0.160911814419816,-0.12665380078847172
+sept28,normal,point1,all crowns,bf4,4058,0.5025148101355565,sept02/normal,-0.13484359178355634,-0.15288241979186376,-0.11490562401190071
+sept28,normal,point3,all crowns,iou,4058,0.5053507265603876,sept02/normal,-0.05314163462597736,-0.06727633309164424,-0.0359922590338549
+sept28,normal,point3,all crowns,bf1,4058,0.1940870400744317,sept02/normal,-0.06995712405191311,-0.08024915234964959,-0.057886688142517954
+sept28,normal,point3,all crowns,bf2,4058,0.3206172208813629,sept02/normal,-0.09928832412894562,-0.11394361803071364,-0.08125538492041777
+sept28,normal,point3,all crowns,bf4,4058,0.4873379104899915,sept02/normal,-0.09918940447648289,-0.11685405428679338,-0.07822076792920304
+sept28,normal,tight,all crowns,iou,4058,0.7509419432694902,sept02/normal,-0.06063136651025343,-0.06515267325986528,-0.05533620951568269
+sept28,normal,tight,all crowns,bf1,4058,0.36206974864596375,sept02/normal,-0.15977625065564646,-0.16823454670835267,-0.1501419027697659
+sept28,normal,tight,all crowns,bf2,4058,0.5667634336757593,sept02/normal,-0.1676029416477447,-0.17788387177366813,-0.15529686501587872
+sept28,normal,tight,all crowns,bf4,4058,0.7820396472452775,sept02/normal,-0.10431836756534216,-0.11569666041114127,-0.09331093954608387
+late,normal,jitter,all pairs,f1,12021,0.39578700371092823,sept02/normal,-0.05395600997104423,-0.058323130591783505,-0.04916023112618532
+late,normal,jitter,all pairs,f2,12021,0.6145480174364508,sept02/normal,-0.052614234590868746,-0.05687299467429117,-0.04869051250216588
+late,normal,jitter,all pairs,f4,12021,0.8167858806930878,sept02/normal,-0.030270574957048397,-0.03583371661537699,-0.025748921258969115
+late,normal,jitter,all pairs,spill,12021,1.960192905693233,sept02/normal,0.06012007804580425,0.028105946482334093,0.08951067937577699
+late,normal,jitter,different species,f1,7738,0.41263755626202514,sept02/normal,-0.05557096790495452,-0.06066264935960044,-0.05012443368907324
+late,normal,jitter,different species,f2,7738,0.6347249260010036,sept02/normal,-0.05280630793128334,-0.05832294370858204,-0.047808248925190325
+late,normal,jitter,different species,f4,7738,0.8314164588255362,sept02/normal,-0.029579213229657356,-0.035125610601559096,-0.02427366080625262
+late,normal,jitter,different species,spill,7738,1.7035212869000325,sept02/normal,0.04260635158199618,0.0034365348341625778,0.0794411962548703
+late,normal,jitter,same species,f1,4283,0.3653434885018719,sept02/normal,-0.05103830170753785,-0.05775357084985193,-0.044102615865197946
+late,normal,jitter,same species,f2,4283,0.5780948494531427,sept02/normal,-0.05226721999639569,-0.05840296428536286,-0.04595110699828899
+late,normal,jitter,same species,f4,4283,0.7903531434554308,sept02/normal,-0.03151964267746678,-0.03951979705431688,-0.023985496463127916
+late,normal,jitter,same species,spill,4283,2.423915760286225,sept02/normal,0.09176173468296207,0.035266913491444105,0.1486371951398011
+late,normal,jitter,conifer-deciduous,f1,3318,0.4436713917119511,sept02/normal,-0.049474574354597574,-0.05709490723420036,-0.040601636629627014
+late,normal,jitter,conifer-deciduous,f2,3318,0.6743015760204203,sept02/normal,-0.043899192649888,-0.05076309256387125,-0.03748576243327887
+late,normal,jitter,conifer-deciduous,f4,3318,0.8662388594486258,sept02/normal,-0.019412909717232692,-0.02519020901061158,-0.014564593692883357
+late,normal,jitter,conifer-deciduous,spill,3318,1.6495738766776498,sept02/normal,-0.008707455272507107,-0.06181578648928446,0.04905636296439226
+late,normal,jitter,"deciduous-deciduous, different species",f1,3189,0.3682930366337411,sept02/normal,-0.06495132752557543,-0.07179004145566799,-0.058322224147959
+late,normal,jitter,"deciduous-deciduous, different species",f2,3189,0.5785329850504762,sept02/normal,-0.0653481822001076,-0.0713833484277747,-0.05958530203904828
+late,normal,jitter,"deciduous-deciduous, different species",f4,3189,0.7820395176492476,sept02/normal,-0.04265717511875517,-0.0488286282491874,-0.036080278529340794
+late,normal,jitter,"deciduous-deciduous, different species",spill,3189,1.7329743576879215,sept02/normal,0.08113580159850757,0.020396210653783654,0.14090043121445767
+late,normal,jitter,"conifer-conifer, different species",f1,698,0.43359816965758086,sept02/normal,-0.04026693327675468,-0.052908819816024674,-0.029551492231362192
+late,normal,jitter,"conifer-conifer, different species",f2,698,0.6631208713198555,sept02/normal,-0.03655719248123424,-0.048924028531630505,-0.025592491515862743
+late,normal,jitter,"conifer-conifer, different species",f4,698,0.8609997295729683,sept02/normal,-0.015201448574292358,-0.02593298243684106,-0.006686726752171788
+late,normal,jitter,"conifer-conifer, different species",spill,698,2.005589548034507,sept02/normal,0.02285609765551719,-0.07038539620757679,0.15359924190023605
+late,normal,point1,all pairs,f1,12021,0.24515706369153967,sept02/normal,-0.03598936723571931,-0.04031078637074766,-0.03149548269142867
+late,normal,point1,all pairs,f2,12021,0.40180598507223975,sept02/normal,-0.04917977879871605,-0.05570673896383531,-0.04221240451310179
+late,normal,point1,all pairs,f4,12021,0.5928851324624831,sept02/normal,-0.042827590227662825,-0.05069283126122451,-0.035316656143597254
+late,normal,point1,all pairs,spill,12021,9.545933979348069,sept02/normal,-4.7888138699132545,-7.1296443240974225,-3.1554051925807065
+late,normal,point1,different species,f1,7738,0.2587393119738587,sept02/normal,-0.04053869359702307,-0.046399518091965325,-0.0345884368341185
+late,normal,point1,different species,f2,7738,0.4216095700826711,sept02/normal,-0.05437537970198186,-0.06311201072587942,-0.04584415337831918
+late,normal,point1,different species,f4,7738,0.6153304660393001,sept02/normal,-0.04458132572565864,-0.05514356746770571,-0.03433620757717552
+late,normal,point1,different species,spill,7738,5.1358823083128655,sept02/normal,-6.499319408519807,-9.745695609340123,-4.237858689688701
+late,normal,point1,same species,f1,4283,0.22061832047216426,sept02/normal,-0.027770201374461193,-0.034836719033957755,-0.01999133712877127
+late,normal,point1,same species,f2,4283,0.3660272923776991,sept02/normal,-0.039793003223308455,-0.050339903396022026,-0.028007453239735972
+late,normal,point1,same species,f4,4283,0.5523336519074024,sept02/normal,-0.03965915565295079,-0.050350554532676055,-0.02790606954375109
+late,normal,point1,same species,spill,4283,17.51347538267994,sept02/normal,-1.6984818928557,-3.0293776062807076,-0.640992966809922
+late,normal,point1,conifer-deciduous,f1,3318,0.27724874566781577,sept02/normal,-0.0406537035843279,-0.0505309009333064,-0.030145361086345336
+late,normal,point1,conifer-deciduous,f2,3318,0.44792642607569055,sept02/normal,-0.052511984026291814,-0.06462810055953676,-0.040143177591643875
+late,normal,point1,conifer-deciduous,f4,3318,0.6461610416816902,sept02/normal,-0.03801827914472986,-0.05001002861010721,-0.026526018055498073
+late,normal,point1,conifer-deciduous,spill,3318,3.714384665293215,sept02/normal,-8.156482664010904,-13.133245525887407,-4.561932208863941
+late,normal,point1,"deciduous-deciduous, different species",f1,3189,0.22835392016551007,sept02/normal,-0.04619212767070181,-0.05565765573626974,-0.036945150996177165
+late,normal,point1,"deciduous-deciduous, different species",f2,3189,0.37743925604805867,sept02/normal,-0.06190428550241222,-0.07466256713178743,-0.049527500931553226
+late,normal,point1,"deciduous-deciduous, different species",f4,3189,0.5601393963087572,sept02/normal,-0.059521661913367115,-0.07468445263111574,-0.04473097635523325
+late,normal,point1,"deciduous-deciduous, different species",spill,3189,5.125123856508917,sept02/normal,-5.603131287330833,-8.110551163934963,-3.6417627213913626
+late,normal,point1,"conifer-conifer, different species",f1,698,0.25923040049728574,sept02/normal,-0.030898437874262868,-0.04586194519804682,-0.020774703972157024
+late,normal,point1,"conifer-conifer, different species",f2,698,0.43629196236856244,sept02/normal,-0.04071753451348436,-0.057259784172041334,-0.02572361204875305
+late,normal,point1,"conifer-conifer, different species",f4,698,0.6643262398595118,sept02/normal,-0.013447276477466314,-0.035216356141165965,0.0010249496009009968
+late,normal,point1,"conifer-conifer, different species",spill,698,15.041850200877912,sept02/normal,-7.733214737877247,-20.32174181974686,0.1528385476426583
+late,normal,tight,all pairs,f1,12021,0.4202417116770416,sept02/normal,-0.04940884561109759,-0.05469932673869363,-0.04458160696445299
+late,normal,tight,all pairs,f2,12021,0.6447825586224635,sept02/normal,-0.04604807826689582,-0.05185747084522021,-0.041265747908177504
+late,normal,tight,all pairs,f4,12021,0.8441713790056306,sept02/normal,-0.02309909271042703,-0.028329697157061972,-0.018478339993748538
+late,normal,tight,all pairs,spill,12021,1.8376743211184454,sept02/normal,0.03905588008739513,-0.00062944054269936,0.07595113072089586
+late,normal,tight,different species,f1,7738,0.4366733204860317,sept02/normal,-0.04981006342509877,-0.056177133135415586,-0.0440986286629441
+late,normal,tight,different species,f2,7738,0.6632217045258417,sept02/normal,-0.04617166706740365,-0.05304655157039806,-0.04070383077205575
+late,normal,tight,different species,f4,7738,0.8575552097756872,sept02/normal,-0.022258909996408272,-0.027871306888360325,-0.017505371893963277
+late,normal,tight,different species,spill,7738,1.5835824018265197,sept02/normal,0.024776270556666584,-0.016473816354116634,0.05931332671816593
+late,normal,tight,same species,f1,4283,0.39055509272678113,sept02/normal,-0.048683974388883944,-0.05554333403732203,-0.0418226900886272
+late,normal,tight,same species,f2,4283,0.6114689674479732,sept02/normal,-0.045824793154047444,-0.05334845305173826,-0.03921210372480591
+late,normal,tight,same species,f4,4283,0.8199911122536581,sept02/normal,-0.02461703196820829,-0.032054863724823496,-0.017933992026698174
+late,normal,tight,same species,spill,4283,2.296736490504605,sept02/normal,0.06485453022719842,-0.006728029133454047,0.13897707786677754
+late,normal,tight,conifer-deciduous,f1,3318,0.4719196120199333,sept02/normal,-0.04100769878439319,-0.04794602436553474,-0.03384638763034895
+late,normal,tight,conifer-deciduous,f2,3318,0.7049165264264896,sept02/normal,-0.03563993779291176,-0.04403911636357375,-0.028251056730292507
+late,normal,tight,conifer-deciduous,f4,3318,0.8879481950450613,sept02/normal,-0.014388507678567957,-0.022229445644838183,-0.008901592693930706
+late,normal,tight,conifer-deciduous,spill,3318,1.5357632386594235,sept02/normal,-0.037854821662814155,-0.09572227903421082,0.01443804681506185
+late,normal,tight,"deciduous-deciduous, different species",f1,3189,0.3895428322517162,sept02/normal,-0.06209472079736772,-0.06831722572991335,-0.05591671147118262
+late,normal,tight,"deciduous-deciduous, different species",f2,3189,0.6072032909985017,sept02/normal,-0.05828352336795731,-0.06441539401175664,-0.05215209023013422
+late,normal,tight,"deciduous-deciduous, different species",f4,3189,0.8143878486109934,sept02/normal,-0.03167106811149174,-0.038468984156374376,-0.02540561383891034
+late,normal,tight,"deciduous-deciduous, different species",spill,3189,1.5957363220879945,sept02/normal,0.049506957876416395,-0.01751428979178762,0.11568718038095405
+late,normal,tight,"conifer-conifer, different species",f1,698,0.4534079641412226,sept02/normal,-0.035395054373412255,-0.05249136655725312,-0.023423075900624115
+late,normal,tight,"conifer-conifer, different species",f2,698,0.6878202011570068,sept02/normal,-0.037649755869309645,-0.04875765197199673,-0.028572840696101845
+late,normal,tight,"conifer-conifer, different species",f4,698,0.8842277325407278,sept02/normal,-0.013036556059748138,-0.018552739824701476,-0.008081023676379336
+late,normal,tight,"conifer-conifer, different species",spill,698,1.932501067300101,sept02/normal,0.048545859975569775,-0.021821845387381147,0.13438317146330256
+late,normal,jitter,all crowns,iou,4058,0.790832874029463,sept02/normal,-0.008090775891934777,-0.009411846168849559,-0.006561932120478042
+late,normal,jitter,all crowns,bf1,4058,0.45331898451254876,sept02/normal,-0.04584975721975977,-0.04921666671703711,-0.042058492572374546
+late,normal,jitter,all crowns,bf2,4058,0.6702234026949954,sept02/normal,-0.03952584723103821,-0.04293472207700976,-0.03572312483106702
+late,normal,jitter,all crowns,bf4,4058,0.8521401483808259,sept02/normal,-0.01578821546807532,-0.018856436994621327,-0.012834784942419767
+late,normal,point1,all crowns,iou,4058,0.6145093339317166,sept02/normal,0.007449004855361086,0.0019694324337536633,0.013547828404371532
+late,normal,point1,all crowns,bf1,4058,0.2918191845171882,sept02/normal,-0.02692156568446917,-0.03125106772124461,-0.022010977899894243
+late,normal,point1,all crowns,bf2,4058,0.4544469528178319,sept02/normal,-0.027501705387032803,-0.03411212856866224,-0.020611879959170878
+late,normal,point1,all crowns,bf4,4058,0.6280368195361071,sept02/normal,-0.00932158238300567,-0.016249446161780604,-0.001813115298503662
+late,normal,tight,all crowns,iou,4058,0.8067315413213315,sept02/normal,-0.004841768458412106,-0.006273732204722454,-0.003312483329171712
+late,normal,tight,all crowns,bf1,4058,0.48310875190599833,sept02/normal,-0.03873724739561187,-0.042544107706327355,-0.03498513662653874
+late,normal,tight,all crowns,bf2,4058,0.7039804923646801,sept02/normal,-0.030385882958823867,-0.03441627865931346,-0.026542764567187065
+late,normal,tight,all crowns,bf4,4058,0.8769323080037095,sept02/normal,-0.00942570680691032,-0.012295181182228308,-0.006802347702022645
+attn,normal,jitter,all pairs,f1,12021,0.4547927726035926,sept02/amp,0.005995800087884973,0.004482851180967355,0.007752626060844688
+attn,normal,jitter,all pairs,f2,12021,0.6722524177179746,sept02/amp,0.006731684046121803,0.004734716760943295,0.00877777164157585
+attn,normal,jitter,all pairs,f4,12021,0.8512030730524178,sept02/amp,0.004935194535204153,0.003204437355287385,0.006890425563112035
+attn,normal,jitter,all pairs,spill,12021,1.9098939749214436,sept02/amp,0.008223502469882451,-0.012684324355890163,0.026726405967760856
+attn,normal,jitter,different species,f1,7738,0.47351294103913977,sept02/amp,0.006317109502873718,0.00424797089424463,0.008589457777962058
+attn,normal,jitter,different species,f2,7738,0.693447735647821,sept02/amp,0.007882698078350082,0.005757915883242171,0.010223507745715043
+attn,normal,jitter,different species,f4,7738,0.865780965318497,sept02/amp,0.005503122266783159,0.0035201440619267573,0.007846076262320839
+attn,normal,jitter,different species,spill,7738,1.647881039742082,sept02/amp,-0.018315906176525707,-0.050620696437942404,0.01172734398850931
+attn,normal,jitter,same species,f1,4283,0.42097146432568805,sept02/amp,0.00541529757721887,0.0022555836606600915,0.008779664476681426
+attn,normal,jitter,same species,f2,4283,0.6339593123849953,sept02/amp,0.0046521728200227055,0.0008738027878648408,0.008930946071654022
+attn,normal,jitter,same species,f4,4283,0.824865522187388,sept02/amp,0.003909132245463702,0.0003915262654694773,0.007839952324698685
+attn,normal,jitter,same species,spill,4283,2.3832668659832925,sept02/amp,0.05617165659220473,0.011869619584612147,0.09809729488522648
+attn,normal,jitter,conifer-deciduous,f1,3318,0.49867368781914684,sept02/amp,0.006921273314945385,0.004033117260313437,0.010161907010252096
+attn,normal,jitter,conifer-deciduous,f2,3318,0.7234437408899709,sept02/amp,0.008430907552057772,0.004941213531414208,0.012617974883245764
+attn,normal,jitter,conifer-deciduous,f4,3318,0.8895687949524655,sept02/amp,0.004931905516700505,0.002601987679604126,0.007496367007636171
+attn,normal,jitter,conifer-deciduous,spill,3318,1.6157578350078583,sept02/amp,-0.0638529850400939,-0.1239967601255215,-0.004704378581080943
+attn,normal,jitter,"deciduous-deciduous, different species",f1,3189,0.43850156763133336,sept02/amp,0.005373651165774899,0.001680758975998305,0.00942325400352783
+attn,normal,jitter,"deciduous-deciduous, different species",f2,3189,0.6502521299371672,sept02/amp,0.006779218539364302,0.003932282449969869,0.010028568123426099
+attn,normal,jitter,"deciduous-deciduous, different species",f4,3189,0.830767529326155,sept02/amp,0.005846995573338822,0.0021480695358800156,0.010090381617981353
+attn,normal,jitter,"deciduous-deciduous, different species",spill,3189,1.659820380321962,sept02/amp,0.016244541273585714,-0.01711377809848062,0.04372960038859331
+attn,normal,jitter,"conifer-conifer, different species",f1,698,0.48201599459022004,sept02/amp,0.00902319049408306,0.0022681783662178135,0.014539646134184674
+attn,normal,jitter,"conifer-conifer, different species",f2,698,0.7039740753181396,sept02/amp,0.008683963502567612,0.00031128253944334976,0.016305991590491647
+attn,normal,jitter,"conifer-conifer, different species",f4,698,0.8780270768081954,sept02/amp,0.0042108031473435305,-0.004321285004680987,0.010179671996554823
+attn,normal,jitter,"conifer-conifer, different species",spill,698,2.0262041042632553,sept02/amp,0.04631048766545934,-0.09101420194717212,0.22630588882923527
+attn,normal,point1,all pairs,f1,12021,0.29193111246838716,sept02/amp,0.010025142765283334,0.006311333242792178,0.01384266601819984
+attn,normal,point1,all pairs,f2,12021,0.4656375890059149,sept02/amp,0.015138593155302913,0.009981932931797256,0.020808612701996666
+attn,normal,point1,all pairs,f4,12021,0.652967550386519,sept02/amp,0.01774271572660437,0.01254994523746018,0.02394856063683974
+attn,normal,point1,all pairs,spill,12021,15.572645877569247,sept02/amp,1.2849397456328968,-0.43246992008883994,2.7044385775860587
+attn,normal,point1,different species,f1,7738,0.311668840567578,sept02/amp,0.01237940606842017,0.007958616025585083,0.01718574362876615
+attn,normal,point1,different species,f2,7738,0.4941828245352355,sept02/amp,0.019551696013637446,0.014029368668059176,0.026198509491415056
+attn,normal,point1,different species,f4,7738,0.6822186020473163,sept02/amp,0.023157089954536383,0.016801042277591535,0.03106484064562307
+attn,normal,point1,different species,spill,7738,10.429790112080047,sept02/amp,-0.9462742449984146,-3.432612965238086,0.9382564464326909
+attn,normal,point1,same species,f1,4283,0.2562714019777175,sept02/amp,0.005771748079391938,0.0004516086617111321,0.010778417982655665
+attn,normal,point1,same species,f2,4283,0.41406555246006305,sept02/amp,0.007165539240338492,3.7344654285835906e-05,0.014186714634212299
+attn,normal,point1,same species,f4,4283,0.6001203316727088,sept02/amp,0.007960687294258372,-0.00026821113892160254,0.015692331427621234
+attn,normal,point1,same species,spill,4283,24.86412799602721,sept02/amp,5.316023999544894,3.677320027762034,7.091327197783893
+attn,normal,point1,conifer-deciduous,f1,3318,0.3292733400527607,sept02/amp,0.011616007120284837,0.003872579867334069,0.018856630134911966
+attn,normal,point1,conifer-deciduous,f2,3318,0.5171311867337662,sept02/amp,0.017651635427857366,0.009402352885479682,0.02634557958838744
+attn,normal,point1,conifer-deciduous,f4,3318,0.7069942029660468,sept02/amp,0.022054486978348675,0.014510408790230982,0.0303056943207308
+attn,normal,point1,conifer-deciduous,spill,3318,9.208877176477928,sept02/amp,-1.9039620880131323,-6.133926861240399,1.5247794591475483
+attn,normal,point1,"deciduous-deciduous, different species",f1,3189,0.2847507504593819,sept02/amp,0.011433723849456776,0.005108373327050918,0.01822191354187742
+attn,normal,point1,"deciduous-deciduous, different species",f2,3189,0.45702180819262334,sept02/amp,0.02021236896827249,0.011288967030200277,0.029775809141036346
+attn,normal,point1,"deciduous-deciduous, different species",f4,3189,0.6418384065054571,sept02/amp,0.025282075458053825,0.01590605019047453,0.03562497098065128
+attn,normal,point1,"deciduous-deciduous, different species",spill,3189,9.796607379376722,sept02/amp,-0.8816056562886182,-3.608054597200394,1.1639821527482823
+attn,normal,point1,"conifer-conifer, different species",f1,698,0.3093809311188979,sept02/amp,0.01781384416560109,0.005854689825878512,0.02988119730199977
+attn,normal,point1,"conifer-conifer, different species",f2,698,0.4936059954092233,sept02/amp,0.021640624937527286,0.008403225387997341,0.03887693314554084
+attn,normal,point1,"conifer-conifer, different species",f4,698,0.6862888252775254,sept02/amp,0.01619361006055549,-0.006982657372717409,0.04118158288435905
+attn,normal,point1,"conifer-conifer, different species",spill,698,25.627111876828863,sept02/amp,1.929446468031781,-6.467181183125452,8.124597680038697
+attn,normal,point3,all pairs,f1,12021,0.2618229618454722,sept02/amp,0.04075730286980034,0.03607144591684221,0.04489708570901774
+attn,normal,point3,all pairs,f2,12021,0.4316311946587873,sept02/amp,0.056199721254733534,0.049693560193219424,0.06198081225866747
+attn,normal,point3,all pairs,f4,12021,0.6266191835840479,sept02/amp,0.06049825692139517,0.05332443857668099,0.06783084813531794
+attn,normal,point3,all pairs,spill,12021,15.696719248015729,sept02/amp,1.5219684742387236,-0.3929065748176276,3.07093312374118
+attn,normal,point3,different species,f1,7738,0.27934360818830467,sept02/amp,0.04662076985133602,0.04176743632014174,0.051520842019917586
+attn,normal,point3,different species,f2,7738,0.458710217625668,sept02/amp,0.06535902921568547,0.05874994775375882,0.07170577731988427
+attn,normal,point3,different species,f4,7738,0.6553538592472712,sept02/amp,0.06962724677845052,0.06242869565595273,0.07748013005006445
+attn,normal,point3,different species,spill,7738,10.793283433729766,sept02/amp,-0.9160492023287125,-3.6061669338041966,1.0357129219377479
+attn,normal,point3,same species,f1,4283,0.23016880321814615,sept02/amp,0.030163908636056915,0.023370991672870697,0.036045608045477816
+attn,normal,point3,same species,f2,4283,0.3827081314512873,sept02/amp,0.03965180507405503,0.03031419933651782,0.04787695939300041
+attn,normal,point3,same species,f4,4283,0.5747048897988456,sept02/amp,0.04400511577876284,0.03304345649244228,0.05434202460594778
+attn,normal,point3,same species,spill,4283,24.55564671263043,sept02/amp,5.926680307364763,4.234395417136152,7.758507631435696
+attn,normal,point3,conifer-deciduous,f1,3318,0.2949868253322479,sept02/amp,0.05410961401983302,0.047713177384170025,0.0597975687233075
+attn,normal,point3,conifer-deciduous,f2,3318,0.480578261891951,sept02/amp,0.07424053840573447,0.06631930495921314,0.08192499698041363
+attn,normal,point3,conifer-deciduous,f4,3318,0.6806233360617634,sept02/amp,0.0775903047515187,0.06840350282820011,0.08845334766779557
+attn,normal,point3,conifer-deciduous,spill,3318,9.43561400441276,sept02/amp,-2.120514299836634,-6.414442642282937,1.2732666822321201
+attn,normal,point3,"deciduous-deciduous, different species",f1,3189,0.2513776682263665,sept02/amp,0.03817628158680163,0.03166622656691697,0.0453914166165019
+attn,normal,point3,"deciduous-deciduous, different species",f2,3189,0.4194509343023275,sept02/amp,0.05568683224119652,0.046221578647499935,0.0662352340648071
+attn,normal,point3,"deciduous-deciduous, different species",f4,3189,0.61253494049024,sept02/amp,0.06262554893587656,0.05261849414998939,0.07385123011055607
+attn,normal,point3,"deciduous-deciduous, different species",spill,3189,10.499783185003132,sept02/amp,-0.47787471488042454,-3.175248259481457,1.8005083749066846
+attn,normal,point3,"conifer-conifer, different species",f1,698,0.2837755423537028,sept02/amp,0.051101486780806615,0.040788346855309604,0.06280021991727079
+attn,normal,point3,"conifer-conifer, different species",f2,698,0.4639283899406656,sept02/amp,0.06698770928884819,0.052463323492382634,0.07954395490645423
+attn,normal,point3,"conifer-conifer, different species",f4,698,0.662245946557243,sept02/amp,0.06288838677414627,0.04683422300736847,0.07928938418622784
+attn,normal,point3,"conifer-conifer, different species",spill,698,25.46468405783092,sept02/amp,1.3732172125875706,-7.732688892423245,7.432299309530602
+attn,normal,tight,all pairs,f1,12021,0.4735846135786391,sept02/amp,0.005328786902573756,0.0034085511752281806,0.007416237171812691
+attn,normal,tight,all pairs,f2,12021,0.6953034102289238,sept02/amp,0.005461847747798059,0.0038778171782515207,0.007373500434250315
+attn,normal,tight,all pairs,f4,12021,0.8696234689461225,sept02/amp,0.0028395299793525994,0.0015334591177424669,0.004396257878400407
+attn,normal,tight,all pairs,spill,12021,1.8174366513665046,sept02/amp,0.0067105421572458065,-0.014365531399108364,0.02851031210743855
+attn,normal,tight,different species,f1,7738,0.4917683821169704,sept02/amp,0.0061742822789858645,0.003683751542551013,0.008718963219164181
+attn,normal,tight,different species,f2,7738,0.7147779957742745,sept02/amp,0.005940670714751235,0.003537121253186181,0.008607778897028304
+attn,normal,tight,different species,f4,7738,0.882756589656536,sept02/amp,0.003226529306682825,0.0015995954105888167,0.005130383300389077
+attn,normal,tight,different species,spill,7738,1.5589158245865877,sept02/amp,-0.01255608637305277,-0.04457674005561903,0.018084873162852816
+attn,normal,tight,same species,f1,4283,0.44073240695953864,sept02/amp,0.0038012493768495186,0.00013211490292216034,0.007518026293248564
+attn,normal,tight,same species,f2,4283,0.6601191134860044,sept02/amp,0.004596769037015038,0.0014649351293646155,0.00788738972990385
+attn,normal,tight,same species,f4,4283,0.8458961544335893,sept02/amp,0.002140346977979429,-0.0006225706995592935,0.00492318901161306
+attn,normal,tight,same species,spill,4283,2.2845004285374118,sept02/amp,0.04151912762711512,0.007402730482284182,0.08049246660731799
+attn,normal,tight,conifer-deciduous,f1,3318,0.519163853303801,sept02/amp,0.007648900724750466,0.004164187496962249,0.011339649594928133
+attn,normal,tight,conifer-deciduous,f2,3318,0.7454132558099026,sept02/amp,0.006314786702306764,0.00251565482322995,0.010599333387756203
+attn,normal,tight,conifer-deciduous,f4,3318,0.9044101947091713,sept02/amp,0.0021065415459870936,-0.0002020645108080487,0.005299989403923775
+attn,normal,tight,conifer-deciduous,spill,3318,1.5087654202181064,sept02/amp,-0.08953730012897071,-0.1385673335776212,-0.04361860322870632
+attn,normal,tight,"deciduous-deciduous, different species",f1,3189,0.4561650588890802,sept02/amp,0.0053715880927591485,0.0022983272778671015,0.008514310154738053
+attn,normal,tight,"deciduous-deciduous, different species",f2,3189,0.6717645974656495,sept02/amp,0.006086062669800949,0.0029632573155647444,0.008905525921845589
+attn,normal,tight,"deciduous-deciduous, different species",f4,3189,0.8493170605704421,sept02/amp,0.003917287882061362,0.000839906371622668,0.006814726541167487
+attn,normal,tight,"deciduous-deciduous, different species",spill,3189,1.583535044127231,sept02/amp,0.03689959797319162,-0.008732727000602358,0.08151927156909704
+attn,normal,tight,"conifer-conifer, different species",f1,698,0.4977004731198733,sept02/amp,0.008935149380826117,-0.0011305869978396248,0.014938785351869677
+attn,normal,tight,"conifer-conifer, different species",f2,698,0.7313534813627223,sept02/amp,0.007363890583599969,0.0011224258202046982,0.011801854370975655
+attn,normal,tight,"conifer-conifer, different species",f4,698,0.9009602042167235,sept02/amp,0.004836230169045115,0.0010253129543944474,0.009787541986361397
+attn,normal,tight,"conifer-conifer, different species",spill,698,1.9511460768211564,sept02/amp,0.07989322654540755,-0.019337720250381912,0.21511490883260173
+attn,normal,jitter,all crowns,iou,4058,0.8010846207990007,sept02/amp,0.002673268433926891,0.0018188620619486492,0.0036740107485845022
+attn,normal,jitter,all crowns,bf1,4058,0.502204731022041,sept02/amp,0.0036122333340011695,0.0021475066780797473,0.005199983193785195
+attn,normal,jitter,all crowns,bf2,4058,0.7137769690261151,sept02/amp,0.004903595971099472,0.003380801332838677,0.006621387197364977
+attn,normal,jitter,all crowns,bf4,4058,0.8713224962244748,sept02/amp,0.003853417057571525,0.002556321662097288,0.005439384179315167
+attn,normal,point1,all crowns,iou,4058,0.6032102817489963,sept02/amp,-0.002802385462995095,-0.007309465813370665,0.0018589191286859617
+attn,normal,point1,all crowns,bf1,4058,0.3191566372382125,sept02/amp,0.0017375313308215339,-0.0011813712767080062,0.0048677976611544065
+attn,normal,point1,all crowns,bf2,4058,0.48218064443655595,sept02/amp,0.002285827035859927,-0.0019087848950445957,0.0069998676603161255
+attn,normal,point1,all crowns,bf4,4058,0.6350652154404614,sept02/amp,-0.0009666410865994055,-0.006449799931017582,0.0050317810890171625
+attn,normal,point3,all crowns,iou,4058,0.5881925311380088,sept02/amp,0.030830436037286975,0.02427903711674224,0.03797382442033465
+attn,normal,point3,all crowns,bf1,4058,0.2954247608759276,sept02/amp,0.03201851304789262,0.02775366218903637,0.0363921249869623
+attn,normal,point3,all crowns,bf2,4058,0.4580693536553396,sept02/amp,0.03940309681728132,0.03404147615523284,0.04565598639213925
+attn,normal,point3,all crowns,bf4,4058,0.6192863734328253,sept02/amp,0.03400174923174863,0.026789413520116816,0.0426718324782192
+attn,normal,tight,all crowns,iou,4058,0.8122955388999001,sept02/amp,0.001366638260781801,0.0007006005563127963,0.002076601146996105
+attn,normal,tight,all crowns,bf1,4058,0.5232081060125233,sept02/amp,0.0027111450818356037,0.0010648969864108526,0.004407759421461597
+attn,normal,tight,all crowns,bf2,4058,0.7359890072185431,sept02/amp,0.0027804851025592285,0.0015112166405000299,0.0040268400471234365
+attn,normal,tight,all crowns,bf4,4058,0.8876833761251449,sept02/amp,0.0019159537521539988,0.0011520909515715311,0.002783821570866044
+taf_aux,normal,jitter,all pairs,f1,12021,0.4461660053780196,sept02/amp,-0.002630967137687977,-0.004985888866228077,-0.000273374295203017
+taf_aux,normal,jitter,all pairs,f2,12021,0.6642231885899224,sept02/amp,-0.0012975450819304236,-0.0038074808289745915,0.001212704494301129
+taf_aux,normal,jitter,all pairs,f4,12021,0.8465569449992559,sept02/amp,0.00028906648204230737,-0.0017901335102688527,0.002564550063292013
+taf_aux,normal,jitter,all pairs,spill,12021,1.8496998820499544,sept02/amp,-0.051970590401607016,-0.09244326274504648,-0.018743783461174165
+taf_aux,normal,jitter,different species,f1,7738,0.4648153552847385,sept02/amp,-0.002380476251527627,-0.005026947194941309,-3.4942568683934104e-06
+taf_aux,normal,jitter,different species,f2,7738,0.6855076508379908,sept02/amp,-5.738673148009438e-05,-0.0025044297662598592,0.0026036855274302662
+taf_aux,normal,jitter,different species,f4,7738,0.8604436252956255,sept02/amp,0.00016578224391142156,-0.001979021711984309,0.002803445970462585
+taf_aux,normal,jitter,different species,spill,7738,1.5677340073353823,sept02/amp,-0.09846293858322538,-0.14422212850407548,-0.06052502315569259
+taf_aux,normal,jitter,same species,f1,4283,0.41247264334715555,sept02/amp,-0.0030835234013136576,-0.007011442797282819,0.0009284413687226612
+taf_aux,normal,jitter,same species,f2,4283,0.6257690282173908,sept02/amp,-0.003538111347581753,-0.00734190246251155,0.00036510587408061297
+taf_aux,normal,jitter,same species,f4,4283,0.8214681912908022,sept02/amp,0.0005118013488778886,-0.003282882745007514,0.004595318026271686
+taf_aux,normal,jitter,same species,spill,4283,2.3591213012751133,sept02/amp,0.03202609188402527,-0.02555065142698662,0.09016834600975408
+taf_aux,normal,jitter,conifer-deciduous,f1,3318,0.48766190032922513,sept02/amp,-0.004090514174976386,-0.00733635376970994,-0.0010718055408825999
+taf_aux,normal,jitter,conifer-deciduous,f2,3318,0.7131910895312176,sept02/amp,-0.0018217438066956378,-0.005246788935094459,0.0018397805750263237
+taf_aux,normal,jitter,conifer-deciduous,f4,3318,0.8833469244462424,sept02/amp,-0.0012899649895225169,-0.00385709703160864,0.0017773508688083738
+taf_aux,normal,jitter,conifer-deciduous,spill,3318,1.5493394653684571,sept02/amp,-0.13027135467949508,-0.20784811915045429,-0.06734307634335121
+taf_aux,normal,jitter,"deciduous-deciduous, different species",f1,3189,0.42993128890647114,sept02/amp,-0.0031966275590873056,-0.007266103652716046,0.00034934644573256473
+taf_aux,normal,jitter,"deciduous-deciduous, different species",f2,3189,0.6435711717397204,sept02/amp,9.826034191760909e-05,-0.0037186856373829604,0.0034309755529342983
+taf_aux,normal,jitter,"deciduous-deciduous, different species",f4,3189,0.8256754371770773,sept02/amp,0.0007549034242609994,-0.0029000878431153137,0.004579171256063996
+taf_aux,normal,jitter,"deciduous-deciduous, different species",spill,3189,1.5606982415136486,sept02/amp,-0.0828775975347278,-0.1352636960745475,-0.036127599700175726
+taf_aux,normal,jitter,"conifer-conifer, different species",f1,698,0.4813095314302876,sept02/amp,0.008316727334150701,0.0017076964665246575,0.015713771951191582
+taf_aux,normal,jitter,"conifer-conifer, different species",f2,698,0.7034374791025784,sept02/amp,0.008147367287006485,0.0015418681046000268,0.01425857159490365
+taf_aux,normal,jitter,"conifer-conifer, different species",f4,698,0.8795424367979621,sept02/amp,0.005726163137110331,-0.005597462248811046,0.013120994727328573
+taf_aux,normal,jitter,"conifer-conifer, different species",spill,698,1.9076267573791077,sept02/amp,-0.07226685921868849,-0.1882587861097183,0.0933386398089539
+taf_aux,normal,point1,all pairs,f1,12021,0.290255776035297,sept02/amp,0.008349806332193135,0.004091571663282713,0.012298550207574605
+taf_aux,normal,point1,all pairs,f2,12021,0.4682306865244224,sept02/amp,0.017731690673810478,0.011838766237296162,0.02395234841747504
+taf_aux,normal,point1,all pairs,f4,12021,0.6638848623811179,sept02/amp,0.02866002772120323,0.02219777568873694,0.036142744007660314
+taf_aux,normal,point1,all pairs,spill,12021,13.72781653457181,sept02/amp,-0.5598895973645455,-3.1657147476801972,1.5226933947491814
+taf_aux,normal,point1,different species,f1,7738,0.3073304838580167,sept02/amp,0.008041049358858857,0.003260682021860464,0.012741163834779965
+taf_aux,normal,point1,different species,f2,7738,0.49300664326545457,sept02/amp,0.018375514743856552,0.011571622948739093,0.025802888265146387
+taf_aux,normal,point1,different species,f4,7738,0.6907838685442773,sept02/amp,0.031722356451497444,0.024346818542464847,0.04015356072061621
+taf_aux,normal,point1,different species,spill,7738,8.964527284757658,sept02/amp,-2.4115370723208067,-5.739220400055935,0.059812287435521236
+taf_aux,normal,point1,same species,f1,4283,0.25940728452649364,sept02/amp,0.00890763062816807,0.0030431519096376955,0.014605099714069928
+taf_aux,normal,point1,same species,f2,4283,0.4234685213920136,sept02/amp,0.01656850817228899,0.009498064279000925,0.023710686449870778
+taf_aux,normal,point1,same species,f4,4283,0.6152870314937661,sept02/amp,0.02312738711531562,0.014060935724313722,0.0325576718073167
+taf_aux,normal,point1,same species,spill,4283,22.333544345699966,sept02/amp,2.785440349217651,0.34227216894754486,5.463241670054634
+taf_aux,normal,point1,conifer-deciduous,f1,3318,0.32669363149922825,sept02/amp,0.00903629856675239,0.002429300232641033,0.01588560867183372
+taf_aux,normal,point1,conifer-deciduous,f2,3318,0.5174727976315464,sept02/amp,0.017993246325637438,0.007977149477012767,0.028647730219564852
+taf_aux,normal,point1,conifer-deciduous,f4,3318,0.7177227800120831,sept02/amp,0.03278306402438509,0.022124773413830807,0.044828786762169615
+taf_aux,normal,point1,conifer-deciduous,spill,3318,9.016574733952842,sept02/amp,-2.0962645305382184,-7.296662509276437,1.8141847065284344
+taf_aux,normal,point1,"deciduous-deciduous, different species",f1,3189,0.2766142756849261,sept02/amp,0.00329724907500088,-0.00264445402387058,0.010005345085808998
+taf_aux,normal,point1,"deciduous-deciduous, different species",f2,3189,0.45206248524591963,sept02/amp,0.015253046021568894,0.0074139749054032075,0.02391007098117503
+taf_aux,normal,point1,"deciduous-deciduous, different species",f4,3189,0.6480830975160409,sept02/amp,0.03152676646863765,0.023274844914369233,0.04020247375284988
+taf_aux,normal,point1,"deciduous-deciduous, different species",spill,3189,7.915272452827879,sept02/amp,-2.7629405828374605,-5.971919570752349,-0.09876398939671059
+taf_aux,normal,point1,"conifer-conifer, different species",f1,698,0.3108878614114728,sept02/amp,0.019320774458175975,0.004859797765876852,0.03181589204120691
+taf_aux,normal,point1,"conifer-conifer, different species",f2,698,0.5054801666567013,sept02/amp,0.03351479618500521,0.013627678143997101,0.05177638826338255
+taf_aux,normal,point1,"conifer-conifer, different species",f4,698,0.7084658914817005,sept02/amp,0.03837067626473056,0.01199973333073607,0.06230801969451539
+taf_aux,normal,point1,"conifer-conifer, different species",spill,698,19.209907665639143,sept02/amp,-4.487757743157934,-16.241761234402325,3.1062428614348363
+taf_aux,normal,point3,all pairs,f1,12021,0.24665668091122678,sept02/amp,0.025591021935554927,0.02001179611142359,0.030252655369459536
+taf_aux,normal,point3,all pairs,f2,12021,0.4120592667080776,sept02/amp,0.03662779330402383,0.02943946725057633,0.043089468292404245
+taf_aux,normal,point3,all pairs,f4,12021,0.6105771336790401,sept02/amp,0.0444562070163874,0.03664554162343753,0.05297298391659582
+taf_aux,normal,point3,all pairs,spill,12021,13.115975496877182,sept02/amp,-1.058775276899823,-3.9372960712970877,1.2962994838947373
+taf_aux,normal,point3,different species,f1,7738,0.26091742591450784,sept02/amp,0.028194587577539204,0.021650782701621955,0.033695469739965934
+taf_aux,normal,point3,different species,f2,7738,0.4336674123612605,sept02/amp,0.040316223951277985,0.03280305414856136,0.04743429189079147
+taf_aux,normal,point3,different species,f4,7738,0.634841772257998,sept02/amp,0.04911515978917737,0.04111322468102927,0.05779747732323117
+taf_aux,normal,point3,different species,spill,7738,8.875222826648715,sept02/amp,-2.8341098094097634,-6.347321791319589,-0.283498810793081
+taf_aux,normal,point3,same species,f1,4283,0.22089211288988922,sept02/amp,0.020887218307800007,0.013356695013294026,0.028070234708021554
+taf_aux,normal,point3,same species,f2,4283,0.37302031479018616,sept02/amp,0.02996398841295388,0.02022816010997059,0.039122155042152974
+taf_aux,normal,point3,same species,f4,4283,0.5667387555973273,sept02/amp,0.03603898157724456,0.025912936698453726,0.047396777256633514
+taf_aux,normal,point3,same species,spill,4283,20.777648194105264,sept02/amp,2.148681788839594,-0.49889038411338116,5.048131780538289
+taf_aux,normal,point3,conifer-deciduous,f1,3318,0.27226132993350205,sept02/amp,0.03138411862108714,0.023149884589872372,0.038208330597663674
+taf_aux,normal,point3,conifer-deciduous,f2,3318,0.45010087221782075,sept02/amp,0.04376314873160418,0.03337334901820273,0.0525928030859972
+taf_aux,normal,point3,conifer-deciduous,f4,3318,0.6592310111130804,sept02/amp,0.056197979802835724,0.04476976358191418,0.06985530377852733
+taf_aux,normal,point3,conifer-deciduous,spill,3318,8.759670387215284,sept02/amp,-2.796457917034108,-8.085852102878988,1.2517471378720786
+taf_aux,normal,point3,"deciduous-deciduous, different species",f1,3189,0.2373095247069909,sept02/amp,0.024108138067426073,0.018247103134750888,0.03086068804028583
+taf_aux,normal,point3,"deciduous-deciduous, different species",f2,3189,0.3989583740979897,sept02/amp,0.03519427203685872,0.02748923409195393,0.04435860064493158
+taf_aux,normal,point3,"deciduous-deciduous, different species",f4,3189,0.5923098387292528,sept02/amp,0.04240044717488936,0.03252747017205455,0.05436523118397972
+taf_aux,normal,point3,"deciduous-deciduous, different species",spill,3189,8.046375659397386,sept02/amp,-2.931282240486171,-6.098857822001577,-0.25691469427780883
+taf_aux,normal,point3,"conifer-conifer, different species",f1,698,0.2639038427683389,sept02/amp,0.03122978719544277,0.017760203060411334,0.044306516941470996
+taf_aux,normal,point3,"conifer-conifer, different species",f2,698,0.4475117693174523,sept02/amp,0.050571088665634846,0.03393208413296306,0.06782199365127464
+taf_aux,normal,point3,"conifer-conifer, different species",f4,698,0.6539311162146251,sept02/amp,0.0545735564315284,0.03262701499713901,0.07552388262841914
+taf_aux,normal,point3,"conifer-conifer, different species",spill,698,18.37438371150746,sept02/amp,-5.717083133735892,-18.346923311599475,2.3909998960342747
+taf_aux,normal,tight,all pairs,f1,12021,0.4626794618488002,sept02/amp,-0.005576364827265154,-0.007695403658674925,-0.0031727169131395127
+taf_aux,normal,tight,all pairs,f2,12021,0.6855447567407803,sept02/amp,-0.004296805740345433,-0.006475560913246935,-0.0020050409478537274
+taf_aux,normal,tight,all pairs,f4,12021,0.8644077473398268,sept02/amp,-0.0023761916269429894,-0.004310444608104714,-0.00025842554259738435
+taf_aux,normal,tight,all pairs,spill,12021,1.7681654024505502,sept02/amp,-0.04256070675870838,-0.07719799594702476,-0.010565596811268974
+taf_aux,normal,tight,different species,f1,7738,0.4821789333056001,sept02/amp,-0.0034151665323844302,-0.0057066138693606,-0.000961178586336199
+taf_aux,normal,tight,different species,f2,7738,0.7054465209770409,sept02/amp,-0.003390804082482406,-0.005985402506401831,-0.00062538842559796
+taf_aux,normal,tight,different species,f4,7738,0.8770347891133933,sept02/amp,-0.002495271236459972,-0.0048954716404886025,-9.011707714686282e-06
+taf_aux,normal,tight,different species,spill,7738,1.4980041055740043,sept02/amp,-0.0734678053856362,-0.11614218999889979,-0.0340258515455179
+taf_aux,normal,tight,same species,f1,4283,0.4274502042880443,sept02/amp,-0.009480953294644807,-0.013152716244873843,-0.005567265197188688
+taf_aux,normal,tight,same species,f2,4283,0.6495886858418347,sept02/amp,-0.005933658607154704,-0.009257056156531227,-0.002418438832316558
+taf_aux,normal,tight,same species,f4,4283,0.8415947542873272,sept02/amp,-0.0021610531682826084,-0.005366917391272028,0.0013775115302491212
+taf_aux,normal,tight,same species,spill,4283,2.256259755761481,sept02/amp,0.013278454851183638,-0.04497762178401068,0.06948840201931787
+taf_aux,normal,tight,conifer-deciduous,f1,3318,0.5062807461629952,sept02/amp,-0.005234206416055446,-0.00916122841668499,-0.0011588196258793676
+taf_aux,normal,tight,conifer-deciduous,f2,3318,0.7340091284053137,sept02/amp,-0.0050893407022820115,-0.00978421055311825,-0.0005473134552608624
+taf_aux,normal,tight,conifer-deciduous,f4,3318,0.8998901533292869,sept02/amp,-0.002413499833897155,-0.00540855025638735,0.0014639849165186468
+taf_aux,normal,tight,conifer-deciduous,spill,3318,1.4626996885787982,sept02/amp,-0.1356030317682792,-0.19032419719403484,-0.08638663063876215
+taf_aux,normal,tight,"deciduous-deciduous, different species",f1,3189,0.4475507320874006,sept02/amp,-0.0032427387089203744,-0.006584137937880327,0.0006413150025368754
+taf_aux,normal,tight,"deciduous-deciduous, different species",f2,3189,0.6631122077551695,sept02/amp,-0.002566327040679056,-0.006595370407666856,0.0014080244122620172
+taf_aux,normal,tight,"deciduous-deciduous, different species",f4,3189,0.8430010775299878,sept02/amp,-0.0023986951583932583,-0.005638981910078717,0.0012272057374962608
+taf_aux,normal,tight,"deciduous-deciduous, different species",spill,3189,1.492118130329278,sept02/amp,-0.05451731582476134,-0.11458244627540179,0.0008076878740651832
+taf_aux,normal,tight,"conifer-conifer, different species",f1,698,0.4949781981018491,sept02/amp,0.00621287436280191,-0.004461478723160706,0.016696700105026198
+taf_aux,normal,tight,"conifer-conifer, different species",f2,698,0.7251287536836847,sept02/amp,0.0011391629045624126,-0.0058412286465343265,0.008802395308854325
+taf_aux,normal,tight,"conifer-conifer, different species",f4,698,0.8955335498892143,sept02/amp,-0.0005904241584641516,-0.0048549601068484495,0.0056272889134653436
+taf_aux,normal,tight,"conifer-conifer, different species",spill,698,1.9203232127597676,sept02/amp,0.049070362484018464,-0.06321006203409318,0.21705449760118278
+taf_aux,normal,jitter,all crowns,iou,4058,0.79799391573473,sept02/amp,-0.0004174366303437945,-0.0019849433356496533,0.0011012431699539806
+taf_aux,normal,jitter,all crowns,bf1,4058,0.4975190707013716,sept02/amp,-0.001073426986668207,-0.0031804467873079857,0.0008252209874184142
+taf_aux,normal,jitter,all crowns,bf2,4058,0.7090475428190731,sept02/amp,0.00017416976405748252,-0.002200481981752217,0.002457418601461139
+taf_aux,normal,jitter,all crowns,bf4,4058,0.8687991351377131,sept02/amp,0.0013300559708099811,-0.00035738579009376753,0.0032439884342502934
+taf_aux,normal,point1,all crowns,iou,4058,0.6124238001739383,sept02/amp,0.0064111329619469665,0.0009823833250334239,0.012032787445260814
+taf_aux,normal,point1,all crowns,bf1,4058,0.3152015765153384,sept02/amp,-0.0022175293920526458,-0.005872435336655262,0.001401602577930197
+taf_aux,normal,point1,all crowns,bf2,4058,0.48058445438145164,sept02/amp,0.0006896369807556186,-0.004432921965133615,0.005900496039485051
+taf_aux,normal,point1,all crowns,bf4,4058,0.6391078624885225,sept02/amp,0.0030760059614616257,-0.003794335990432296,0.010038173977034758
+taf_aux,normal,point3,all crowns,iou,4058,0.5794337294638044,sept02/amp,0.022071634363082536,0.014698824466428409,0.029063037632386716
+taf_aux,normal,point3,all crowns,bf1,4058,0.2805235370013997,sept02/amp,0.01711728917336473,0.012276849240291432,0.021270043538663283
+taf_aux,normal,point3,all crowns,bf2,4058,0.44151424283348273,sept02/amp,0.022847985995424477,0.01652955741824461,0.02854790539133967
+taf_aux,normal,point3,all crowns,bf4,4058,0.61119779282411,sept02/amp,0.025913168623033347,0.018631507774847716,0.03375092348145712
+taf_aux,normal,tight,all crowns,iou,4058,0.8088510730219035,sept02/amp,-0.0020778276172147337,-0.0029927463144086503,-0.0011009732559013345
+taf_aux,normal,tight,all crowns,bf1,4058,0.5154910663336353,sept02/amp,-0.0050058945970525804,-0.006788397789319215,-0.003248677889791184
+taf_aux,normal,tight,all crowns,bf2,4058,0.7293697357861668,sept02/amp,-0.0038387863298170594,-0.005441925559298562,-0.002166269798072631
+taf_aux,normal,tight,all crowns,bf4,4058,0.88439828222877,sept02/amp,-0.0013691401442208913,-0.0025047897648355975,-0.0001370506326131852
+taf_ms,normal,jitter,all pairs,f1,12021,0.44615094600538713,sept02/amp,-0.0026460265103203863,-0.00485579564530844,-0.0004409002853098305
+taf_ms,normal,jitter,all pairs,f2,12021,0.6625278335609435,sept02/amp,-0.0029929001109093812,-0.005113223717837442,-0.0008033201038464005
+taf_ms,normal,jitter,all pairs,f4,12021,0.8436395465523137,sept02/amp,-0.002628331964899853,-0.0041940618243393925,-0.0008161192168404517
+taf_ms,normal,jitter,all pairs,spill,12021,1.7808146287984326,sept02/amp,-0.12085584365312856,-0.15763663799875463,-0.09185719120882817
+taf_ms,normal,jitter,different species,f1,7738,0.4641697071089832,sept02/amp,-0.0030261244272828387,-0.005606266460885594,-0.0005699713801586704
+taf_ms,normal,jitter,different species,f2,7738,0.682857220451476,sept02/amp,-0.002707817117994747,-0.004971169505052278,-0.00022146215698596488
+taf_ms,normal,jitter,different species,f4,7738,0.8574668998840171,sept02/amp,-0.0028109431676968206,-0.005087103305252305,-0.00046892877073261994
+taf_ms,normal,jitter,different species,spill,7738,1.4772368970460825,sept02/amp,-0.18896004887252527,-0.2231316392212721,-0.16441974540892468
+taf_ms,normal,jitter,same species,f1,4283,0.4135968546162612,sept02/amp,-0.001959312132207974,-0.005652291549595037,0.0018828903089117542
+taf_ms,normal,jitter,same species,f2,4283,0.6257991864073265,sept02/amp,-0.003507953157646116,-0.0069289262029126235,-0.00029898760140467065
+taf_ms,normal,jitter,same species,f4,4283,0.8186579775397709,sept02/amp,-0.0022984124021534283,-0.005625409965742471,0.0012930047597688324
+taf_ms,normal,jitter,same species,spill,4283,2.329281705216758,sept02/amp,0.0021864958256695276,-0.06556100534734215,0.06099990771681365
+taf_ms,normal,jitter,conifer-deciduous,f1,3318,0.4856134557890529,sept02/amp,-0.006138958715148529,-0.00957175258738437,-0.0026216962649762018
+taf_ms,normal,jitter,conifer-deciduous,f2,3318,0.7108694754645566,sept02/amp,-0.004143357873356344,-0.0074779775155922835,-0.0011696912895366074
+taf_ms,normal,jitter,conifer-deciduous,f4,3318,0.880474447612597,sept02/amp,-0.004162441823168039,-0.007698361987911864,-0.0007067438714527521
+taf_ms,normal,jitter,conifer-deciduous,spill,3318,1.4163501927272801,sept02/amp,-0.2632606273206719,-0.33972104790395835,-0.21468619943811187
+taf_ms,normal,jitter,"deciduous-deciduous, different species",f1,3189,0.432478986549745,sept02/amp,-0.000648929915813484,-0.004675343760100695,0.0032751938045022353
+taf_ms,normal,jitter,"deciduous-deciduous, different species",f2,3189,0.6419322146862283,sept02/amp,-0.0015406967115745936,-0.005788263746644397,0.0028410286410176654
+taf_ms,normal,jitter,"deciduous-deciduous, different species",f4,3189,0.8234050594872755,sept02/amp,-0.001515474265540682,-0.00558215167321815,0.0028193469507682687
+taf_ms,normal,jitter,"deciduous-deciduous, different species",spill,3189,1.5020174450912043,sept02/amp,-0.1415583939571717,-0.17301474260777658,-0.10957436351054363
+taf_ms,normal,jitter,"conifer-conifer, different species",f1,698,0.47358118008627537,sept02/amp,0.0005883759901384931,-0.0065835103642000025,0.0075968825854374885
+taf_ms,normal,jitter,"conifer-conifer, different species",f2,698,0.6947583933438146,sept02/amp,-0.0005317184717573681,-0.0070408062585142995,0.006768038368615905
+taf_ms,normal,jitter,"conifer-conifer, different species",f4,698,0.8728038598108259,sept02/amp,-0.0010124138500260242,-0.0069740538417300945,0.003591767453127893
+taf_ms,normal,jitter,"conifer-conifer, different species",spill,698,1.830995834912381,sept02/amp,-0.1488977816854152,-0.254773295896819,-0.019523430214604655
+taf_ms,normal,point1,all pairs,f1,12021,0.2462356013374029,sept02/amp,-0.03567036836570093,-0.03962999907510022,-0.0317729010634047
+taf_ms,normal,point1,all pairs,f2,12021,0.40600581746711073,sept02/amp,-0.04449317838350119,-0.05062434681708386,-0.03814118247220256
+taf_ms,normal,point1,all pairs,f4,12021,0.5964193129811621,sept02/amp,-0.03880552167875251,-0.04563566170270045,-0.03191172378460923
+taf_ms,normal,point1,all pairs,spill,12021,8.315438732381066,sept02/amp,-5.972267399555287,-8.502717976863972,-4.154364920558184
+taf_ms,normal,point1,different species,f1,7738,0.25450584998158693,sept02/amp,-0.044783584517570856,-0.05018488649929756,-0.03974908593563816
+taf_ms,normal,point1,different species,f2,7738,0.4195485180117728,sept02/amp,-0.05508261050982534,-0.06290383579645949,-0.047111038735973665
+taf_ms,normal,point1,different species,f4,7738,0.611696523114925,sept02/amp,-0.04736498897785498,-0.056105199303868515,-0.03862731631988546
+taf_ms,normal,point1,different species,spill,7738,5.186313512999638,sept02/amp,-6.1897508440788265,-9.21422706320967,-3.917994533076223
+taf_ms,normal,point1,same species,f1,4283,0.23129392867602164,sept02/amp,-0.01920572522230391,-0.023725166885503787,-0.014654816163233013
+taf_ms,normal,point1,same species,f2,4283,0.3815385242580063,sept02/amp,-0.025361488961718266,-0.032903455933544254,-0.01724952330866944
+taf_ms,normal,point1,same species,f4,4283,0.5688183202155641,sept02/amp,-0.023341324162886326,-0.03195908440966808,-0.014291710041096785
+taf_ms,normal,point1,same species,spill,4283,13.968759056353399,sept02/amp,-5.579344940128918,-7.711198525980166,-3.9060641343463964
+taf_ms,normal,point1,conifer-deciduous,f1,3318,0.2679719031405018,sept02/amp,-0.04968542979197414,-0.05735374997995577,-0.043162312221880945
+taf_ms,normal,point1,conifer-deciduous,f2,3318,0.4387381324597497,sept02/amp,-0.06074141884615929,-0.07192847498056243,-0.050081852640769926
+taf_ms,normal,point1,conifer-deciduous,f4,3318,0.6370671804758677,sept02/amp,-0.04787253551183018,-0.0620181395474007,-0.03505380479428727
+taf_ms,normal,point1,conifer-deciduous,spill,3318,5.515420363403967,sept02/amp,-5.597418901087095,-10.706576236860318,-2.0908336544554946
+taf_ms,normal,point1,"deciduous-deciduous, different species",f1,3189,0.22905689329080012,sept02/amp,-0.04426013331912503,-0.05234233878553856,-0.036115472287844924
+taf_ms,normal,point1,"deciduous-deciduous, different species",f2,3189,0.38228298057674265,sept02/amp,-0.05452645864760812,-0.06488329963083717,-0.04487400670540891
+taf_ms,normal,point1,"deciduous-deciduous, different species",f4,3189,0.5661499479506983,sept02/amp,-0.05040638309670502,-0.060445064383217714,-0.04029816713720971
+taf_ms,normal,point1,"deciduous-deciduous, different species",spill,3189,3.9969013614482956,sept02/amp,-6.681311674217045,-9.680797425737463,-4.02486096769852
+taf_ms,normal,point1,"conifer-conifer, different species",f1,698,0.26654786586199636,sept02/amp,-0.025019221091300458,-0.04573015275199134,-0.009656231215191706
+taf_ms,normal,point1,"conifer-conifer, different species",f2,698,0.44083175942638836,sept02/amp,-0.031133611045307756,-0.05633043126078366,-0.015346240368166232
+taf_ms,normal,point1,"conifer-conifer, different species",f4,698,0.6413455388471329,sept02/amp,-0.028749676369837128,-0.06087932562199207,-0.007993097629678925
+taf_ms,normal,point1,"conifer-conifer, different species",spill,698,12.483008049252708,sept02/amp,-11.21465735954437,-20.381455182673793,-4.792033618116373
+taf_ms,normal,point3,all pairs,f1,12021,0.22893314140801382,sept02/amp,0.007867482432341977,0.003314861630820671,0.012027620510391435
+taf_ms,normal,point3,all pairs,f2,12021,0.3861794169571277,sept02/amp,0.010747943553073899,0.003849648661292451,0.017161676930862173
+taf_ms,normal,point3,all pairs,f4,12021,0.5790140065764742,sept02/amp,0.012893079913821432,0.004681320135122779,0.021213327380539854
+taf_ms,normal,point3,all pairs,spill,12021,10.23528526303416,sept02/amp,-3.9394655107428442,-6.32191002255076,-2.167760341604502
+taf_ms,normal,point3,different species,f1,7738,0.24002505796310686,sept02/amp,0.00730221962613823,0.002406252438991557,0.01173764637676373
+taf_ms,normal,point3,different species,f2,7738,0.4041103151052923,sept02/amp,0.01075912669530977,0.003658015617308579,0.017919929448780687
+taf_ms,normal,point3,different species,f4,7738,0.5991640506017429,sept02/amp,0.013437438132922318,0.004950621671956805,0.02223942115462105
+taf_ms,normal,point3,different species,spill,7738,6.588260011452915,sept02/amp,-5.1210726246055644,-8.454553603021058,-2.929934484559692
+taf_ms,normal,point3,same species,f1,4283,0.20889362464329056,sept02/amp,0.008888730061201328,0.00282248933998615,0.01496131337853396
+taf_ms,normal,point3,same species,f2,4283,0.35378406559815084,sept02/amp,0.010727739220918592,0.0008924579398080126,0.019962442273788246
+taf_ms,normal,point3,same species,f4,4283,0.5426093741535162,sept02/amp,0.011909600133433238,0.001756014762081487,0.02229425473413518
+taf_ms,normal,point3,same species,spill,4283,16.824283954777258,sept02/amp,-1.8046824504884125,-3.9025271700390483,-0.09594603320141319
+taf_ms,normal,point3,conifer-deciduous,f1,3318,0.24822941601855628,sept02/amp,0.0073522047061413374,-0.00034723948698746956,0.014066553024846672
+taf_ms,normal,point3,conifer-deciduous,f2,3318,0.4172098795936747,sept02/amp,0.010872156107458229,0.0008455862617857437,0.020723441114477516
+taf_ms,normal,point3,conifer-deciduous,f4,3318,0.6197454051832542,sept02/amp,0.016712373873009414,0.004282964411747838,0.02853354827575058
+taf_ms,normal,point3,conifer-deciduous,spill,3318,7.045619793133992,sept02/amp,-4.5105085111154,-9.832187191205032,-1.1555334485718622
+taf_ms,normal,point3,"deciduous-deciduous, different species",f1,3189,0.22183955809798628,sept02/amp,0.008638171458421422,0.002543429409973226,0.015133769361106962
+taf_ms,normal,point3,"deciduous-deciduous, different species",f2,3189,0.37565365847769194,sept02/amp,0.011889556416560965,0.0024303778472968634,0.021602466683508507
+taf_ms,normal,point3,"deciduous-deciduous, different species",f4,3189,0.5621735946006194,sept02/amp,0.012264203046255915,0.0001439849572520782,0.024990104508708342
+taf_ms,normal,point3,"deciduous-deciduous, different species",spill,3189,5.476202837485059,sept02/amp,-5.501455062398498,-8.383208718391385,-2.9852126535206436
+taf_ms,normal,point3,"conifer-conifer, different species",f1,698,0.25000411025469854,sept02/amp,0.017330054681802386,0.0022375518169107946,0.030129862153234793
+taf_ms,normal,point3,"conifer-conifer, different species",f2,698,0.41852506009889934,sept02/amp,0.02158437944708191,-0.001601151689778694,0.03633926349972016
+taf_ms,normal,point3,"conifer-conifer, different species",f4,698,0.6176497337653314,sept02/amp,0.01829217398223461,-0.006545660325434864,0.033952234653206625
+taf_ms,normal,point3,"conifer-conifer, different species",spill,698,14.016361276419667,sept02/amp,-10.075105568823682,-20.853508207733743,-2.6646901102340754
+taf_ms,normal,tight,all pairs,f1,12021,0.4624523731477271,sept02/amp,-0.005803453528338285,-0.008247495282201978,-0.0032714135071746178
+taf_ms,normal,tight,all pairs,f2,12021,0.6850206133543681,sept02/amp,-0.004820949126757644,-0.006915941213674592,-0.0027080360713932737
+taf_ms,normal,tight,all pairs,f4,12021,0.8627828658486754,sept02/amp,-0.004001073118094573,-0.0055711487397466595,-0.00230465786829776
+taf_ms,normal,tight,all pairs,spill,12021,1.7118108662617937,sept02/amp,-0.09891524294746519,-0.13181924251559424,-0.07208916211519491
+taf_ms,normal,tight,different species,f1,7738,0.47989031471801746,sept02/amp,-0.0057037851199670175,-0.008416722775200282,-0.00281287039303239
+taf_ms,normal,tight,different species,f2,7738,0.704108347927903,sept02/amp,-0.004728977131620178,-0.007349817647291072,-0.0018359676620722278
+taf_ms,normal,tight,different species,f4,7738,0.8749041182727709,sept02/amp,-0.004625942077082249,-0.0066176906106786455,-0.00237754674543516
+taf_ms,normal,tight,different species,spill,7738,1.4243463694590792,sept02/amp,-0.14712554150056126,-0.18720128136148828,-0.11205468888873919
+taf_ms,normal,tight,same species,f1,4283,0.4309476353772607,sept02/amp,-0.005983522205428373,-0.009359539100040283,-0.002444271936210269
+taf_ms,normal,tight,same species,f2,4283,0.6505352315822427,sept02/amp,-0.004987112866746838,-0.007493712058190227,-0.00240796102337358
+taf_ms,normal,tight,same species,f4,4283,0.8408836710651937,sept02/amp,-0.0028721363904161625,-0.005446358066864905,-3.590080735738943e-05
+taf_ms,normal,tight,same species,spill,4283,2.231166522638026,sept02/amp,-0.011814778272270912,-0.06324899892240435,0.03756131185876581
+taf_ms,normal,tight,conifer-deciduous,f1,3318,0.506252187528157,sept02/amp,-0.005262765050893547,-0.008952350550058306,-0.0011023888981814185
+taf_ms,normal,tight,conifer-deciduous,f2,3318,0.7337888828012549,sept02/amp,-0.005309586306340965,-0.009622666044485346,-0.0012578530469362253
+taf_ms,normal,tight,conifer-deciduous,f4,3318,0.8969715650112126,sept02/amp,-0.005332088151971589,-0.008496224385406367,-0.001756278566460097
+taf_ms,normal,tight,conifer-deciduous,spill,3318,1.3662465652923914,sept02/amp,-0.2320561550546859,-0.29989016802417984,-0.18189675568427974
+taf_ms,normal,tight,"deciduous-deciduous, different species",f1,3189,0.4450451336632734,sept02/amp,-0.005748337133047573,-0.009207791620379498,-0.0020425622610163044
+taf_ms,normal,tight,"deciduous-deciduous, different species",f2,3189,0.662441660165324,sept02/amp,-0.0032368746305244307,-0.007284044231359891,0.0002812702266944649
+taf_ms,normal,tight,"deciduous-deciduous, different species",f4,3189,0.8416238248558524,sept02/amp,-0.003775947832528532,-0.007759754472819611,0.0002996774476646788
+taf_ms,normal,tight,"deciduous-deciduous, different species",spill,3189,1.4478142323377037,sept02/amp,-0.09882121381633585,-0.1525692958273159,-0.03955930461227857
+taf_ms,normal,tight,"conifer-conifer, different species",f1,698,0.4864849091660271,sept02/amp,-0.002280414573020085,-0.014286840102524258,0.0075852325421386655
+taf_ms,normal,tight,"conifer-conifer, different species",f2,698,0.7178916314450715,sept02/amp,-0.006097959334050803,-0.013097809859128487,0.001095741872729659
+taf_ms,normal,tight,"conifer-conifer, different species",f4,698,0.892625395444473,sept02/amp,-0.003498578603205586,-0.007714778028379652,0.002452263460424715
+taf_ms,normal,tight,"conifer-conifer, different species",spill,698,1.776139661433969,sept02/amp,-0.09511318884177997,-0.18822427011185416,0.009471213419852085
+taf_ms,normal,jitter,all crowns,iou,4058,0.7979105580697166,sept02/amp,-0.0005007942953572239,-0.0016401746612861126,0.0007065246171727778
+taf_ms,normal,jitter,all crowns,bf1,4058,0.4993294598485617,sept02/amp,0.0007369621605218986,-0.0008729245711635951,0.002418881851597467
+taf_ms,normal,jitter,all crowns,bf2,4058,0.7100541832512457,sept02/amp,0.0011808101962299256,-0.000685759051861285,0.0031539677382003404
+taf_ms,normal,jitter,all crowns,bf4,4058,0.8687471737997202,sept02/amp,0.0012780946328169315,-0.0001284231344570409,0.002972947911125135
+taf_ms,normal,point1,all crowns,iou,4058,0.5873321589812123,sept02/amp,-0.0186805082307791,-0.02497186157739124,-0.012684685117586358
+taf_ms,normal,point1,all crowns,bf1,4058,0.2873341784453515,sept02/amp,-0.03008492746203953,-0.035276784243673365,-0.025745363117862147
+taf_ms,normal,point1,all crowns,bf2,4058,0.4479456356547874,sept02/amp,-0.031949181745908606,-0.03944626438710155,-0.02533089101230611
+taf_ms,normal,point1,all crowns,bf4,4058,0.6151605190315682,sept02/amp,-0.02087133749549275,-0.028755124097965896,-0.013457616567934339
+taf_ms,normal,point3,all crowns,iou,4058,0.5652794699304176,sept02/amp,0.007917374829695524,0.0018086947841715669,0.013301138888791267
+taf_ms,normal,point3,all crowns,bf1,4058,0.26638035299575535,sept02/amp,0.002974105167720382,-0.0018112561671624566,0.0068205613061714685
+taf_ms,normal,point3,all crowns,bf2,4058,0.4241072945028235,sept02/amp,0.0054410376647652005,-0.0007203420880498601,0.01090344856784605
+taf_ms,normal,point3,all crowns,bf4,4058,0.596210218171681,sept02/amp,0.010925593970604228,0.004335727834283588,0.01687860817414476
+taf_ms,normal,tight,all crowns,iou,4058,0.8088780506894757,sept02/amp,-0.00205084994964264,-0.00284589852345151,-0.001128602856059317
+taf_ms,normal,tight,all crowns,bf1,4058,0.516978011789716,sept02/amp,-0.003518949140971793,-0.0052468689561356785,-0.0016657949019623975
+taf_ms,normal,tight,all crowns,bf2,4058,0.7309417942026061,sept02/amp,-0.0022667279133778626,-0.003737029405470934,-0.0006644087105260811
+taf_ms,normal,tight,all crowns,bf4,4058,0.8847909468196904,sept02/amp,-0.0009764755533004202,-0.001994694399306914,4.924601804584853e-05
+attn,dup,jitter,all pairs,f1,12021,0.4542171446671958,attn/normal,-0.0005756279363966854,-0.0023527437550785756,0.0010072164913945034
+attn,dup,jitter,all pairs,f2,12021,0.671838300058539,attn/normal,-0.00041411765943572915,-0.00185550793932162,0.0009218419309259589
+attn,dup,jitter,all pairs,f4,12021,0.8498309176682182,attn/normal,-0.001372155384199399,-0.0026251207247586163,-7.270403103823436e-05
+attn,dup,jitter,all pairs,spill,12021,1.9060801519042658,attn/normal,-0.0038138230171780416,-0.02191224133911196,0.016490766177206025
+attn,dup,jitter,different species,f1,7738,0.47184109488499626,attn/normal,-0.0016718461541435268,-0.003859995470943389,0.0005288366213143872
+attn,dup,jitter,different species,f2,7738,0.6914341970751307,attn/normal,-0.0020135385726903106,-0.004121870307142326,-9.021186554321161e-05
+attn,dup,jitter,different species,f4,7738,0.8637488039627059,attn/normal,-0.002032161355791184,-0.003414994685380003,-0.0006107259149573121
+attn,dup,jitter,different species,spill,7738,1.6583777218082512,attn/normal,0.010496682066169095,-0.004811832828589647,0.029149556271090397
+attn,dup,jitter,same species,f1,4283,0.4223763492468503,attn/normal,0.001404884921162283,-0.0013595855510830147,0.003596091514048921
+attn,dup,jitter,same species,f2,4283,0.6364348326024597,attn/normal,0.0024755202174645634,0.0001291118376193374,0.004320597778337954
+attn,dup,jitter,same species,f4,4283,0.8246857847831506,attn/normal,-0.00017973740423740114,-0.0024131686495213267,0.0018261742173167274
+attn,dup,jitter,same species,spill,4283,2.3535985745246157,attn/normal,-0.029668291458677023,-0.061298419708616346,0.004420642303389314
+attn,dup,jitter,conifer-deciduous,f1,3318,0.4954299035123203,attn/normal,-0.0032437843068264583,-0.005595659081184374,-0.0009973421008727785
+attn,dup,jitter,conifer-deciduous,f2,3318,0.7201593019943706,attn/normal,-0.003284438895600248,-0.005957932234938538,-0.0007133218095623556
+attn,dup,jitter,conifer-deciduous,f4,3318,0.8859656105125465,attn/normal,-0.0036031844399190788,-0.00548746592219299,-0.0013558585377679891
+attn,dup,jitter,conifer-deciduous,spill,3318,1.6516640083025753,attn/normal,0.03590617329471739,0.015681064433913153,0.06253653736447175
+attn,dup,jitter,"deciduous-deciduous, different species",f1,3189,0.43812629998602876,attn/normal,-0.0003752676453046307,-0.0039583561841623465,0.002878036036351838
+attn,dup,jitter,"deciduous-deciduous, different species",f2,3189,0.6494396543852093,attn/normal,-0.0008124755519578686,-0.003623514172771182,0.001785456549539721
+attn,dup,jitter,"deciduous-deciduous, different species",f4,3189,0.8295580877036405,attn/normal,-0.0012094416225145604,-0.003821126374120421,0.0013200282225601556
+attn,dup,jitter,"deciduous-deciduous, different species",spill,3189,1.6587586226524,attn/normal,-0.0010617576695622604,-0.02141115302016197,0.023937452223797756
+attn,dup,jitter,"conifer-conifer, different species",f1,698,0.48108982917082904,attn/normal,-0.0009261654193909875,-0.005096168718761299,0.00361068360570938
+attn,dup,jitter,"conifer-conifer, different species",f2,698,0.7025397105209116,attn/normal,-0.0014343647972279645,-0.0068552540890531016,0.0030970834663481225
+attn,dup,jitter,"conifer-conifer, different species",f4,698,0.8776999783630595,attn/normal,-0.0003270984451359902,-0.003976071466337384,0.003663412987567593
+attn,dup,jitter,"conifer-conifer, different species",spill,698,2.0007084727191864,attn/normal,-0.02549563154406928,-0.12750110769725348,0.054101863625765814
+attn,dup,point1,all pairs,f1,12021,0.29075474856225986,attn/normal,-0.0011763639061273426,-0.0033518770283945272,0.0010311216376488368
+attn,dup,point1,all pairs,f2,12021,0.4652906135167472,attn/normal,-0.0003469754891676094,-0.0031194446545366175,0.002363394465440831
+attn,dup,point1,all pairs,f4,12021,0.6508145719537783,attn/normal,-0.002152978432740642,-0.005579299174859715,0.0012003795139422715
+attn,dup,point1,all pairs,spill,12021,17.482052156237287,attn/normal,1.9094062786680381,0.8745092716112124,3.3227954684201433
+attn,dup,point1,different species,f1,7738,0.31123593766877833,attn/normal,-0.00043290289879961615,-0.002821792458387311,0.0020539390621493537
+attn,dup,point1,different species,f2,7738,0.49481670325015525,attn/normal,0.0006338787149197164,-0.002390957722593442,0.0038644408055585958
+attn,dup,point1,different species,f4,7738,0.680980867249907,attn/normal,-0.0012377347974092596,-0.00545870335542706,0.003139456008940403
+attn,dup,point1,different species,spill,7738,13.051063395574365,attn/normal,2.621273283494316,1.473523946627091,4.368662690199952
+attn,dup,point1,same species,f1,4283,0.25375184375109,attn/normal,-0.002519558226627447,-0.00645683206912993,0.0013109722845875964
+attn,dup,point1,same species,f2,4283,0.41194648968833003,attn/normal,-0.0021190627717330357,-0.007484902897853631,0.002721415693717564
+attn,dup,point1,same species,f4,4283,0.5963138030998341,attn/normal,-0.0038065285728747147,-0.009994246224917529,0.002297842687561084
+attn,dup,point1,same species,spill,4283,25.487420129622695,attn/normal,0.6232921335954869,-0.5753446545227715,1.977596752380133
+attn,dup,point1,conifer-deciduous,f1,3318,0.3247718235634183,attn/normal,-0.004501516489342367,-0.0076756271744586315,-0.0012128762036322683
+attn,dup,point1,conifer-deciduous,f2,3318,0.511769129860106,attn/normal,-0.005362056873660229,-0.010389950405007684,-5.975519916023217e-05
+attn,dup,point1,conifer-deciduous,f4,3318,0.7005586556805515,attn/normal,-0.006435547285495138,-0.013283631242292876,0.0008043343182981822
+attn,dup,point1,conifer-deciduous,spill,3318,11.703146602460755,attn/normal,2.4942694259828238,1.1070401302022403,4.401656637361329
+attn,dup,point1,"deciduous-deciduous, different species",f1,3189,0.287834665204907,attn/normal,0.0030839147455250754,-0.00029453076831775955,0.006558849502399456
+attn,dup,point1,"deciduous-deciduous, different species",f2,3189,0.4633468236854764,attn/normal,0.0063250154928531505,0.0012122535280645458,0.011378075992548578
+attn,dup,point1,"deciduous-deciduous, different species",f4,3189,0.6467586398351369,attn/normal,0.004920233329679905,-0.0014019279413638379,0.010858368173752013
+attn,dup,point1,"deciduous-deciduous, different species",spill,3189,12.988248991108378,attn/normal,3.191641611731657,1.6278382629516512,5.101345692662414
+attn,dup,point1,"conifer-conifer, different species",f1,698,0.3132034543482272,attn/normal,0.003822523229329284,-0.005624752687987474,0.011700332811362384
+attn,dup,point1,"conifer-conifer, different species",f2,698,0.49444718801607035,attn/normal,0.0008411926068470666,-0.0080441193018685,0.010224952895522041
+attn,dup,point1,"conifer-conifer, different species",f4,698,0.6822768945265402,attn/normal,-0.00401193075098519,-0.012809144357831434,0.004666915798286858
+attn,dup,point1,"conifer-conifer, different species",spill,698,28.302688457493005,attn/normal,2.6755765806641456,-1.7550119071088608,8.350595528675552
+attn,dup,point3,all pairs,f1,12021,0.2606441482870915,attn/normal,-0.001178813558380695,-0.003148065963061005,0.0006940568602434442
+attn,dup,point3,all pairs,f2,12021,0.4297867114749489,attn/normal,-0.0018444831838384114,-0.0043009469052908145,0.0005755691813959794
+attn,dup,point3,all pairs,f4,12021,0.6233600551162909,attn/normal,-0.003259128467756969,-0.006027390280768927,-0.0004802649229706262
+attn,dup,point3,all pairs,spill,12021,17.841204231772075,attn/normal,2.1444849837563478,1.1901231871663294,3.5490642539358186
+attn,dup,point3,different species,f1,7738,0.2782660200735373,attn/normal,-0.0010775881147673217,-0.0035423593351980214,0.0012367462625364604
+attn,dup,point3,different species,f2,7738,0.457099756189308,attn/normal,-0.0016104614363600472,-0.0045678800268343905,0.0013608410058193181
+attn,dup,point3,different species,f4,7738,0.6526820757468365,attn/normal,-0.0026717835004347254,-0.0057165332715817035,0.0006100830197897549
+attn,dup,point3,different species,spill,7738,13.559690878634683,attn/normal,2.766407444904915,1.637814739196315,4.521480734086976
+attn,dup,point3,same species,f1,4283,0.22880710792203948,attn/normal,-0.0013616952961066546,-0.00426246238937954,0.001330646070271877
+attn,dup,point3,same species,f2,4283,0.380440846427153,attn/normal,-0.002267285024134368,-0.006919550339424302,0.0017445065174144779
+attn,dup,point3,same species,f4,4283,0.570384618357206,attn/normal,-0.00432027144163965,-0.008969912847027884,-0.00014208427776779843
+attn,dup,point3,same species,spill,4283,25.57651834024211,attn/normal,1.020871627611679,-0.15241399412932843,2.42024238538648
+attn,dup,point3,conifer-deciduous,f1,3318,0.28943152897880403,attn/normal,-0.005555296353443883,-0.009204160057679225,-0.0016121341008041353
+attn,dup,point3,conifer-deciduous,f2,3318,0.4743119238018843,attn/normal,-0.006266338090066621,-0.010734933139031748,-0.0010536819396451446
+attn,dup,point3,conifer-deciduous,f4,3318,0.673664168434019,attn/normal,-0.006959167627744441,-0.011145098786593253,-0.0021564917992238546
+attn,dup,point3,conifer-deciduous,spill,3318,12.176720167990679,attn/normal,2.7411061635779195,1.4786131056828509,4.479689568896053
+attn,dup,point3,"deciduous-deciduous, different species",f1,3189,0.25424649061410287,attn/normal,0.0028688223877363895,-0.00021734714457765118,0.0060338929640240445
+attn,dup,point3,"deciduous-deciduous, different species",f2,3189,0.42186500129718635,attn/normal,0.002414066994858914,-0.0017485568986849752,0.006119189343908012
+attn,dup,point3,"deciduous-deciduous, different species",f4,3189,0.6137374577965081,attn/normal,0.0012025173062681306,-0.004049110914924483,0.005777891526646338
+attn,dup,point3,"deciduous-deciduous, different species",spill,3189,13.597101068124687,attn/normal,3.097317883121554,1.4764063424297802,5.2885439223091515
+attn,dup,point3,"conifer-conifer, different species",f1,698,0.28521909439294374,attn/normal,0.001443552039240913,-0.004992998707820427,0.006128729433649955
+attn,dup,point3,"conifer-conifer, different species",f2,698,0.4584052817812357,attn/normal,-0.0055231081594299385,-0.011639417545578772,0.0017857990423699466
+attn,dup,point3,"conifer-conifer, different species",f4,698,0.6558115755390752,attn/normal,-0.006434371018167825,-0.011383869120708965,-9.551070000059557e-05
+attn,dup,point3,"conifer-conifer, different species",spill,698,29.001009273801923,attn/normal,3.5363252159710084,0.22403515234162127,9.121066236031355
+attn,dup,jitter,all crowns,iou,4058,0.7985205474358923,attn/normal,-0.00256407336310836,-0.0032605019915451167,-0.0019674216971636636
+attn,dup,jitter,all crowns,bf1,4058,0.5004924400222365,attn/normal,-0.0017122909998044998,-0.0030886154317201382,-0.00042544036531932174
+attn,dup,jitter,all crowns,bf2,4058,0.7116827711674358,attn/normal,-0.0020941978586794486,-0.0034852746484541467,-0.0008902015965142218
+attn,dup,jitter,all crowns,bf4,4058,0.8688973873013395,attn/normal,-0.002425108923135303,-0.0035099232221325345,-0.0014614070997793806
+attn,dup,point1,all crowns,iou,4058,0.5929725827185128,attn/normal,-0.010237699030483379,-0.014222307260701648,-0.006569020176603995
+attn,dup,point1,all crowns,bf1,4058,0.31310954115278355,attn/normal,-0.006047096085428999,-0.008275074398818727,-0.003983827916351091
+attn,dup,point1,all crowns,bf2,4058,0.4733081801797447,attn/normal,-0.008872464256811229,-0.012237772116713647,-0.00579694180786416
+attn,dup,point1,all crowns,bf4,4058,0.6229907625153289,attn/normal,-0.01207445292513247,-0.017002805379918176,-0.0076765191312211396
+attn,dup,point3,all crowns,iou,4058,0.5767808707889072,attn/normal,-0.011411660349101682,-0.015567974519664645,-0.008085707227519643
+attn,dup,point3,all crowns,bf1,4058,0.289514791081704,attn/normal,-0.005909969794223567,-0.00831188064455366,-0.0035864425308065467
+attn,dup,point3,all crowns,bf2,4058,0.4494476761253147,attn/normal,-0.008621677530024826,-0.012000283470500113,-0.005810783530440431
+attn,dup,point3,all crowns,bf4,4058,0.6075984476309514,attn/normal,-0.011687925801873882,-0.016728096005692705,-0.007683714693626146
+attn,other,jitter,all pairs,f1,12021,0.4489563024958842,attn/normal,-0.005836470107708318,-0.00805845371513483,-0.0037295981009438602
+attn,other,jitter,all pairs,f2,12021,0.6640647460956194,attn/normal,-0.008187671622355184,-0.011029574356381864,-0.005521226880107838
+attn,other,jitter,all pairs,f4,12021,0.8440002796206751,attn/normal,-0.007202793431742618,-0.009519766948301433,-0.005237045897134708
+attn,other,jitter,all pairs,spill,12021,1.9830100830565922,attn/normal,0.07311610813514831,0.04434856672419098,0.10421823480862386
+attn,other,jitter,different species,f1,7738,0.4667784051735912,attn/normal,-0.0067345358655485354,-0.009154619931898702,-0.0042367324928145565
+attn,other,jitter,different species,f2,7738,0.6845719900001255,attn/normal,-0.00887574564769539,-0.0114973687071195,-0.006396293920698307
+attn,other,jitter,different species,f4,7738,0.8582031323273482,attn/normal,-0.007577832991148967,-0.009672115393883466,-0.005409994756435453
+attn,other,jitter,different species,spill,7738,1.730211979019358,attn/normal,0.08233093927727574,0.05855073317694487,0.11086474915913362
+attn,other,jitter,same species,f1,4283,0.41675750947227985,attn/normal,-0.0042139548534081556,-0.007532498551557849,-0.0014082917813827837
+attn,other,jitter,same species,f2,4283,0.6270147686655312,attn/normal,-0.0069445437194641,-0.0115798747873682,-0.0026669729102833024
+attn,other,jitter,same species,f4,4283,0.8183403043126583,attn/normal,-0.006525217874729698,-0.00990742381774647,-0.003837965180541954
+attn,other,jitter,same species,spill,4283,2.4397347454521365,attn/normal,0.056467879468843844,0.0025901641627354144,0.11611542585572093
+attn,other,jitter,conifer-deciduous,f1,3318,0.49130895899524213,attn/normal,-0.00736472882390476,-0.009960554753515254,-0.00420316249972448
+attn,other,jitter,conifer-deciduous,f2,3318,0.7142434704639495,attn/normal,-0.00920027042602122,-0.011521158134538838,-0.006563166880723355
+attn,other,jitter,conifer-deciduous,f4,3318,0.8805176363206658,attn/normal,-0.00905115863179977,-0.01096782529274938,-0.006606032179047101
+attn,other,jitter,conifer-deciduous,spill,3318,1.7336472191942565,attn/normal,0.11788938418639824,0.07948001591322504,0.16354361488913216
+attn,other,jitter,"deciduous-deciduous, different species",f1,3189,0.43134471608830405,attn/normal,-0.007156851543029328,-0.011566242420822546,-0.0027940541271434427
+attn,other,jitter,"deciduous-deciduous, different species",f2,3189,0.6409708775557091,attn/normal,-0.009281252381458069,-0.01394689208096037,-0.004840484768516676
+attn,other,jitter,"deciduous-deciduous, different species",f4,3189,0.8226799354409903,attn/normal,-0.00808759388516473,-0.012211736263342559,-0.004141865185866106
+attn,other,jitter,"deciduous-deciduous, different species",spill,3189,1.7322291666014824,attn/normal,0.07240878627952055,0.04371487193357561,0.10675051596180311
+attn,other,jitter,"conifer-conifer, different species",f1,698,0.4784438788025237,attn/normal,-0.003572115787696351,-0.012419591642213826,0.004280786773968834
+attn,other,jitter,"conifer-conifer, different species",f2,698,0.6956081271538048,attn/normal,-0.008365948164334704,-0.013621280803781229,-0.0036042248814991454
+attn,other,jitter,"conifer-conifer, different species",f4,698,0.874556908180412,attn/normal,-0.0034701686277833696,-0.006983471649135347,0.000826540217821082
+attn,other,jitter,"conifer-conifer, different species",spill,698,2.023701145663674,attn/normal,-0.002502958599581671,-0.11667164765455586,0.09894629103261209
+attn,other,point1,all pairs,f1,12021,0.2829594438678552,attn/normal,-0.008971668600531958,-0.011962608174012406,-0.006188623371579391
+attn,other,point1,all pairs,f2,12021,0.452340746577793,attn/normal,-0.013296842428121854,-0.017796676288753432,-0.008823644009808
+attn,other,point1,all pairs,f4,12021,0.6351873573871912,attn/normal,-0.01778019299932777,-0.022536230060688993,-0.013498181261658183
+attn,other,point1,all pairs,spill,12021,15.082847839293134,attn/normal,-0.48979803827611507,-1.6697465815314312,0.9462650545314168
+attn,other,point1,different species,f1,7738,0.30252639910429835,attn/normal,-0.009142441463279648,-0.012544714021187427,-0.006011107717198864
+attn,other,point1,different species,f2,7738,0.4798033895110551,attn/normal,-0.014379435024180355,-0.018948538497538997,-0.009963787927513847
+attn,other,point1,different species,f4,7738,0.6623561919200027,attn/normal,-0.01986241012731355,-0.025476554747275733,-0.014964067069504768
+attn,other,point1,different species,spill,7738,11.177995699075172,attn/normal,0.7482055869951236,-0.5257769277269938,2.549646533898681
+attn,other,point1,same species,f1,4283,0.2476082648765882,attn/normal,-0.00866313710112929,-0.013231665539799186,-0.0035524229866939956
+attn,other,point1,same species,f2,4283,0.40272460578452135,attn/normal,-0.011340946675541733,-0.017489116011923038,-0.004868685386927745
+attn,other,point1,same species,f4,4283,0.5861020336386751,attn/normal,-0.014018298034033835,-0.019983202708311984,-0.007158101849957586
+attn,other,point1,same species,spill,4283,22.137656585734085,attn/normal,-2.726471410293123,-4.299502135298617,-1.236087501868654
+attn,other,point1,conifer-deciduous,f1,3318,0.3193727149896312,attn/normal,-0.009900625063129567,-0.015699336728969927,-0.003922455943690603
+attn,other,point1,conifer-deciduous,f2,3318,0.5027348882684585,attn/normal,-0.014396298465307789,-0.021927528554678898,-0.007012821529271408
+attn,other,point1,conifer-deciduous,f4,3318,0.686193255031725,attn/normal,-0.020800947934321596,-0.028131805339047477,-0.01392299729640844
+attn,other,point1,conifer-deciduous,spill,3318,10.849113755146833,attn/normal,1.6402365786689037,-0.4333949211644292,5.1688383890193155
+attn,other,point1,"deciduous-deciduous, different species",f1,3189,0.27484041607719817,attn/normal,-0.009910334382183764,-0.01417505336981755,-0.005541646680542031
+attn,other,point1,"deciduous-deciduous, different species",f2,3189,0.44067870497785055,attn/normal,-0.0163431032147727,-0.021620240587418394,-0.011031452889866109
+attn,other,point1,"deciduous-deciduous, different species",f4,3189,0.6208454284640709,attn/normal,-0.020992978041386223,-0.028022077315011544,-0.014400477011759831
+attn,other,point1,"deciduous-deciduous, different species",spill,3189,9.449275068572152,attn/normal,-0.3473323108045671,-1.6727904738777035,1.6913091640456168
+attn,other,point1,"conifer-conifer, different species",f1,698,0.3029269863304977,attn/normal,-0.006453944788400179,-0.017517122561835255,0.008683619410698276
+attn,other,point1,"conifer-conifer, different species",f2,698,0.4805364046327653,attn/normal,-0.013069590776457973,-0.026747001927557065,0.003951890379808807
+attn,other,point1,"conifer-conifer, different species",f4,698,0.6706174936576992,attn/normal,-0.015671331619826284,-0.027216740667054585,-0.0013231603441584538
+attn,other,point1,"conifer-conifer, different species",spill,698,27.157280608921116,attn/normal,1.5301687320922557,-3.558508519654889,5.180138704536401
+attn,other,point3,all pairs,f1,12021,0.2540107928616911,attn/normal,-0.007812168983781035,-0.011346302730369531,-0.0040880207091722074
+attn,other,point3,all pairs,f2,12021,0.41808759285047703,attn/normal,-0.013543601808310253,-0.017814079151033058,-0.008837373635473359
+attn,other,point3,all pairs,f4,12021,0.6074103479874468,attn/normal,-0.019208835596601186,-0.023954047799131867,-0.014272487747933419
+attn,other,point3,all pairs,spill,12021,16.002472115259195,attn/normal,0.3057528672434674,-0.9996629895715539,1.8701956190252476
+attn,other,point3,different species,f1,7738,0.27128095729394824,attn/normal,-0.008062650894356418,-0.011716819063856944,-0.004098349865530978
+attn,other,point3,different species,f2,7738,0.44358443326456776,attn/normal,-0.015125784361100297,-0.01972805742525756,-0.010355794658082734
+attn,other,point3,different species,f4,7738,0.6353086446851901,attn/normal,-0.020045214562081085,-0.025033528900601874,-0.015100520766267486
+attn,other,point3,different species,spill,7738,12.017078340973482,attn/normal,1.223794907243716,-0.19597695209053118,3.2470513586414915
+attn,other,point3,same species,f1,4283,0.2228091742820028,attn/normal,-0.007359628936143324,-0.012265882417950538,-0.0025804703927187005
+attn,other,point3,same species,f2,4283,0.3720230233608125,attn/normal,-0.010685108090474772,-0.01660218341068236,-0.004723978460947257
+attn,other,point3,same species,f4,4283,0.5570071213128873,attn/normal,-0.017697768485958294,-0.024048972889382045,-0.011077120505301385
+attn,other,point3,same species,spill,4283,23.202793624813914,attn/normal,-1.3528530878165195,-3.383793493767144,0.590229069383875
+attn,other,point3,conifer-deciduous,f1,3318,0.2842185331248384,attn/normal,-0.010768292207409507,-0.018650274077114355,-0.002998105910353696
+attn,other,point3,conifer-deciduous,f2,3318,0.462652606300404,attn/normal,-0.017925655591547032,-0.027133893826918654,-0.00894756128941484
+attn,other,point3,conifer-deciduous,f4,3318,0.6587071896528952,attn/normal,-0.02191614640886818,-0.030810614085669274,-0.013769195003551261
+attn,other,point3,conifer-deciduous,spill,3318,11.283742149921467,attn/normal,1.8481281455087089,-0.32087697995962255,5.84262101961566
+attn,other,point3,"deciduous-deciduous, different species",f1,3189,0.24266541337914876,attn/normal,-0.008712254847217705,-0.012198675092801413,-0.004755926343357908
+attn,other,point3,"deciduous-deciduous, different species",f2,3189,0.4024781316542829,attn/normal,-0.016972802648044537,-0.02135639133528373,-0.012355038150944892
+attn,other,point3,"deciduous-deciduous, different species",f4,3189,0.590591267477149,attn/normal,-0.02194367301309115,-0.0269330520650003,-0.016843393280974575
+attn,other,point3,"deciduous-deciduous, different species",spill,3189,11.074831932881857,attn/normal,0.5750487478787258,-1.1507388397272162,2.8538499651413076
+attn,other,point3,"conifer-conifer, different species",f1,698,0.27937483334621044,attn/normal,-0.0044007090074923445,-0.013361605663074047,0.003679097433280976
+attn,other,point3,"conifer-conifer, different species",f2,698,0.4530261276466328,attn/normal,-0.010902262294032803,-0.020177989169425117,0.0006638560922048812
+attn,other,point3,"conifer-conifer, different species",f4,698,0.6485173096723084,attn/normal,-0.013728636884934562,-0.023147547389629392,-0.0028429435409214943
+attn,other,point3,"conifer-conifer, different species",spill,698,27.18956347583505,attn/normal,1.7248794180041316,-1.6070188873242892,4.837530356637059
+attn,other,jitter,all crowns,iou,4058,0.7967958254519335,attn/normal,-0.004288795347067232,-0.0051673424692634355,-0.0034148817376669824
+attn,other,jitter,all crowns,bf1,4058,0.4959573709633166,attn/normal,-0.0062473600587243305,-0.008146686031167538,-0.004427799931578236
+attn,other,jitter,all crowns,bf2,4058,0.705116927775306,attn/normal,-0.008660041250809273,-0.010629966800031984,-0.006865084194152196
+attn,other,jitter,all crowns,bf4,4058,0.8645667526229299,attn/normal,-0.006755743601544833,-0.008324149848955003,-0.005395506946044201
+attn,other,point1,all crowns,iou,4058,0.5961488923570359,attn/normal,-0.0070613893919603266,-0.011123371900283183,-0.0031585352856192597
+attn,other,point1,all crowns,bf1,4058,0.3124538133040053,attn/normal,-0.006702823934207284,-0.009450393011914183,-0.004009488455198046
+attn,other,point1,all crowns,bf2,4058,0.472426862136569,attn/normal,-0.00975378229998699,-0.013959362128472885,-0.005754261059862359
+attn,other,point1,all crowns,bf4,4058,0.6237863663156462,attn/normal,-0.011278849124815296,-0.016290284009866512,-0.006528246623807215
+attn,other,point3,all crowns,iou,4058,0.5784771980682569,attn/normal,-0.00971533306975213,-0.013838526995655678,-0.0056310420725393575
+attn,other,point3,all crowns,bf1,4058,0.2890394650419764,attn/normal,-0.006385295833951156,-0.009007132581334823,-0.003575620972238708
+attn,other,point3,all crowns,bf2,4058,0.4472238702854026,attn/normal,-0.010845483369936907,-0.01479736532508954,-0.006682441764735609
+attn,other,point3,all crowns,bf4,4058,0.6048639711675247,attn/normal,-0.014422402265300713,-0.019392388309262158,-0.00944241667847623
+taf_aux,dup,jitter,all pairs,f1,12021,0.4479633494184996,taf_aux/normal,0.001797344040480046,-0.00041520661205258905,0.003898284067416138
+taf_aux,dup,jitter,all pairs,f2,12021,0.664689095553006,taf_aux/normal,0.00046590696308364287,-0.0018890426927104281,0.0028264643742424416
+taf_aux,dup,jitter,all pairs,f4,12021,0.8449129731614997,taf_aux/normal,-0.001643971837756204,-0.003676538522365527,0.0002186380803887571
+taf_aux,dup,jitter,all pairs,spill,12021,1.867305025562781,taf_aux/normal,0.017605143512826663,-0.005262719973482921,0.04300577003323405
+taf_aux,dup,jitter,different species,f1,7738,0.467312200161079,taf_aux/normal,0.00249684487634059,6.208471990633088e-05,0.004695960850172527
+taf_aux,dup,jitter,different species,f2,7738,0.6853703836046737,taf_aux/normal,-0.00013726723331701686,-0.0029152070575679647,0.002464971959003678
+taf_aux,dup,jitter,different species,f4,7738,0.8587945029370722,taf_aux/normal,-0.0016491223585532978,-0.0038932929131237997,0.0003787610381247995
+taf_aux,dup,jitter,different species,spill,7738,1.6136048525607338,taf_aux/normal,0.045870845225351294,0.00996316871404974,0.08567323312597892
+taf_aux,dup,jitter,same species,f1,4283,0.41300621492256695,taf_aux/normal,0.0005335715754114281,-0.0030648105680511125,0.004159054397049966
+taf_aux,dup,jitter,same species,f2,4283,0.6273246764673641,taf_aux/normal,0.001555648249973277,-0.001857843071239952,0.0048754962264321985
+taf_aux,dup,jitter,same species,f4,4283,0.819833524783405,taf_aux/normal,-0.0016346665073971316,-0.0044762973770384904,0.0009555921353811942
+taf_aux,dup,jitter,same species,spill,4283,2.3256594357168416,taf_aux/normal,-0.03346186555827199,-0.06050243114732243,-0.004969996179134412
+taf_aux,dup,jitter,conifer-deciduous,f1,3318,0.48960308962357946,taf_aux/normal,0.001941189294354414,-0.0009871238408012987,0.004516110841179834
+taf_aux,dup,jitter,conifer-deciduous,f2,3318,0.712491771692282,taf_aux/normal,-0.000699317838935427,-0.004442348321661846,0.002558112345817051
+taf_aux,dup,jitter,conifer-deciduous,f4,3318,0.8804195882837591,taf_aux/normal,-0.0029273361624833527,-0.005130797116587749,-0.0009070206068229602
+taf_aux,dup,jitter,conifer-deciduous,spill,3318,1.6149363045323764,taf_aux/normal,0.06559683916391913,0.013571514127328417,0.137650836626246
+taf_aux,dup,jitter,"deciduous-deciduous, different species",f1,3189,0.43284004632697826,taf_aux/normal,0.0029087574205070446,-0.0012306963181385109,0.007124170539408077
+taf_aux,dup,jitter,"deciduous-deciduous, different species",f2,3189,0.643784290227952,taf_aux/normal,0.00021311848823153486,-0.003932909561240753,0.004875685750362191
+taf_aux,dup,jitter,"deciduous-deciduous, different species",f4,3189,0.8244679789198306,taf_aux/normal,-0.00120745825724648,-0.005408830733300908,0.002829840807932497
+taf_aux,dup,jitter,"deciduous-deciduous, different species",spill,3189,1.6040463209337257,taf_aux/normal,0.04334807942007704,-0.0008380479122512425,0.08581972177027133
+taf_aux,dup,jitter,"conifer-conifer, different species",f1,698,0.48404634694040444,taf_aux/normal,0.0027368155101167974,-0.004994716271291575,0.00781615700359674
+taf_aux,dup,jitter,"conifer-conifer, different species",f2,698,0.7008296685737367,taf_aux/normal,-0.002607810528841663,-0.008785367423427762,0.002047151258810463
+taf_aux,dup,jitter,"conifer-conifer, different species",f4,698,0.8807733215374302,taf_aux/normal,0.0012308847394679938,-0.0044393166439893736,0.006877910355469351
+taf_aux,dup,jitter,"conifer-conifer, different species",spill,698,1.9211387489595702,taf_aux/normal,0.013511991580462703,-0.0830867385611119,0.12656730440926997
+taf_aux,dup,point1,all pairs,f1,12021,0.2837156170993324,taf_aux/normal,-0.006540158935964581,-0.009276104578184532,-0.0036915672844503394
+taf_aux,dup,point1,all pairs,f2,12021,0.4592203493843602,taf_aux/normal,-0.009010337140062205,-0.012417893947034943,-0.005577755756894947
+taf_aux,dup,point1,all pairs,f4,12021,0.6552304348386354,taf_aux/normal,-0.00865442754248247,-0.012967253993473642,-0.004771865049950805
+taf_aux,dup,point1,all pairs,spill,12021,14.259305948038415,taf_aux/normal,0.5314894134666069,-0.871334009303161,1.9098076511956261
+taf_aux,dup,point1,different species,f1,7738,0.3006805892100791,taf_aux/normal,-0.0066498946479375595,-0.009683620360503896,-0.0033347433805151977
+taf_aux,dup,point1,different species,f2,7738,0.48356667731146535,taf_aux/normal,-0.009439965953989231,-0.013274241276130753,-0.005366100184105417
+taf_aux,dup,point1,different species,f4,7738,0.6807545868554717,taf_aux/normal,-0.010029281688805517,-0.01443237234026769,-0.005970742971873072
+taf_aux,dup,point1,different species,spill,7738,10.051269384210595,taf_aux/normal,1.0867420994529378,-0.49544830039108945,2.5769843086039512
+taf_aux,dup,point1,same species,f1,4283,0.2530653826391508,taf_aux/normal,-0.006341901887342842,-0.011892455622715858,-0.0007308555006944726
+taf_aux,dup,point1,same species,f2,4283,0.415234384990258,taf_aux/normal,-0.00823413640175557,-0.013876957053586178,-0.00279316636381405
+taf_aux,dup,point1,same species,f4,4283,0.6091165220890954,taf_aux/normal,-0.006170509404670721,-0.013087843648375523,0.0008263962073171925
+taf_aux,dup,point1,same species,spill,4283,21.861871189901517,taf_aux/normal,-0.4716731557984474,-3.221038692308049,1.7940449025745968
+taf_aux,dup,point1,conifer-deciduous,f1,3318,0.31664244014299825,taf_aux/normal,-0.010051191356230036,-0.014885199568566774,-0.006095091739031026
+taf_aux,dup,point1,conifer-deciduous,f2,3318,0.5045679515053902,taf_aux/normal,-0.012904846126156177,-0.017670331217147024,-0.008743195648924076
+taf_aux,dup,point1,conifer-deciduous,f4,3318,0.706360423281584,taf_aux/normal,-0.011362356730499117,-0.01722839177403343,-0.006278785905422849
+taf_aux,dup,point1,conifer-deciduous,spill,3318,9.004219716514168,taf_aux/normal,-0.012355017438674358,-2.607847812039397,1.722327664490761
+taf_aux,dup,point1,"deciduous-deciduous, different species",f1,3189,0.27471937536410773,taf_aux/normal,-0.0018949003208182838,-0.006690394403534543,0.003290929841199398
+taf_aux,dup,point1,"deciduous-deciduous, different species",f2,3189,0.44844945703983613,taf_aux/normal,-0.003613028206083561,-0.010056900065907499,0.0034680352573429026
+taf_aux,dup,point1,"deciduous-deciduous, different species",f4,3189,0.6404252564114441,taf_aux/normal,-0.0076578411045968645,-0.01409169223378082,-0.0014979790627819047
+taf_aux,dup,point1,"deciduous-deciduous, different species",spill,3189,9.896354059577455,taf_aux/normal,1.981081606749575,0.3536470941443729,3.998666016829772
+taf_aux,dup,point1,"conifer-conifer, different species",f1,698,0.30148932614650065,taf_aux/normal,-0.009398535264972165,-0.01756171472282498,0.0027329138062606112
+taf_aux,dup,point1,"conifer-conifer, different species",f2,698,0.48794953649645123,taf_aux/normal,-0.01753063016025004,-0.028328573315873518,-0.0046899674487118365
+taf_aux,dup,point1,"conifer-conifer, different species",f4,698,0.6932291923653303,taf_aux/normal,-0.015236699116370158,-0.02553425116183488,-0.003780298203871167
+taf_aux,dup,point1,"conifer-conifer, different species",spill,698,22.077550241981193,taf_aux/normal,2.8676425763420474,0.14684442916694673,4.790510272421351
+taf_aux,dup,point3,all pairs,f1,12021,0.2498197978713089,taf_aux/normal,0.0031631169600821276,0.0010212456346027252,0.005350972321264064
+taf_aux,dup,point3,all pairs,f2,12021,0.4153209368266556,taf_aux/normal,0.003261670118578067,0.0005193583408027957,0.006018663944960513
+taf_aux,dup,point3,all pairs,f4,12021,0.6131979943470052,taf_aux/normal,0.0026208606679650405,-0.0009823749851577222,0.006124602425930099
+taf_aux,dup,point3,all pairs,spill,12021,13.9828209004189,taf_aux/normal,0.8668454035417197,-0.15556459515745216,1.9450846514880107
+taf_aux,dup,point3,different species,f1,7738,0.26489577777602796,taf_aux/normal,0.003978351861520184,0.0015934981096856048,0.006575465006489404
+taf_aux,dup,point3,different species,f2,7738,0.43767168217243807,taf_aux/normal,0.004004269811177537,0.0007783167185450356,0.007197159348440892
+taf_aux,dup,point3,different species,f4,7738,0.6393832035596546,taf_aux/normal,0.004541431301656736,0.000326497984295909,0.008554241233094641
+taf_aux,dup,point3,different species,spill,7738,9.728082142779224,taf_aux/normal,0.8528593161305066,-0.5272413290156586,2.1618980951966003
+taf_aux,dup,point3,same species,f1,4283,0.222582363245412,taf_aux/normal,0.0016902503555227817,-0.002170853127046445,0.005753538086298026
+taf_aux,dup,point3,same species,f2,4283,0.37494034670625787,taf_aux/normal,0.0019200319160717176,-0.0029405262514525295,0.006954929879106689
+taf_aux,dup,point3,same species,f4,4283,0.5658897643942895,taf_aux/normal,-0.0008489912030380751,-0.00679148455004457,0.005371490492084889
+taf_aux,dup,point3,same species,spill,4283,21.669761947959373,taf_aux/normal,0.8921137538541101,-0.3111501647661312,2.14989425269299
+taf_aux,dup,point3,conifer-deciduous,f1,3318,0.2734859589355656,taf_aux/normal,0.0012246290020635393,-0.0021746413674798857,0.005182133033624494
+taf_aux,dup,point3,conifer-deciduous,f2,3318,0.4512973954918412,taf_aux/normal,0.0011965232740205145,-0.0032836860980616834,0.005687266581429839
+taf_aux,dup,point3,conifer-deciduous,f4,3318,0.6608099411766452,taf_aux/normal,0.0015789300635646018,-0.00498668039240384,0.008258319595873205
+taf_aux,dup,point3,conifer-deciduous,spill,3318,8.516041368686,taf_aux/normal,-0.24362901852928442,-2.810663307329655,1.4875741070573854
+taf_aux,dup,point3,"deciduous-deciduous, different species",f1,3189,0.2455428899839683,taf_aux/normal,0.00823336527697734,0.0027788716407361734,0.013436826899586451
+taf_aux,dup,point3,"deciduous-deciduous, different species",f2,3189,0.4079887591227468,taf_aux/normal,0.009030385024757118,0.0023463569618379786,0.015090001261200605
+taf_aux,dup,point3,"deciduous-deciduous, different species",f4,3189,0.6008163013290487,taf_aux/normal,0.008506462599795839,0.0005720220936797201,0.015959628800547406
+taf_aux,dup,point3,"deciduous-deciduous, different species",spill,3189,9.944814878546131,taf_aux/normal,1.898439219148745,0.24737448328121167,3.984481927077439
+taf_aux,dup,point3,"conifer-conifer, different species",f1,698,0.2613991138721025,taf_aux/normal,-0.0025047288962364266,-0.009516660045868682,0.007226933806153604
+taf_aux,dup,point3,"conifer-conifer, different species",f2,698,0.44127171556816663,taf_aux/normal,-0.006240053749285591,-0.01302573078664409,1.263332768636625e-05
+taf_aux,dup,point3,"conifer-conifer, different species",f4,698,0.6481735691825953,taf_aux/normal,-0.005757547032029884,-0.01860725937900765,0.00382054459857368
+taf_aux,dup,point3,"conifer-conifer, different species",spill,698,20.651783662028656,taf_aux/normal,2.277399950521195,0.595839562746495,4.651717748000638
+taf_aux,dup,jitter,all crowns,iou,4058,0.7954471919069435,taf_aux/normal,-0.0025467238277865757,-0.0035483306286603275,-0.001565642547579917
+taf_aux,dup,jitter,all crowns,bf1,4058,0.496181609892627,taf_aux/normal,-0.001337460808744581,-0.0029292404219610417,0.0002313313896576603
+taf_aux,dup,jitter,all crowns,bf2,4058,0.7067566334950889,taf_aux/normal,-0.00229090932398428,-0.0041842869110163584,-0.0004299874631284292
+taf_aux,dup,jitter,all crowns,bf4,4058,0.8653586084565685,taf_aux/normal,-0.0034405266811446743,-0.004922124469812921,-0.0021518608412188418
+taf_aux,dup,point1,all crowns,iou,4058,0.5997622016769603,taf_aux/normal,-0.012661598496978028,-0.01663458264170377,-0.009017790732009768
+taf_aux,dup,point1,all crowns,bf1,4058,0.30560216061083156,taf_aux/normal,-0.009599415904506834,-0.012388889858121628,-0.006675464529598085
+taf_aux,dup,point1,all crowns,bf2,4058,0.46792023586770454,taf_aux/normal,-0.01266421851374709,-0.016478310936561557,-0.009165633408160621
+taf_aux,dup,point1,all crowns,bf4,4058,0.6257778491363694,taf_aux/normal,-0.013330013352153055,-0.01794825353955736,-0.009064477755731591
+taf_aux,dup,point3,all crowns,iou,4058,0.5718673770940698,taf_aux/normal,-0.007566352369734746,-0.011861912506073257,-0.003630874344012065
+taf_aux,dup,point3,all crowns,bf1,4058,0.2778458863077036,taf_aux/normal,-0.0026776506936960496,-0.004958622387230068,-0.0003795148119497385
+taf_aux,dup,point3,all crowns,bf2,4058,0.43619191589207723,taf_aux/normal,-0.00532232694140557,-0.008687015481392776,-0.002010102100359661
+taf_aux,dup,point3,all crowns,bf4,4058,0.6031794281348947,taf_aux/normal,-0.008018364689215372,-0.01263394673266022,-0.003945949701991683
+taf_aux,other,jitter,all pairs,f1,12021,0.4377427376061617,taf_aux/normal,-0.008423267771857796,-0.011065079469433319,-0.005384493670866805
+taf_aux,other,jitter,all pairs,f2,12021,0.6528379680809568,taf_aux/normal,-0.011385220508965484,-0.015808322918204,-0.005920929103981754
+taf_aux,other,jitter,all pairs,f4,12021,0.8357693831963362,taf_aux/normal,-0.010787561802919666,-0.014697733687402471,-0.007255752021165029
+taf_aux,other,jitter,all pairs,spill,12021,1.9661933862869454,taf_aux/normal,0.1164935042369914,0.09227793027371146,0.14317986052161893
+taf_aux,other,jitter,different species,f1,7738,0.4567787223687709,taf_aux/normal,-0.008036632915967533,-0.011179609365859123,-0.0046748804412961
+taf_aux,other,jitter,different species,f2,7738,0.6739142498803836,taf_aux/normal,-0.011593400957607098,-0.01599719394373807,-0.006751678733074276
+taf_aux,other,jitter,different species,f4,7738,0.8501988341194869,taf_aux/normal,-0.010244791176138413,-0.013928340228621596,-0.007069843990122718
+taf_aux,other,jitter,different species,spill,7738,1.7046491996492477,taf_aux/normal,0.13691519231386517,0.10096190837300756,0.1804281046905181
+taf_aux,other,jitter,same species,f1,4283,0.4033508510562973,taf_aux/normal,-0.00912179229085823,-0.012828762190779034,-0.004948653135922813
+taf_aux,other,jitter,same species,f2,4283,0.6147599226539282,taf_aux/normal,-0.01100910556346261,-0.01711775908696749,-0.004592858030721738
+taf_aux,other,jitter,same species,f4,4283,0.8097000179749165,taf_aux/normal,-0.011768173315885656,-0.017605958769426996,-0.006954223853147756
+taf_aux,other,jitter,same species,spill,4283,2.4387193998761374,taf_aux/normal,0.07959809860102378,0.02807479808438057,0.12513119878721488
+taf_aux,other,jitter,conifer-deciduous,f1,3318,0.47966882471424716,taf_aux/normal,-0.00799307561497786,-0.013668803962422447,-0.003003571614499996
+taf_aux,other,jitter,conifer-deciduous,f2,3318,0.703625086630533,taf_aux/normal,-0.009566002900684416,-0.014556821720640564,-0.003820384034633639
+taf_aux,other,jitter,conifer-deciduous,f4,3318,0.8740882997715564,taf_aux/normal,-0.00925862467468599,-0.013013155774448306,-0.0057507092964242425
+taf_aux,other,jitter,conifer-deciduous,spill,3318,1.7104381565651248,taf_aux/normal,0.16109869119666761,0.09175151976311215,0.2531709219560179
+taf_aux,other,jitter,"deciduous-deciduous, different species",f1,3189,0.42050786164689863,taf_aux/normal,-0.009423427259572558,-0.01472404323463924,-0.004245543028753726
+taf_aux,other,jitter,"deciduous-deciduous, different species",f2,3189,0.6290221130899023,taf_aux/normal,-0.014549058649818196,-0.02177618611502804,-0.007415240402907115
+taf_aux,other,jitter,"deciduous-deciduous, different species",f4,3189,0.8132705311420099,taf_aux/normal,-0.012404906035067336,-0.01826489202445606,-0.006386836994428135
+taf_aux,other,jitter,"deciduous-deciduous, different species",spill,3189,1.6827894598566628,taf_aux/normal,0.12209121834301451,0.07246245961749731,0.1766778455969132
+taf_aux,other,jitter,"conifer-conifer, different species",f1,698,0.47274145712352206,taf_aux/normal,-0.008568074306765571,-0.02009208633771901,0.00045811474913360283
+taf_aux,other,jitter,"conifer-conifer, different species",f2,698,0.6920455778182717,taf_aux/normal,-0.011391901284306772,-0.02121794986019373,-0.0032782489602545123
+taf_aux,other,jitter,"conifer-conifer, different species",f4,698,0.8710417455409761,taf_aux/normal,-0.00850069125698609,-0.01593331435292459,0.0009738237786516294
+taf_aux,other,jitter,"conifer-conifer, different species",spill,698,2.0146800923809596,taf_aux/normal,0.10705333500185182,-0.05533451107247054,0.22779905837635256
+taf_aux,other,point1,all pairs,f1,12021,0.2806410961014849,taf_aux/normal,-0.00961467993381209,-0.01496630771885394,-0.003967554577292487
+taf_aux,other,point1,all pairs,f2,12021,0.45199545709504346,taf_aux/normal,-0.016235229429378984,-0.022209066192696955,-0.010673424248920229
+taf_aux,other,point1,all pairs,f4,12021,0.6424555393506134,taf_aux/normal,-0.021429323030504533,-0.027956393184233663,-0.01617547892962891
+taf_aux,other,point1,all pairs,spill,12021,13.49511195097174,taf_aux/normal,-0.2327045836000667,-1.5689770178877613,1.0153054565646848
+taf_aux,other,point1,different species,f1,7738,0.2968229664943011,taf_aux/normal,-0.010507517363715572,-0.015812103631227387,-0.005139703583402683
+taf_aux,other,point1,different species,f2,7738,0.47544324600654253,taf_aux/normal,-0.017563397258912046,-0.02291553679011871,-0.012275409248218619
+taf_aux,other,point1,different species,f4,7738,0.6670793046960786,taf_aux/normal,-0.023704563848198724,-0.029071954136495153,-0.019118532900664866
+taf_aux,other,point1,different species,spill,7738,10.384334288535316,taf_aux/normal,1.4198070037776582,0.3853974796320646,2.6585550879607016
+taf_aux,other,point1,same species,f1,4283,0.2514056739442092,taf_aux/normal,-0.008001610582284387,-0.016208710080003026,0.00028105397991237604
+taf_aux,other,point1,same species,f2,4283,0.4096328629794281,taf_aux/normal,-0.013835658412585421,-0.023363443557517554,-0.005795996012267697
+taf_aux,other,point1,same species,f4,4283,0.5979683349977742,taf_aux/normal,-0.017318696495991895,-0.028167341492432732,-0.008495260526558314
+taf_aux,other,point1,same species,spill,4283,19.11528415548565,taf_aux/normal,-3.218260190214318,-6.105136481539328,-0.8460286424200351
+taf_aux,other,point1,conifer-deciduous,f1,3318,0.3166220929991674,taf_aux/normal,-0.010071538500060907,-0.020874043239109175,-0.0010643462776744536
+taf_aux,other,point1,conifer-deciduous,f2,3318,0.5000575103585406,taf_aux/normal,-0.017415287273005793,-0.028213830851258073,-0.008177593065593926
+taf_aux,other,point1,conifer-deciduous,f4,3318,0.6921096456985583,taf_aux/normal,-0.025613134313524764,-0.035280966476068654,-0.016899226205688286
+taf_aux,other,point1,conifer-deciduous,spill,3318,10.671974370883294,taf_aux/normal,1.6553996369304533,0.8261021263955931,2.557602381093684
+taf_aux,other,point1,"deciduous-deciduous, different species",f1,3189,0.2639730129619894,taf_aux/normal,-0.012641262722936657,-0.018405739223746383,-0.007187205792581815
+taf_aux,other,point1,"deciduous-deciduous, different species",f2,3189,0.4320254696134427,taf_aux/normal,-0.02003701563247702,-0.024481787312119464,-0.015168454970302418
+taf_aux,other,point1,"deciduous-deciduous, different species",f4,3189,0.6215627535002181,taf_aux/normal,-0.02652034401582294,-0.03281868926806715,-0.020832784789890996
+taf_aux,other,point1,"deciduous-deciduous, different species",spill,3189,8.761970946910202,taf_aux/normal,0.8466984940823242,-0.9045158776436101,2.8900539603380295
+taf_aux,other,point1,"conifer-conifer, different species",f1,698,0.2966681271736617,taf_aux/normal,-0.01421973423781105,-0.02561581043809393,-0.0008020480825479245
+taf_aux,other,point1,"conifer-conifer, different species",f2,698,0.48502224359977547,taf_aux/normal,-0.020457923056925766,-0.032242776487904475,-0.006270745939547437
+taf_aux,other,point1,"conifer-conifer, different species",f4,698,0.6875428322930507,taf_aux/normal,-0.020923059188649767,-0.0316381342360359,-0.007537932304852922
+taf_aux,other,point1,"conifer-conifer, different species",spill,698,18.31698017867498,taf_aux/normal,-0.8929274869641645,-4.489252535211688,1.6694285955338684
+taf_aux,other,point3,all pairs,f1,12021,0.241051548594787,taf_aux/normal,-0.005605132316439733,-0.01113454321193643,-3.963814031211693e-05
+taf_aux,other,point3,all pairs,f2,12021,0.39934049504908486,taf_aux/normal,-0.012718771658992723,-0.01886389416821626,-0.006486390210085306
+taf_aux,other,point3,all pairs,f4,12021,0.5912422985293301,taf_aux/normal,-0.019334835149710093,-0.02623892698686862,-0.013009333229237507
+taf_aux,other,point3,all pairs,spill,12021,12.743690266507148,taf_aux/normal,-0.3722852303700314,-1.6064864699522234,0.711185822658702
+taf_aux,other,point3,different species,f1,7738,0.2555588642588834,taf_aux/normal,-0.005358561655624423,-0.01075975875123996,0.0007997443737153423
+taf_aux,other,point3,different species,f2,7738,0.42018388088286457,taf_aux/normal,-0.013483531478395934,-0.01968143950054477,-0.007041259585468903
+taf_aux,other,point3,different species,f4,7738,0.6134854284531576,taf_aux/normal,-0.0213563438048404,-0.02783840409165673,-0.015255718450289737
+taf_aux,other,point3,different species,spill,7738,10.099697504652575,taf_aux/normal,1.224474678003858,0.2873079852565085,2.368110183552424
+taf_aux,other,point3,same species,f1,4283,0.21484150689299444,taf_aux/normal,-0.0060506059968947565,-0.01341178545922838,0.0015302950896839977
+taf_aux,other,point3,same species,f2,4283,0.3616832175375773,taf_aux/normal,-0.011337097252608862,-0.02041986271933027,-0.002453433214473266
+taf_aux,other,point3,same species,f4,4283,0.5510561347771523,taf_aux/normal,-0.01568262082017511,-0.02539222011151154,-0.007280345101296696
+taf_aux,other,point3,same species,spill,4283,17.52053266464647,taf_aux/normal,-3.257115529458791,-6.048353717282019,-1.210343534337283
+taf_aux,other,point3,conifer-deciduous,f1,3318,0.2687110539277556,taf_aux/normal,-0.003550276005746435,-0.010975016486323071,0.004612393724991993
+taf_aux,other,point3,conifer-deciduous,f2,3318,0.43828793519379683,taf_aux/normal,-0.011812937024023803,-0.020702757087599253,-0.0018805899628401652
+taf_aux,other,point3,conifer-deciduous,f4,3318,0.6374063239805041,taf_aux/normal,-0.021824687132576483,-0.03231925177536122,-0.012469540101363783
+taf_aux,other,point3,conifer-deciduous,spill,3318,10.116511644249982,taf_aux/normal,1.356841257034699,0.8528690818955682,1.94048125020072
+taf_aux,other,point3,"deciduous-deciduous, different species",f1,3189,0.22833414020721327,taf_aux/normal,-0.008975384499777675,-0.014755935620187616,-0.002654131343140726
+taf_aux,other,point3,"deciduous-deciduous, different species",f2,3189,0.3816834984662648,taf_aux/normal,-0.017274875631724876,-0.024665107937025327,-0.009960219285265479
+taf_aux,other,point3,"deciduous-deciduous, different species",f4,3189,0.5669575499169527,taf_aux/normal,-0.025352288812300183,-0.033338691804676336,-0.017725307020905624
+taf_aux,other,point3,"deciduous-deciduous, different species",spill,3189,9.001360556750914,taf_aux/normal,0.9549848973535283,-0.42666916634157864,2.6071952231152795
+taf_aux,other,point3,"conifer-conifer, different species",f1,698,0.2558051618295908,taf_aux/normal,-0.008098680938748184,-0.02028041029982414,0.0027387683657061302
+taf_aux,other,point3,"conifer-conifer, different species",f2,698,0.4235728150022361,taf_aux/normal,-0.023938954315216126,-0.04072585968396001,-0.010967466749169354
+taf_aux,other,point3,"conifer-conifer, different species",f4,698,0.6269760542774492,taf_aux/normal,-0.026955061937175923,-0.04253372544905395,-0.013833098088741672
+taf_aux,other,point3,"conifer-conifer, different species",spill,698,16.780312014686917,taf_aux/normal,-1.5940716968205435,-5.525901640711782,1.0738185468522154
+taf_aux,other,jitter,all crowns,iou,4058,0.7919240523698953,taf_aux/normal,-0.006069863364834665,-0.00788695458799302,-0.004262145521439634
+taf_aux,other,jitter,all crowns,bf1,4058,0.48727282007804007,taf_aux/normal,-0.010246250623331486,-0.01257105929573042,-0.00786680072479507
+taf_aux,other,jitter,all crowns,bf2,4058,0.6970017310644846,taf_aux/normal,-0.01204581175458858,-0.01507189709572925,-0.009015678868386131
+taf_aux,other,jitter,all crowns,bf4,4058,0.8582717002963532,taf_aux/normal,-0.010527434841360052,-0.0131938982603174,-0.008186420927132846
+taf_aux,other,point1,all crowns,iou,4058,0.6005779551636411,taf_aux/normal,-0.011845845010297184,-0.017872491376306227,-0.0069520057462022595
+taf_aux,other,point1,all crowns,bf1,4058,0.3081854598877384,taf_aux/normal,-0.0070161166275999505,-0.012451014422177598,-0.002032021753109879
+taf_aux,other,point1,all crowns,bf2,4058,0.4695842209621571,taf_aux/normal,-0.011000233419294597,-0.01835962684810011,-0.005131619814239504
+taf_aux,other,point1,all crowns,bf4,4058,0.6270167770391161,taf_aux/normal,-0.012091085449406501,-0.019296382579859002,-0.006102312247637966
+taf_aux,other,point3,all crowns,iou,4058,0.5696265324071769,taf_aux/normal,-0.009807197056627677,-0.017064507034738368,-0.003250334922254268
+taf_aux,other,point3,all crowns,bf1,4058,0.27702792108129276,taf_aux/normal,-0.003495615920106955,-0.00949266296642736,0.0020855436781871736
+taf_aux,other,point3,all crowns,bf2,4058,0.43381134190119647,taf_aux/normal,-0.007702900932286222,-0.014921254661939064,-0.0011215360073633116
+taf_aux,other,point3,all crowns,bf4,4058,0.5997911761743969,taf_aux/normal,-0.011406616649713198,-0.01871355364622916,-0.00492254946269242
+taf_ms,dup,jitter,all pairs,f1,12021,0.45489872178886015,taf_ms/normal,0.008747775783473096,0.006583915067535731,0.010885886897585757
+taf_ms,dup,jitter,all pairs,f2,12021,0.6692526999560631,taf_ms/normal,0.006724866395119582,0.0044824137638325824,0.008915394339941967
+taf_ms,dup,jitter,all pairs,f4,12021,0.8464921340796101,taf_ms/normal,0.002852587527296312,0.0006195016600105907,0.004881632895620305
+taf_ms,dup,jitter,all pairs,spill,12021,1.9063690338838206,taf_ms/normal,0.12555440508538798,0.09417130954924749,0.16181125793247422
+taf_ms,dup,jitter,different species,f1,7738,0.4726324082312427,taf_ms/normal,0.0084627011222595,0.0047913804994102254,0.011761362686969555
+taf_ms,dup,jitter,different species,f2,7738,0.6894265311792589,taf_ms/normal,0.006569310727782738,0.0032936166695519274,0.0097005344483568
+taf_ms,dup,jitter,different species,f4,7738,0.8602734110857679,taf_ms/normal,0.002806511201750792,0.00020788109106193407,0.0053538499474952445
+taf_ms,dup,jitter,different species,spill,7738,1.650748299724449,taf_ms/normal,0.17351140267836615,0.1470226343247336,0.2059842639883856
+taf_ms,dup,jitter,same species,f1,4283,0.42285966839377376,taf_ms/normal,0.009262813777512506,0.0069851940149570175,0.01155878082281706
+taf_ms,dup,jitter,same species,f2,4283,0.6328050917363364,taf_ms/normal,0.007005905329009963,0.004907282245237318,0.009094711194062348
+taf_ms,dup,jitter,same species,f4,4283,0.8215938101305907,taf_ms/normal,0.0029358325908198316,-0.0005129139301929696,0.005988863038425987
+taf_ms,dup,jitter,same species,spill,4283,2.368193278788145,taf_ms/normal,0.03891157357138731,-0.02273804377177912,0.10702632256184169
+taf_ms,dup,jitter,conifer-deciduous,f1,3318,0.4946443883912926,taf_ms/normal,0.00903093260223967,0.005909624051263476,0.012605585829940173
+taf_ms,dup,jitter,conifer-deciduous,f2,3318,0.7177474839111928,taf_ms/normal,0.006878008446636166,0.0027679289570882123,0.01118515556805313
+taf_ms,dup,jitter,conifer-deciduous,f4,3318,0.8841736959672706,taf_ms/normal,0.0036992483546736447,0.00021716174745525693,0.008106489163578262
+taf_ms,dup,jitter,conifer-deciduous,spill,3318,1.6230250149710839,taf_ms/normal,0.20667482224380354,0.17511224646325474,0.25030239375176033
+taf_ms,dup,jitter,"deciduous-deciduous, different species",f1,3189,0.4381274142898553,taf_ms/normal,0.005648427740110277,0.0004559460368622669,0.010977460229488771
+taf_ms,dup,jitter,"deciduous-deciduous, different species",f2,3189,0.6475601152837998,taf_ms/normal,0.005627900597571428,0.0004952825872845969,0.010625310410995613
+taf_ms,dup,jitter,"deciduous-deciduous, different species",f4,3189,0.8241265558739307,taf_ms/normal,0.0007214963866550059,-0.0031933935756319025,0.004359056878694811
+taf_ms,dup,jitter,"deciduous-deciduous, different species",spill,3189,1.6505736503145962,taf_ms/normal,0.14855620522339202,0.09390956798372886,0.20084012487760794
+taf_ms,dup,jitter,"conifer-conifer, different species",f1,698,0.48969581952973906,taf_ms/normal,0.016114639443463592,0.003114932851805457,0.024940939380604557
+taf_ms,dup,jitter,"conifer-conifer, different species",f2,698,0.7008030831862497,taf_ms/normal,0.006044689842435107,-0.0030841190086158786,0.011422557798688258
+taf_ms,dup,jitter,"conifer-conifer, different species",f4,698,0.8756352632835964,taf_ms/normal,0.0028314034727704817,-0.004067463972197819,0.0077319806206613394
+taf_ms,dup,jitter,"conifer-conifer, different species",spill,698,1.9837693653803516,taf_ms/normal,0.15277353046797085,0.06140519179110472,0.2716231437240388
+taf_ms,dup,point1,all pairs,f1,12021,0.26741898624718174,taf_ms/normal,0.02118338490977884,0.01785397054856123,0.02426394021949046
+taf_ms,dup,point1,all pairs,f2,12021,0.4329365213430909,taf_ms/normal,0.026930703875980167,0.022560602362346208,0.030879682289339978
+taf_ms,dup,point1,all pairs,f4,12021,0.6197407190387831,taf_ms/normal,0.023321406057621,0.018276704225399152,0.027983772961353633
+taf_ms,dup,point1,all pairs,spill,12021,10.770123526959349,taf_ms/normal,2.4546847945782813,1.6479673124378507,3.2959251978407798
+taf_ms,dup,point1,different species,f1,7738,0.28115154311225005,taf_ms/normal,0.026645693130663027,0.023293530507828248,0.02977121315021479
+taf_ms,dup,point1,different species,f2,7738,0.4517095908575299,taf_ms/normal,0.032161072845757185,0.027182339318694914,0.0369978328056007
+taf_ms,dup,point1,different species,f4,7738,0.6375558417179978,taf_ms/normal,0.025859318603072928,0.0207762891936922,0.030899728584150375
+taf_ms,dup,point1,different species,spill,7738,7.491939089833936,taf_ms/normal,2.3056255768342986,1.1678649797822476,3.436679747808155
+taf_ms,dup,point1,same species,f1,4283,0.24260868388390885,taf_ms/normal,0.011314755207887217,0.005833734541040075,0.016757767726453383
+taf_ms,dup,point1,same species,f2,4283,0.3990196378729231,taf_ms/normal,0.01748111361491677,0.009668119097711063,0.02533238257964164
+taf_ms,dup,point1,same species,f4,4283,0.587554536621841,taf_ms/normal,0.018736216406276845,0.010331424125812965,0.0267264224304251
+taf_ms,dup,point1,same species,spill,4283,16.692745795107008,taf_ms/normal,2.723986738753611,1.742312944118264,3.868978654911003
+taf_ms,dup,point1,conifer-deciduous,f1,3318,0.2966214681142502,taf_ms/normal,0.028649564973748497,0.02523110590006545,0.03222584564540853
+taf_ms,dup,point1,conifer-deciduous,f2,3318,0.4730800804677607,taf_ms/normal,0.03434194800801101,0.029430850435930887,0.04094372317352567
+taf_ms,dup,point1,conifer-deciduous,f4,3318,0.6627505867716321,taf_ms/normal,0.025683406295764332,0.01944723802005786,0.03299519590863365
+taf_ms,dup,point1,conifer-deciduous,spill,3318,7.599048786775399,taf_ms/normal,2.083628423371433,0.37322649681720377,3.8512472273927956
+taf_ms,dup,point1,"deciduous-deciduous, different species",f1,3189,0.25536169731989317,taf_ms/normal,0.02630480402909302,0.01998063967720982,0.03268044099632691
+taf_ms,dup,point1,"deciduous-deciduous, different species",f2,3189,0.4144559399827452,taf_ms/normal,0.032172959406002566,0.02411125342321743,0.040239569144855096
+taf_ms,dup,point1,"deciduous-deciduous, different species",f4,3189,0.5946822503073074,taf_ms/normal,0.028532302356609182,0.018916736713883615,0.038255984319472934
+taf_ms,dup,point1,"deciduous-deciduous, different species",spill,3189,6.927038110871516,taf_ms/normal,2.93013674942322,1.6539895419836372,4.626251064987957
+taf_ms,dup,point1,"conifer-conifer, different species",f1,698,0.28678629331682715,taf_ms/normal,0.020238427454830815,0.011880327062960227,0.030868448425241828
+taf_ms,dup,point1,"conifer-conifer, different species",f2,698,0.4631537836885675,taf_ms/normal,0.02232202426217918,0.01109317606768921,0.035218908918504876
+taf_ms,dup,point1,"conifer-conifer, different species",f4,698,0.6600251240591468,taf_ms/normal,0.01867958521201403,0.010083322087899173,0.026311547540440475
+taf_ms,dup,point1,"conifer-conifer, different species",spill,698,14.306587930378772,taf_ms/normal,1.8235798811260644,-1.780017895422966,4.5726313849958355
+taf_ms,dup,point3,all pairs,f1,12021,0.26651831925873876,taf_ms/normal,0.03758517785072491,0.03301246795340851,0.0414889443763809
+taf_ms,dup,point3,all pairs,f2,12021,0.4335319102158711,taf_ms/normal,0.047352493258743404,0.041766839183393516,0.05265696574574161
+taf_ms,dup,point3,all pairs,f4,12021,0.6218484498914721,taf_ms/normal,0.04283444331499799,0.03761530776772373,0.04761180712049981
+taf_ms,dup,point3,all pairs,spill,12021,13.126221422054003,taf_ms/normal,2.890936159019844,2.1417027777680597,3.667358835840319
+taf_ms,dup,point3,different species,f1,7738,0.2845562263804203,taf_ms/normal,0.044531168417313444,0.0395311714026379,0.048924320232202154
+taf_ms,dup,point3,different species,f2,7738,0.4587466140094037,taf_ms/normal,0.05463629890411139,0.048121601716535435,0.060713800572697235
+taf_ms,dup,point3,different species,f4,7738,0.6465204892330414,taf_ms/normal,0.04735643863129862,0.04140162027218348,0.052996213315680184
+taf_ms,dup,point3,different species,spill,7738,9.260813259620935,taf_ms/normal,2.672553248168021,1.7236398374298063,3.6538736637290934
+taf_ms,dup,point3,same species,f1,4283,0.23392963718832738,taf_ms/normal,0.025036012545036835,0.017974460550898054,0.03152343537464465
+taf_ms,dup,point3,same species,f2,4283,0.387977070628116,taf_ms/normal,0.0341930050299651,0.02567816664313732,0.04237989789286498
+taf_ms,dup,point3,same species,f4,4283,0.5772740299930217,taf_ms/normal,0.03466465583950553,0.024396031849607994,0.04403010125675643
+taf_ms,dup,point3,same species,spill,4283,20.10976761885697,taf_ms/normal,3.2854836640797105,2.3035194192203727,4.241825094404034
+taf_ms,dup,point3,conifer-deciduous,f1,3318,0.29652634655549465,taf_ms/normal,0.048296930536938405,0.04146276208277582,0.05455485811598181
+taf_ms,dup,point3,conifer-deciduous,f2,3318,0.4785810202229481,taf_ms/normal,0.0613711406292733,0.05415893209585645,0.06844083493948713
+taf_ms,dup,point3,conifer-deciduous,f4,3318,0.671014999465073,taf_ms/normal,0.051269594281818896,0.04413031215948784,0.05935817317758974
+taf_ms,dup,point3,conifer-deciduous,spill,3318,8.95047827618456,taf_ms/normal,1.9048584830505682,0.3811373545748809,3.1163993616738637
+taf_ms,dup,point3,"deciduous-deciduous, different species",f1,3189,0.2618591999418596,taf_ms/normal,0.040019641843873306,0.033903515369100634,0.04629562069165254
+taf_ms,dup,point3,"deciduous-deciduous, different species",f2,3189,0.42416887205641435,taf_ms/normal,0.04851521357872243,0.04071169665535763,0.05662125954709819
+taf_ms,dup,point3,"deciduous-deciduous, different species",f4,3189,0.6065460620869109,taf_ms/normal,0.04437246748629148,0.03681327676341182,0.052418581638155375
+taf_ms,dup,point3,"deciduous-deciduous, different species",spill,3189,9.269659255085879,taf_ms/normal,3.79345641760082,2.327305489047529,5.602595428810366
+taf_ms,dup,point3,"conifer-conifer, different species",f1,698,0.28605856219611026,taf_ms/normal,0.0360544519414117,0.027554580614081413,0.04499034928282154
+taf_ms,dup,point3,"conifer-conifer, different species",f2,698,0.4582515468921709,taf_ms/normal,0.039726486793271475,0.03105880802057296,0.049415419158063065
+taf_ms,dup,point3,"conifer-conifer, different species",f4,698,0.653323013173858,taf_ms/normal,0.0356732794085266,0.02289978113126699,0.049205663321038116
+taf_ms,dup,point3,"conifer-conifer, different species",spill,698,16.522931357144568,taf_ms/normal,2.5065700807248996,0.5174639777868417,4.319119867787151
+taf_ms,dup,jitter,all crowns,iou,4058,0.7965719832878537,taf_ms/normal,-0.0013385747818628608,-0.0024568109626662495,-0.00038295275140777144
+taf_ms,dup,jitter,all crowns,bf1,4058,0.4991003581193906,taf_ms/normal,-0.00022910172917104426,-0.0018531311360447226,0.00121413772095852
+taf_ms,dup,jitter,all crowns,bf2,4058,0.7083243928655464,taf_ms/normal,-0.0017297903856992468,-0.003415015431892288,-0.00011996559587553692
+taf_ms,dup,jitter,all crowns,bf4,4058,0.8655319904099158,taf_ms/normal,-0.003215183389804305,-0.00494758726145343,-0.00187908123184327
+taf_ms,dup,point1,all crowns,iou,4058,0.5953472411546656,taf_ms/normal,0.00801508217345328,0.0031512591576764756,0.012702208138140964
+taf_ms,dup,point1,all crowns,bf1,4058,0.3024949137630042,taf_ms/normal,0.015160735317652703,0.012197928054846133,0.017926336472608027
+taf_ms,dup,point1,all crowns,bf2,4058,0.4634555811896564,taf_ms/normal,0.01550994553486901,0.011425866680967336,0.019411316443673537
+taf_ms,dup,point1,all crowns,bf4,4058,0.6232935592952977,taf_ms/normal,0.008133040263729597,0.003471598240289057,0.012527316167659563
+taf_ms,dup,point3,all crowns,iou,4058,0.5868449364869317,taf_ms/normal,0.021565466556514153,0.015734631671807223,0.027023641756697206
+taf_ms,dup,point3,all crowns,bf1,4058,0.29761232629685763,taf_ms/normal,0.03123197330110227,0.027320773111365538,0.034676159638671766
+taf_ms,dup,point3,all crowns,bf2,4058,0.45792244900745427,taf_ms/normal,0.033815154504630816,0.02836733708740379,0.03883060746934585
+taf_ms,dup,point3,all crowns,bf4,4058,0.6187825237252906,taf_ms/normal,0.02257230555360964,0.01681808461403412,0.02789186561027507
+taf_ms,other,jitter,all pairs,f1,12021,0.43577073053790716,taf_ms/normal,-0.010380215467479924,-0.013506058815433394,-0.00715207676026953
+taf_ms,other,jitter,all pairs,f2,12021,0.6486266946951477,taf_ms/normal,-0.01390113886579573,-0.01815896693240104,-0.009184519795300104
+taf_ms,other,jitter,all pairs,f4,12021,0.8319404359249424,taf_ms/normal,-0.011699110627371213,-0.015350388703689804,-0.00845499620609256
+taf_ms,other,jitter,all pairs,spill,12021,1.8734185337392146,taf_ms/normal,0.0926039049407819,0.06427752550530146,0.12188861582643484
+taf_ms,other,jitter,different species,f1,7738,0.4533437474123521,taf_ms/normal,-0.010825959696631112,-0.014373234407927617,-0.007050239592297808
+taf_ms,other,jitter,different species,f2,7738,0.6694784088254883,taf_ms/normal,-0.013378811625987787,-0.017758534267496365,-0.008290668690780514
+taf_ms,other,jitter,different species,f4,7738,0.8464699617836885,taf_ms/normal,-0.01099693810032867,-0.01453889476271433,-0.007411413990162617
+taf_ms,other,jitter,different species,spill,7738,1.6251844726901468,taf_ms/normal,0.14794757564406405,0.11005420524296267,0.18771229927782207
+taf_ms,other,jitter,same species,f1,4283,0.4040219552461831,taf_ms/normal,-0.00957489937007813,-0.01294032015799736,-0.006008283882743677
+taf_ms,other,jitter,same species,f2,4283,0.61095437063711,taf_ms/normal,-0.014844815770216435,-0.020031821499400488,-0.0090941073385675
+taf_ms,other,jitter,same species,f4,4283,0.8056902675628187,taf_ms/normal,-0.01296770997695216,-0.01852082233862928,-0.008610578696789632
+taf_ms,other,jitter,same species,spill,4283,2.3218974420739538,taf_ms/normal,-0.0073842631428037864,-0.05481751999007223,0.04289947119662904
+taf_ms,other,jitter,conifer-deciduous,f1,3318,0.47700097671310115,taf_ms/normal,-0.008612479075951742,-0.013382146473518696,-0.0030550469705682634
+taf_ms,other,jitter,conifer-deciduous,f2,3318,0.6987060170051643,taf_ms/normal,-0.012163458459392477,-0.01670184921299404,-0.0065937996780942336
+taf_ms,other,jitter,conifer-deciduous,f4,3318,0.8682238948786524,taf_ms/normal,-0.012250552733944564,-0.01592527814618646,-0.008532620534989856
+taf_ms,other,jitter,conifer-deciduous,spill,3318,1.6438167001331325,taf_ms/normal,0.22746650740585223,0.17222579763830262,0.2811227576118285
+taf_ms,other,jitter,"deciduous-deciduous, different species",f1,3189,0.4169459446770661,taf_ms/normal,-0.015533041872678902,-0.021011432952552565,-0.010002382048067594
+taf_ms,other,jitter,"deciduous-deciduous, different species",f2,3189,0.6248261599978412,taf_ms/normal,-0.0171060546883871,-0.02355750864790428,-0.010720203524998462
+taf_ms,other,jitter,"deciduous-deciduous, different species",f4,3189,0.8098055801279611,taf_ms/normal,-0.013599479359314427,-0.01988190762768384,-0.007463514078658537
+taf_ms,other,jitter,"deciduous-deciduous, different species",spill,3189,1.6008963057838668,taf_ms/normal,0.09887886069266208,0.03760695300743837,0.16978099825102824
+taf_ms,other,jitter,"conifer-conifer, different species",f1,698,0.46700003033257825,taf_ms/normal,-0.0065811497536972016,-0.020590361008785876,0.004008398469750879
+taf_ms,other,jitter,"conifer-conifer, different species",f2,698,0.6846272135863817,taf_ms/normal,-0.010131179757432817,-0.020901174180831247,-0.001301018561861084
+taf_ms,other,jitter,"conifer-conifer, different species",f4,698,0.8715967295637324,taf_ms/normal,-0.001207130247093583,-0.00630551784830009,0.003270758988628047
+taf_ms,other,jitter,"conifer-conifer, different species",spill,698,1.9123152356410342,taf_ms/normal,0.08131940072865353,-0.04955797165407249,0.18253392058592513
+taf_ms,other,point1,all pairs,f1,12021,0.23135459413035134,taf_ms/normal,-0.01488100720705158,-0.020039920337246206,-0.009410634031496515
+taf_ms,other,point1,all pairs,f2,12021,0.3829255486446058,taf_ms/normal,-0.02308026882250491,-0.03054777549905513,-0.015255558248171744
+taf_ms,other,point1,all pairs,f4,12021,0.5661852138871737,taf_ms/normal,-0.030234099093988477,-0.039300825510182616,-0.02167855663768461
+taf_ms,other,point1,all pairs,spill,12021,8.668535944877664,taf_ms/normal,0.35309721249659687,-0.8503239791494812,1.3669629777669
+taf_ms,other,point1,different species,f1,7738,0.23969608414520652,taf_ms/normal,-0.014809765836380427,-0.020628117896437623,-0.00899335599316831
+taf_ms,other,point1,different species,f2,7738,0.3955514006775736,taf_ms/normal,-0.023997117334199094,-0.03168112322141183,-0.016276760423610197
+taf_ms,other,point1,different species,f4,7738,0.580130566901499,taf_ms/normal,-0.03156595621342583,-0.040496941122475184,-0.023265045434745182
+taf_ms,other,point1,different species,spill,7738,6.472869423711345,taf_ms/normal,1.2865559107117073,-0.29603903222514083,2.4750479600914947
+taf_ms,other,point1,same species,f1,4283,0.21628421128305986,taf_ms/normal,-0.015009717392961785,-0.02043673186402377,-0.009669132674788175
+taf_ms,other,point1,same species,f2,4283,0.36011470506975063,taf_ms/normal,-0.021423819188255654,-0.030848004036215317,-0.01255055184673863
+taf_ms,other,point1,same species,f4,4283,0.5409904574956608,taf_ms/normal,-0.027827862719903434,-0.039309233481187755,-0.017506341994467753
+taf_ms,other,point1,same species,spill,4283,12.635397383305161,taf_ms/normal,-1.333361673048237,-2.4683130421832264,-0.259118510558357
+taf_ms,other,point1,conifer-deciduous,f1,3318,0.25411275727082744,taf_ms/normal,-0.013859145869674325,-0.022245724452838178,-0.006210650442366365
+taf_ms,other,point1,conifer-deciduous,f2,3318,0.41706770689289785,taf_ms/normal,-0.021670425566851892,-0.03067699188910482,-0.01254189547806551
+taf_ms,other,point1,conifer-deciduous,f4,3318,0.6087721886471764,taf_ms/normal,-0.02829499182869141,-0.03781624516996012,-0.019253221929589427
+taf_ms,other,point1,conifer-deciduous,spill,3318,7.530003239188078,taf_ms/normal,2.0145828757841104,0.023948595525929844,3.794434306210328
+taf_ms,other,point1,"deciduous-deciduous, different species",f1,3189,0.20990649901772582,taf_ms/normal,-0.01915039427307431,-0.024409780424270545,-0.013747167299291225
+taf_ms,other,point1,"deciduous-deciduous, different species",f2,3189,0.3507818738882896,taf_ms/normal,-0.03150110668845304,-0.03937133176563236,-0.023415770178519583
+taf_ms,other,point1,"deciduous-deciduous, different species",f4,3189,0.5239337699236747,taf_ms/normal,-0.04221617802702364,-0.05198316721357121,-0.032262425659852184
+taf_ms,other,point1,"deciduous-deciduous, different species",spill,3189,5.276735829141977,taf_ms/normal,1.279834467693681,0.25282153136697805,2.516866256551582
+taf_ms,other,point1,"conifer-conifer, different species",f1,698,0.25296201717196015,taf_ms/normal,-0.013585848690036225,-0.023939201161986924,-0.0043683013813046465
+taf_ms,other,point1,"conifer-conifer, different species",f2,698,0.42279939040807635,taf_ms/normal,-0.01803236901831195,-0.02895169903873722,-0.008804889317867277
+taf_ms,other,point1,"conifer-conifer, different species",f4,698,0.6229152504900854,taf_ms/normal,-0.0184302883570473,-0.029868469946218733,-0.00484475454708959
+taf_ms,other,point1,"conifer-conifer, different species",spill,698,10.079719144222189,taf_ms/normal,-2.4032889050305193,-9.696493595471798,1.9547827901358859
+taf_ms,other,point3,all pairs,f1,12021,0.21535776169792029,taf_ms/normal,-0.01357537971009354,-0.02060684939052576,-0.0067117167943144835
+taf_ms,other,point3,all pairs,f2,12021,0.3628488929198953,taf_ms/normal,-0.02333052403723229,-0.033558656534363754,-0.013554384479873388
+taf_ms,other,point3,all pairs,f4,12021,0.547934125893004,taf_ms/normal,-0.031079880683470097,-0.041278305347285896,-0.021713936937260925
+taf_ms,other,point3,all pairs,spill,12021,10.117112987635151,taf_ms/normal,-0.11817227539901089,-0.9668104129974658,0.5705516339860738
+taf_ms,other,point3,different species,f1,7738,0.22672233275086026,taf_ms/normal,-0.013302725212246583,-0.02086560820311266,-0.005328427979314363
+taf_ms,other,point3,different species,f2,7738,0.3810054890553216,taf_ms/normal,-0.023104826049970682,-0.03363264031428075,-0.012408703407549265
+taf_ms,other,point3,different species,f4,7738,0.5676331025479496,taf_ms/normal,-0.03153094805379327,-0.041686591176786254,-0.021680206384067438
+taf_ms,other,point3,different species,spill,7738,7.559504575925306,taf_ms/normal,0.9712445644723914,0.10533619198094815,1.7418940200019282
+taf_ms,other,point3,same species,f1,4283,0.19482564616963416,taf_ms/normal,-0.014067978473656408,-0.02130704327930026,-0.007188504140956007
+taf_ms,other,point3,same species,f2,4283,0.33004577807144153,taf_ms/normal,-0.023738287526709378,-0.03619677486757309,-0.011775984166637438
+taf_ms,other,point3,same species,f4,4283,0.5123444267671651,taf_ms/normal,-0.030264947386351083,-0.04301642034590416,-0.018198235950564228
+taf_ms,other,point3,same species,spill,4283,14.737886718620619,taf_ms/normal,-2.0863972361566363,-3.4628879890588933,-0.960417056159638
+taf_ms,other,point3,conifer-deciduous,f1,3318,0.2377072722181861,taf_ms/normal,-0.010522143800370174,-0.022009136924929344,0.00037815813790055894
+taf_ms,other,point3,conifer-deciduous,f2,3318,0.39850418324519155,taf_ms/normal,-0.018705696348483153,-0.032118435956482096,-0.004704719824174608
+taf_ms,other,point3,conifer-deciduous,f4,3318,0.592356260865238,taf_ms/normal,-0.02738914431801613,-0.040776898040148536,-0.015192814011863016
+taf_ms,other,point3,conifer-deciduous,spill,3318,8.087095070152586,taf_ms/normal,1.0414752770185942,0.09457884834523617,2.012203385465484
+taf_ms,other,point3,"deciduous-deciduous, different species",f1,3189,0.20166754053681604,taf_ms/normal,-0.020172017561170236,-0.027236538826894637,-0.012419298578777882
+taf_ms,other,point3,"deciduous-deciduous, different species",f2,3189,0.34078291342891726,taf_ms/normal,-0.03487074504877463,-0.043248202067004235,-0.02592076723380205
+taf_ms,other,point3,"deciduous-deciduous, different species",f4,3189,0.5158605420533474,taf_ms/normal,-0.046313052547272,-0.05637667813012806,-0.03637733819820332
+taf_ms,other,point3,"deciduous-deciduous, different species",spill,3189,6.72749949660317,taf_ms/normal,1.2512966591181114,0.06541189800151626,2.539192214299783
+taf_ms,other,point3,"conifer-conifer, different species",f1,698,0.23612133047425587,taf_ms/normal,-0.013882779780442667,-0.027377877538933323,-0.004062131429017476
+taf_ms,other,point3,"conifer-conifer, different species",f2,698,0.40060384270684973,taf_ms/normal,-0.01792121739204964,-0.03593512815152868,-0.003379148291277775
+taf_ms,other,point3,"conifer-conifer, different species",f4,698,0.5997821616669782,taf_ms/normal,-0.017867572098353178,-0.04013769291655443,-0.001614191419286992
+taf_ms,other,point3,"conifer-conifer, different species",spill,698,12.870650724212599,taf_ms/normal,-1.145710552207072,-6.138810661382046,1.8495957643423717
+taf_ms,other,jitter,all crowns,iou,4058,0.7912157146747952,taf_ms/normal,-0.006694843394921409,-0.008419697844877817,-0.0049825662665155205
+taf_ms,other,jitter,all crowns,bf1,4058,0.4873150057935167,taf_ms/normal,-0.012014454055044962,-0.014357267692076089,-0.009534529684268345
+taf_ms,other,jitter,all crowns,bf2,4058,0.6961713421714465,taf_ms/normal,-0.013882841079799115,-0.016904983405018344,-0.0109308515162749
+taf_ms,other,jitter,all crowns,bf4,4058,0.8577088315820097,taf_ms/normal,-0.011038342217710502,-0.01371890178898287,-0.008801886052527947
+taf_ms,other,point1,all crowns,iou,4058,0.5653290847588534,taf_ms/normal,-0.022003074222358955,-0.029864432753272295,-0.01504956792734652
+taf_ms,other,point1,all crowns,bf1,4058,0.2748181773583637,taf_ms/normal,-0.01251600108698776,-0.016917048485445174,-0.008242965169952739
+taf_ms,other,point1,all crowns,bf2,4058,0.4292369547619142,taf_ms/normal,-0.018708680892873253,-0.025770156636838782,-0.012150719454021904
+taf_ms,other,point1,all crowns,bf4,4058,0.5922042158313311,taf_ms/normal,-0.022956303200236984,-0.030278472825390677,-0.015780234129038086
+taf_ms,other,point3,all crowns,iou,4058,0.5459317156572788,taf_ms/normal,-0.019347754273138704,-0.02779759414457381,-0.01095660033918116
+taf_ms,other,point3,all crowns,bf1,4058,0.2576847422966051,taf_ms/normal,-0.008695610699150256,-0.014670962869030049,-0.002811409866223443
+taf_ms,other,point3,all crowns,bf2,4058,0.408090135671933,taf_ms/normal,-0.01601715883089049,-0.02445487746467456,-0.007643404053911441
+taf_ms,other,point3,all crowns,bf4,4058,0.5746458260985706,taf_ms/normal,-0.021564392073110457,-0.030437858255091037,-0.01284220546391036

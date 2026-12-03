@@ -1,0 +1,5 @@
+prompt,date,crowns,mean_iou,mean_bf,median_area_err
+jitter,sept02,937,0.748,0.557,-0.014
+jitter,sept28,937,0.677,0.407,0.002
+tight,sept02,937,0.757,0.567,-0.022
+tight,sept28,937,0.688,0.415,-0.001
