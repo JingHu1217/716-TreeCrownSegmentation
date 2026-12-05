@@ -23,7 +23,7 @@ We follow 5,935 pairs of touching reference crowns on 33 held-out drone tiles (Q
 2. Download the Quebec Trees dataset (Cloutier, Germain and Laliberté, 2023; Zenodo, doi:10.5281/zenodo.8148479): the 2 September and 28 September 2021 orthomosaics and the crown polygons (7 October for supplement S3). The data are not included here.
 3. Set the environment variable `TREECROWN_ROOT` to your data folder (it will contain `tiles/` and `results/`). Copy the three CSV files from `data_tables/` into `TREECROWN_ROOT/tiles/`.
 
-`touching_pairs.csv` lists the pairs of reference crowns whose polygons share a boundary in the dataset's polygon layer (85% of them are also adjacent in the 5 cm raster; `analysis/06_rule_checks.py`). The script that built it was not kept, so the table is provided directly.
+touching_pairs.csv lists the pairs of reference crowns whose polygons touch (a 0.15 m buffer around each polygon; 85% of the pairs are also adjacent in the 5 cm raster, analysis/06_rule_checks.py). pipeline/step0_make_reference_tables.py rebuilds crowns.csv and touching_pairs.csv from the crown polygons and gives the same tables.
 
 ## Set A: denser prompts (Jing) - `pipeline/`
 
@@ -87,7 +87,7 @@ We tried these on the validation tiles only (16 tiles, 1,536 touching pairs). Th
 python pipeline/step5_run_automatic_mode.py --pilot --split val --runs R0f,R3,R5,R6,R7
 ```
 
-`original_run_files/` holds the Windows `.bat` files we used; `how_step4_was_built/` documents how step 4 was derived from the original trainer.
+pipeline/run_set_A.bat (Windows) runs steps 2–5 in order; step 1 is run once separately. how_step4_was_built/ documents how step 4 was derived from the original trainer.
 Runs used in the paper (names in `config.py`): plain decoder `R0_plain_test`; adapted decoder, seeds 0-2, at 1.6 m `R0f_test`, `R0f_s1_test`, `R0f_s2_test` and at 0.8 m `R0f_dense_test`, `R0f_s1_dense_test`, `R0f_s2_dense_test`.
 
 ## Set B: an image from a later date (Desmond) - `second_date/`
