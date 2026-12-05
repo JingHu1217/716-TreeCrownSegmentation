@@ -43,6 +43,11 @@ Run from the repository folder, with `TREECROWN_ROOT` set (see Setup). Steps 2, 
 :: Check that PyTorch, the GPU and SAM 2.1 are installed
 python pipeline/check_environment.py
 
+:: Step 0 - reference tables from the crown polygons (writes %TREECROWN_ROOT%/tiles/crowns.csv and touching_pairs.csv;
+::   reproduces data_tables/ exactly: 22,933 crowns, 41,849 touching pairs). Needs the shapefiles in
+::   %TREECROWN_ROOT%/extracted/labels/shapefile/Z<zone>_polygons.shp
+python pipeline/step0_make_reference_tables.py
+
 :: Step 1 - tiles and crown-ID rasters. Needs ArcGIS Pro's Python (arcpy). First edit the two paths at the top of the script:
 ::   ROOT = the unzipped dataset (rgb/<date>-sbl-z<zone>-rgb-cog.tif, labels/shapefile/Z<zone>_polygons.shp), OUT = %TREECROWN_ROOT%/tiles
 "C:/Program Files/ArcGIS/Pro/bin/Python/envs/arcgispro-py3/python.exe" pipeline/step1_make_tiles.py
