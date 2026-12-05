@@ -1,13 +1,13 @@
 # Step 2: run the frozen SAM 2.1 image encoder once per tile and save its features.
-# (Paper code for "Getting the Most out of SAM's Automatic Mode for Tree Crown Delineation"; see paper_code/README.md)
-"""Step 3: run SAM's frozen image encoder ONCE on every tile and date, save the features,
+# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; commands in README.md, Set A)
+"""Step 2: run SAM's frozen image encoder ONCE on every tile and date, save the features,
 fix the evaluation boxes, check the saved features reproduce baseline 0, and score plain SAM on validation.
 
 Outputs (D:\\QuebecTrees\\):
   features\\z{zone}\\{tile}_{date}.pt   - half-precision {"embed","hr0","hr1"} (~8 MB each)
   features\\eval_prompts.pt            - fixed crown ids + tight/jittered boxes for val and test tiles
   results\\baseline0_val\\              - plain SAM on the validation tiles (per_crown.csv, summary.csv)
-Usage: python step3_cache_features.py [ROOT]   (default ROOT = D:\\QuebecTrees)
+Usage: python pipeline/step2_save_sam_features.py [ROOT]   (default ROOT = D:\\QuebecTrees)
 """
 import os, sys, time
 import numpy as np, pandas as pd, torch

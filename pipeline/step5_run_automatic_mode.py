@@ -1,5 +1,5 @@
 # Step 5: SAM automatic mode with a point grid (--grid_step 32 = 1.6 m, 16 = 0.8 m), painting, and crown/pair scores on the test tiles.
-# (Paper code for "Getting the Most out of SAM's Automatic Mode for Tree Crown Delineation"; see paper_code/README.md)
+# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; commands in README.md, Set A)
 """Prompt-free crown outlining with SAM 2.1, with and without cues computed from the Sept 2 RGB photo only.
 
 Runs (all fully automatic: no person draws a box or clicks)
@@ -21,7 +21,9 @@ Scoring (only around labelled crowns; not every tree is labelled)
   match by best overlap (Hungarian), found if IoU >= 0.5 -> precision, recall, F1 (main), mean IoU,
   merge rate (crown shares one outline with another labelled crown), split rate (crown broken into 2+ outlines)
 Settings are tuned on the VALIDATION tiles (best F1), then each run is scored ONCE on the test tiles.
-Usage (from the code folder): python ..\\tool\\auto_cues.py [--root ..\\data] [--head ..\\data\\results\\P_sept02_s0\\best.pt]
+Usage: python pipeline/step5_run_automatic_mode.py --pilot --runs R0f --split test --grid_step 32 --label _test
+       [--root ROOT] [--head ROOT/results/P_sept02_s0/best.pt]   (every run used in the paper: README.md, Set A)
+The paper uses R0 (plain decoder) and R0f (fine-tuned decoder) with --pilot, i.e. fixed settings, scored once on test.
 """
 import os, sys, copy, time, json, argparse, itertools
 import numpy as np, pandas as pd, torch, torch.nn.functional as F, cv2

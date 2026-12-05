@@ -1,5 +1,5 @@
 # Shared helpers: load SAM 2.1, encode tiles, decode masks, scoring.
-# (Paper code for "Getting the Most out of SAM's Automatic Mode for Tree Crown Delineation"; see paper_code/README.md)
+# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; commands in README.md, Set A)
 """Shared SAM 2.1 helpers for the tree-crown fusion study.
 
 encode():  frozen SAM image encoder -> {"embed": 256x64x64, "hr0": 32x256x256, "hr1": 64x128x128}

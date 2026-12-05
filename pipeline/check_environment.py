@@ -1,5 +1,5 @@
 # Checks that Python, PyTorch, the GPU and SAM 2.1 are installed.
-# (Paper code for "Getting the Most out of SAM's Automatic Mode for Tree Crown Delineation"; see paper_code/README.md)
+# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; commands in README.md, Set A)
 import sys
 try:
     import torch, ultralytics, pandas, scipy, cv2

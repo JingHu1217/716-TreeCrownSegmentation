@@ -35,6 +35,43 @@ We follow 5,935 pairs of touching reference crowns on 33 held-out drone tiles (Q
 | 4 | `step4_finetune_mask_decoder.py` | Fine-tunes the mask decoder: one point per crown, loss 20 focal + Dice + (predicted IoU - IoU)^2, AdamW 1e-4, 15 epochs, seeds 0-2 |
 | 5 | `step5_run_automatic_mode.py` | Automatic mode: grid every 32 px (1.6 m) or 16 px (0.8 m), one mask per point, filter (predicted IoU >= 0.5, stability >= 0.7, area >= 0.56 m2), combine (best predicted IoU first, accept if >= 50% of pixels still free); crown-level and pair-level scores. Also runs two-date decoders. |
 
+### Commands (set A)
+
+Run from the repository folder, with `TREECROWN_ROOT` set (see Setup). Steps 2, 4 and 5 need a GPU. Commands are shown for the Windows command prompt; on Linux or macOS write `$TREECROWN_ROOT` instead of `%TREECROWN_ROOT%`.
+
+```
+:: Check that PyTorch, the GPU and SAM 2.1 are installed
+python pipeline/check_environment.py
+
+:: Step 1 - tiles and crown-ID rasters. Needs ArcGIS Pro's Python (arcpy). First edit the two paths at the top of the script:
+::   ROOT = the unzipped dataset (rgb/<date>-sbl-z<zone>-rgb-cog.tif, labels/shapefile/Z<zone>_polygons.shp), OUT = %TREECROWN_ROOT%/tiles
+"C:/Program Files/ArcGIS/Pro/bin/Python/envs/arcgispro-py3/python.exe" pipeline/step1_make_tiles.py
+::   Without ArcGIS: python second_date/data_prep/make_tiles_rasterio.py   (same rules; reads %TREECROWN_ROOT%/raw)
+
+:: Step 2 - SAM 2.1 image features of every tile and date (writes features/ and features/eval_prompts.pt)
+python pipeline/step2_save_sam_features.py %TREECROWN_ROOT%
+
+:: Step 3 - fixed point prompts for scoring (features/eval_points.pt)
+python pipeline/step3_make_fixed_test_points.py
+
+:: Step 4 - fine-tune the mask decoder, three seeds (about 75 min each) -> results/P_sept02_s<seed>/best.pt
+python pipeline/step4_finetune_mask_decoder.py --name P_sept02_s0 --fusion none --prompt point --seed 0
+python pipeline/step4_finetune_mask_decoder.py --name P_sept02_s1 --fusion none --prompt point --seed 1
+python pipeline/step4_finetune_mask_decoder.py --name P_sept02_s2 --fusion none --prompt point --seed 2
+
+:: Step 5 - automatic mode on the 33 test tiles, one command per run in the paper
+::   writes results/auto_cues/pilot_summary<label>.csv and the predicted crowns in results/auto_cues/pilot_outlines/
+python pipeline/step5_run_automatic_mode.py --pilot --split test --runs R0 --label _plain_test
+python pipeline/step5_run_automatic_mode.py --pilot --split test --runs R0f --grid_step 32 --label _test
+python pipeline/step5_run_automatic_mode.py --pilot --split test --runs R0f --grid_step 16 --label _dense_test
+python pipeline/step5_run_automatic_mode.py --pilot --split test --runs R0f --grid_step 32 --label _s1_test       --head %TREECROWN_ROOT%/results/P_sept02_s1/best.pt
+python pipeline/step5_run_automatic_mode.py --pilot --split test --runs R0f --grid_step 16 --label _s1_dense_test --head %TREECROWN_ROOT%/results/P_sept02_s1/best.pt
+python pipeline/step5_run_automatic_mode.py --pilot --split test --runs R0f --grid_step 32 --label _s2_test       --head %TREECROWN_ROOT%/results/P_sept02_s2/best.pt
+python pipeline/step5_run_automatic_mode.py --pilot --split test --runs R0f --grid_step 16 --label _s2_dense_test --head %TREECROWN_ROOT%/results/P_sept02_s2/best.pt
+```
+
+`--pilot` uses fixed settings and scores each run once, with no tuning: predicted IoU >= 0.5 and stability >= 0.7 for the fine-tuned decoder, SAM's defaults (0.7 and 0.9) for the plain decoder, and a minimum area of 0.56 m2. Without `--head`, step 5 uses `results/P_sept02_s0/best.pt`. Each run is named after `--runs` plus `--label`: `R0_plain_test`, `R0f_test`, `R0f_dense_test`, `R0f_s1_test`, `R0f_s1_dense_test`, `R0f_s2_test`, `R0f_s2_dense_test` (the names in `config.py`). The tables and figures are then made by the analysis commands below.
+
 `original_run_files/` holds the Windows `.bat` files we used; `how_step4_was_built/` documents how step 4 was derived from the original trainer.
 Runs used in the paper (names in `config.py`): plain decoder `R0_plain_test`; adapted decoder, seeds 0-2, at 1.6 m `R0f_test`, `R0f_s1_test`, `R0f_s2_test` and at 0.8 m `R0f_dense_test`, `R0f_s1_dense_test`, `R0f_s2_dense_test`.
 

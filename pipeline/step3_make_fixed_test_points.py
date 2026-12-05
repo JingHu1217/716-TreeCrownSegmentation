@@ -1,8 +1,8 @@
 # Step 3: save the fixed point prompts used to score the decoder on validation/test crowns.
-# (Paper code for "Getting the Most out of SAM's Automatic Mode for Tree Crown Delineation"; see paper_code/README.md)
-"""Turns Desmond's tool\\eval_points.csv into data\\features\\eval_points.pt, so Jing's point runs are scored on
-exactly the same fixed points as Desmond's (checked: the centre points also match Jing's own tiles exactly).
-Usage: python tool\\make_eval_points.py [ROOT]   (default ROOT = ..\\data next to this folder)"""
+# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; commands in README.md, Set A)
+"""Turns pipeline/fixed_test_points.csv (one fixed point per validation and test crown) into ROOT/features/eval_points.pt,
+so every decoder is scored on exactly the same points.
+Usage: python pipeline/step3_make_fixed_test_points.py [ROOT]   (default ROOT = TREECROWN_ROOT, else D:/QuebecTrees)"""
 import os, sys, numpy as np, pandas as pd, torch
 here = os.path.dirname(os.path.abspath(__file__))
 root = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("TREECROWN_ROOT", r"D:\QuebecTrees")

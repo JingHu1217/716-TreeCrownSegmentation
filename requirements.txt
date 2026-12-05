@@ -1,9 +1,17 @@
-# SETUP.bat installs these for you.
-# PyTorch (GPU build) is installed first by SETUP.bat:
+# Install PyTorch (GPU build) first, e.g.
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-ultralytics==8.4.183
+# then: pip install -r requirements.txt
+ultralytics==8.4.183      # SAM 2.1 (also installs opencv-python)
 numpy
 scipy
 pandas
 matplotlib
+pillow
 tqdm
+opencv-python
+# tiles, crown rasters and the touching-pair list from the dataset's GeoTIFFs and polygons
+rasterio
+geopandas
+shapely
+# pipeline/step1_make_tiles.py uses arcpy, which comes with ArcGIS Pro and cannot be installed with pip;
+# second_date/data_prep/make_tiles_rasterio.py makes the tiles with the same rules without ArcGIS.
