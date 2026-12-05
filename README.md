@@ -72,6 +72,16 @@ python pipeline/step5_run_automatic_mode.py --pilot --split test --runs R0f --gr
 
 `--pilot` uses fixed settings and scores each run once, with no tuning: predicted IoU >= 0.5 and stability >= 0.7 for the fine-tuned decoder, SAM's defaults (0.7 and 0.9) for the plain decoder, and a minimum area of 0.56 m2. Without `--head`, step 5 uses `results/P_sept02_s0/best.pt`. Each run is named after `--runs` plus `--label`: `R0_plain_test`, `R0f_test`, `R0f_dense_test`, `R0f_s1_test`, `R0f_s1_dense_test`, `R0f_s2_test`, `R0f_s2_dense_test` (the names in `config.py`). The tables and figures are then made by the analysis commands below.
 
+### Runs R1-R7: tried, not used in the paper
+
+Step 5 also keeps some earlier ideas for separating crowns that SAM merges. They add simple hints taken from the 2 September image. R1 adds the expected shape and size of a crown, R2 also adds the dark gaps between crowns, and R3 also adds treetops. R4 places the clicks on detected treetops instead of on a regular grid, and R5 combines treetop clicks with all the hints. R6 and R7 use the hints only on outlines that look suspicious. R3p and R5p are R3 and R5 with the original SAM decoder.
+
+We tried these on the validation tiles only (16 tiles, 1,536 touching pairs). The plain grid with the fine-tuned decoder (R0f) separated 71.5% of the pairs. R3 separated 40.9%, R5 18.4% and R6 67.6%; R7 matched the plain grid (71.6%). R1, R2 and R4 were not run on their own. Because the hints did not help, the paper uses only R0 and R0f, and these runs were never scored on the test tiles. They stay in the code so that anyone can check or repeat them, for example:
+
+```
+python pipeline/step5_run_automatic_mode.py --pilot --split val --runs R0f,R3,R5,R6,R7
+```
+
 `original_run_files/` holds the Windows `.bat` files we used; `how_step4_was_built/` documents how step 4 was derived from the original trainer.
 Runs used in the paper (names in `config.py`): plain decoder `R0_plain_test`; adapted decoder, seeds 0-2, at 1.6 m `R0f_test`, `R0f_s1_test`, `R0f_s2_test` and at 0.8 m `R0f_dense_test`, `R0f_s1_dense_test`, `R0f_s2_dense_test`.
 

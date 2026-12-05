@@ -10,6 +10,7 @@ Runs (all fully automatic: no person draws a box or clicks)
   R3  R2  + TREETOPS                                  (all cues)
   R4  treetop clicks, fine-tuned point head           (cue chooses where to click)
   R5  R4  + split/join with all cues
+  R1-R7 are earlier ideas, tried on the validation tiles only and not used in the paper (see README.md, Set A).
 Cues (computed on the Sept 2 photo at 10 cm; size prior from TRAINING crowns only)
   brightness L = 0.299 R + 0.587 G + 0.114 B
   treetops   : local brightness peaks of blurred L, window radius r, prominence >= p (in tile std), not in a gap
