@@ -1,7 +1,7 @@
 """Builds tool\\train_fusion_points.py from code\\train_fusion.py by a fixed list of text replacements,
-so everything not listed here (model, loss, schedule, data split, selection rule) is her code unchanged. Ember, 2026-11-18.
+so everything not listed here (model, loss, schedule, data split, selection rule) is the original code unchanged.
 
-Added: --prompt point|box (default point).  With --prompt box the script behaves like her original.
+Added: --prompt point|box (default point).  With --prompt box the script behaves like the original.
 Point rule
   training : one random pixel from the crown's inner part (at least half as far from the edge as its deepest pixel), new each step
   scoring  : fixed points in features\\eval_points.pt (built once): "centre" = the pixel farthest from the crown's edge (primary,
