@@ -1,0 +1,184 @@
+\documentclass[sigconf]{acmart}
+\settopmatter{printacmref=false, printfolios=true}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\acmConference{}{}{}
+\acmYear{}\acmDOI{}\acmISBN{}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+
+\begin{document}
+
+\title[Temporal Affinity for Tree Crown Delineation: Supplementary Material]{Temporal Affinity: Adding a Temporal Dimension to the Segment Anything Model for Tree Crown Delineation\\Supplementary Material}
+
+\author{Jing Hu}
+\author{Desmond Wang}
+\author{Ranga Raju Vatsavai}
+\affiliation{%
+  \institution{Center for Geospatial Analytics, North Carolina State University}
+  \city{Raleigh}
+  \state{NC}
+  \country{USA}}
+
+\maketitle
+
+This document is the supplementary material of the paper of the same title submitted to SSTD 2027. The paper cites its parts as Supplementary Sections S1--S4, Figures S1--S5 and Tables S1--S4.
+
+\renewcommand{\thetable}{S\arabic{table}}\setcounter{table}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}\setcounter{figure}{0}
+\setcounter{section}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\section{Second date with box and point prompts}
+\label{sec:s-prompts}
+
+Besides the automatic mode, we trained decoders for two prompts that tell the model where each crown is. With a box prompt, every reference crown receives its bounding box, enlarged or shrunk at random by up to 10\% on each side; with a point prompt, it receives one random point from its inner part, as in training. Prompts were fixed per crown, so all decoders received the same prompts. Box decoders were trained like point decoders, with the jittered box as prompt.
+
+With one mask per reference crown, pairs cannot be merged or missed in the sense of the main text, so we measured the border between two touching crowns directly. For each crown A and touching neighbor B, the shared border is the part of A's reference edge within 10\,cm of B. The \emph{shared-edge score} is the boundary F-score of A's predicted mask on this border (tolerance 10\,cm), and \emph{spill} is the share of A's predicted mask that lies inside B. The test tiles contain 12{,}021 such crown--neighbor cases, 7{,}738 between different species and 4{,}283 between the same species.
+
+With a box, the second date added almost nothing: the best blocks raised the shared-edge score at different-species borders by 0.006, and most of this remained when the second date was replaced by a copy of the main date (the real image added about 0.002). With a single point, Temporal Affinity raised the shared-edge score at different-species borders by 0.024 (CI 0.021--0.028), against 0.006 at same-species borders, and raised whole-crown IoU by 0.008. Spill into a same-species neighbor rose from 10.8\% to 13.0\%, the same pattern as the rise in same-species merges in automatic mode (Table~\ref{tab:s1}, Fig.~\ref{fig:fusion}). Because these scores measure boundaries and the automatic mode is scored by pair outcomes, the size of the gains cannot be compared directly across prompt types.
+
+\begin{table*}[!htbp]
+\centering
+\caption{Change from the second date with box and point prompts, against the one-date decoder trained with the same prompt (test tiles). Shared edge: boundary F-score on the border with the neighbor; spill: percentage points of the mask inside the neighbor. One-date values: box 0.685\,/\,0.629 shared edge; point 0.564\,/\,0.485 shared edge and 4.32\,/\,10.77\% spill (different\,/\,same species). Box: one training run (attention: three); point: three.}
+\label{tab:s1}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Box: shared edge} & \multicolumn{2}{c}{Point: shared edge} & \multicolumn{2}{c}{Point: spill} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Fusion block & diff. & same & diff. & same & diff. & same \\
+\midrule
+Average & $-0.012$ & $-0.018$ & $-0.018$ & $-0.030$ & $-0.41$ & $+1.30$ \\
+Join & $-0.003$ & $-0.004$ & $+0.015$ & $+0.001$ & $-0.49$ & $+1.56$ \\
+Difference & $-0.002$ & $-0.005$ & $+0.013$ & $+0.001$ & $+0.24$ & $+1.99$ \\
+Attention & $+0.006$ & $+0.002$ & $+0.007$ & $+0.002$ & $-0.34$ & $+0.24$ \\
+Temporal Affinity & $+0.006$ & $+0.001$ & $\mathbf{+0.024}$ & $+0.006$ & $-0.34$ & $+2.20$ \\
+Temporal Affinity + teaching & $0.000$ & $-0.004$ & $+0.014$ & $+0.004$ & $-0.55$ & $+1.81$ \\
+Temporal Affinity, multi-scale & $-0.002$ & $-0.004$ & $+0.017$ & $+0.004$ & $-0.63$ & $+1.41$ \\
+Late fusion & $-0.053$ & $-0.052$ & $-0.064$ & $-0.067$ & $-0.71$ & $-0.54$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_fusion_by_prompt.pdf}
+\caption{Gain from the second date for each fusion block. The panels use different measures and are not directly comparable. Blue: Temporal Affinity and its variants.}
+\label{fig:fusion}
+\end{figure*}
+
+\section{Other dates and a finer feature map}
+\label{sec:s-dates}
+
+We also tried 7 October, near peak autumn color, as the second date (median offset from 2 September 4 to 7\,cm per zone). Its gain was smaller than with 28 September in every mode we tested (automatic mode, validation tiles: $-0.7$ points at 1.6\,m and $-1.2$ at 0.8\,m relative to 28 September), and SAM outlined crowns worse on the 7 October image (plain SAM with box prompts: IoU 0.637 against 0.677). A later date with stronger autumn color therefore did not help more; stronger color also varies more within a crown. Fusing the dates on the 0.2\,m feature map instead of the 0.8\,m map removed almost all of the gain with point prompts (+0.004 against +0.024 shared edge), and the copy test showed that these blocks hardly used the second date: the change between dates is useful at the scale of whole crowns, not as fine detail at their edges.
+
+
+
+
+
+
+\section{Additional results}
+\label{sec:s-more}
+
+This section holds tables and a figure referred to in the main text: the outcome of each pair in the adapted pipeline by its outcome in the plain pipeline (Table~\ref{tab:finetune}), a merge under the coverage and IoU rules (Fig.~\ref{fig:ivc}), recovery by crown size (Fig.~\ref{fig:size}), four example pairs (Fig.~\ref{fig:cases}), results by species combination (Table~\ref{tab:species}) and the threshold ablation (Table~\ref{tab:sensitivity}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Outcome at 1.6\,m in the adapted pipeline (set~A), by the outcome in the plain pipeline (\% of pairs in each row).}
+\label{tab:finetune}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrccc}
+\toprule
+ & & \multicolumn{3}{c}{Adapted pipeline (\%)} \\
+\cmidrule(lr){3-5}
+Plain pipeline & $n$ & Separated & Merged & Missed \\
+\midrule
+Merged & 5{,}493 & \textbf{72.8} & 6.5 & 20.7 \\
+Missed & 156 & 64.1 & 1.9 & 34.0 \\
+Separated & 286 & 81.0 & 0.0 & 19.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_cases.pdf}
+\caption{Four example pairs from one training run. Dashed white: reference crowns; orange: one mask covering both crowns; dots: grid points.}
+\label{fig:cases}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Results by species combination (combinations with at least 100 pairs; set~A; \%). Became separated: share of the missed or merged pairs at 1.6\,m that were separated at 0.8\,m.}
+\label{tab:species}
+\setlength{\tabcolsep}{1.6pt}
+\small
+\begin{tabular}{lrcccccc}
+\toprule
+ & & \multicolumn{2}{c}{Separated} & \multicolumn{2}{c}{Merged} & \multicolumn{2}{c}{Became sep.} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Pair & $n$ & 1.6\,m & 0.8\,m & 1.6\,m & 0.8\,m & missed & merged \\
+\midrule
+Broadleaf--conifer & 1{,}720 & 76.6 & 86.4 & 2.4 & 3.3 & 58.5 & 10.3 \\
+Broadleaf--broadleaf$^{*}$ & 1{,}399 & 78.4 & 83.9 & 3.3 & 3.9 & 43.8 & 10.8 \\
+Conifer--conifer$^{*}$ & 339 & 75.0 & 87.2 & 4.0 & 4.7 & 62.9 & 14.6 \\
+\midrule
+Red maple & 672 & 62.3 & 73.9 & 8.8 & 10.5 & 53.0 & 10.1 \\
+Paper birch & 551 & 78.8 & 79.6 & 11.2 & 13.4 & 47.9 & 3.8 \\
+Balsam fir & 414 & 56.2 & 70.9 & 13.9 & 14.7 & 55.3 & 6.9 \\
+Eastern white cedar & 161 & 66.3 & 72.3 & 19.0 & 22.4 & 59.2 & 3.3 \\
+Striped maple & 121 & 62.8 & 73.0 & 12.1 & 14.0 & 60.4 & 6.8 \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^{*}$Different species of the same group.}
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Effect of the own-outline threshold (set~A). Became separated: share of the missed or merged pairs at 1.6\,m that were separated at 0.8\,m.}
+\label{tab:sensitivity}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{ccccccc}
+\toprule
+ & \multicolumn{2}{c}{Separated (\%)} & \multicolumn{2}{c}{Merged (\%)} & \multicolumn{2}{c}{Became sep.\ (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Threshold & 1.6\,m & 0.8\,m & 1.6\,m & 0.8\,m & missed & merged \\
+\midrule
+40\% & 79.3 & 87.5 & 6.5 & 7.4 & 68.5 & 10.4 \\
+50\% & 73.0 & 81.7 & 6.0 & 7.1 & 54.4 & 7.6 \\
+60\% & 63.8 & 71.9 & 5.3 & 6.5 & 37.5 & 6.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_iou_vs_coverage.pdf}
+\caption{A real merge (test tile r02\_c00, 1.6\,m grid). The coverage rule reports the pair as merged; the IoU rule reports two missed crowns, because P is much larger than either crown.}
+\label{fig:ivc}
+\end{figure*}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/fig_size.pdf}
+\caption{Share of the missed and merged pairs at 1.6\,m that became separated at 0.8\,m, by the area of the smaller crown (set~A). Small numbers: pairs in each size class.}
+\label{fig:size}
+\end{figure}
+
+\clearpage
+
+\section{What the change between dates looks like}
+\label{sec:s-change}
+
+Fig.~\ref{fig:change} shows the two dates on a 25.6\,m crop of test tile r05\_c03, chosen for its clear color change, together with the color change per pixel, the feature change $e_2-e_1$ of SAM's encoder per 0.8\,m cell, and the similarity of change that the trained TAF block computes between each cell and its eight nearest neighbors (first training run). The feature change is nearly uniform inside a crown and shifts at many crown borders, so the similarity is high inside crowns and low along borders. Over all 33 test tiles, with each cell assigned to the reference crown at its center, the mean similarity between neighboring cells was 0.43 inside one crown, 0.24 between touching crowns of the same species and 0.12 between crowns of different species. This matches the main results: TAF helped most between crowns of different species, and merges between crowns of the same species persisted.
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_change.pdf}
+\caption{What the second date adds, on a 25.6\,m crop of test tile r05\_c03 with the reference crowns (white). (a, b)~The two dates. (c)~Color change per pixel. (d)~Feature change $e_2-e_1$ of SAM's encoder per 0.8\,m cell, shown by its first three principal components. (e)~Similarity of change computed by the trained TAF block, averaged over the eight nearest cells (dark 0, bright 0.8).}
+\label{fig:change}
+\end{figure*}
+
+\end{document}
