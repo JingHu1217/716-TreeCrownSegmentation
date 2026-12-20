@@ -1,21 +1,22 @@
-# What Helps Segment Anything Separate Touching Tree Crowns?
+# Temporal Affinity: Adding a Temporal Dimension to the Segment Anything Model for Tree Crown Delineation
 
-Code and paper for *"What Helps Segment Anything Separate Touching Tree Crowns? Denser Prompts, an Image from a Later Date, and Persistent Same-Species Merges"*.
-Jing Hu and Desmond Wang, Center for Geospatial Analytics, North Carolina State University.
+Code, results and supplementary material for the paper *"Temporal Affinity: Adding a Temporal Dimension to the Segment Anything Model for Tree Crown Delineation"*, submitted to SSTD 2027.
+Jing Hu and Desmond Wang (Center for Geospatial Analytics) and Ranga Raju Vatsavai (Department of Computer Science), North Carolina State University.
 
-We follow 5,935 pairs of touching reference crowns on 33 held-out drone tiles (Quebec Trees dataset) through two changes to SAM 2.1's automatic mode: a denser point grid (1.6 m to 0.8 m) and an image from a later date (2 to 28 September 2021), and measure which errors each change recovers and which persist.
+We add a second acquisition date to SAM 2.1's automatic mode with Temporal Affinity (TAF), a lightweight fusion block that compares how each location and its neighbors changed between 2 and 28 September 2021. On 33 held-out drone tiles (Quebec Trees dataset) we follow 5,935 pairs of touching reference crowns through two changes, the second date with TAF and a denser point grid (1.6 m to 0.8 m), and measure which errors each change recovers and which persist.
 
 ## Folder layout
 
-| Folder | Contents | Paper part | Author |
-| --- | --- | --- | --- |
-| `pipeline/` | Steps 1-5: tiles, SAM 2.1 features, fixed test points, decoder fine-tuning, automatic mode with scoring | Sections 3, 4.1-4.2, set A | Jing, Desmond |
-| `second_date/` | Second-date tiles and features, alignment check, fusion blocks (Temporal Affinity and the others), late fusion, box/point evaluation | Sections 4.3, 5.3, supplement S1-S3, set B | Desmond |
-| `analysis/` | Pair-level evaluation, tables, bootstrap intervals and rule checks | Sections 4.4, 5 | Jing |
-| `figures/` | TikZ/pgfplots sources of every figure and the scripts that make the image panels | all figures | Jing, Desmond |
-| `data_tables/` | `tiles.csv`, `crowns.csv`, `touching_pairs.csv` | Section 3 | |
-| `results_paper/` | Tables written by `analysis/`, so results can be checked without rerunning | | |
-| `paper/` | LaTeX source and compiled PDF | | |
+| Folder | Contents |
+| --- | --- |
+| `pipeline/` | Steps 1-5: tiles, SAM 2.1 features, fixed test points, decoder fine-tuning, automatic mode with scoring |
+| `second_date/` | Second-date tiles and features, alignment check, fusion blocks (Temporal Affinity and the others), late fusion, box/point evaluation |
+| `analysis/` | Pair-level evaluation, tables, bootstrap intervals and rule checks |
+| `figures/` | TikZ/pgfplots sources of every figure and the scripts that make the image panels |
+| `data_tables/` | `tiles.csv`, `crowns.csv`, `touching_pairs.csv` |
+| `results_paper/` | Tables written by `analysis/`, so results can be checked without rerunning |
+| `supplementary/` | Supplementary material cited in the paper (Sections S1-S4, Figures S1-S5, Tables S1-S4): LaTeX source, figures and PDF |
+| `paper/` | LaTeX source and compiled PDF of the paper |
 
 ## Setup
 
@@ -25,7 +26,7 @@ We follow 5,935 pairs of touching reference crowns on 33 held-out drone tiles (Q
 
 touching_pairs.csv lists the pairs of reference crowns whose polygons touch (a 0.15 m buffer around each polygon; 85% of the pairs are also adjacent in the 5 cm raster, analysis/06_rule_checks.py). pipeline/step0_make_reference_tables.py rebuilds crowns.csv and touching_pairs.csv from the crown polygons and gives the same tables.
 
-## Set A: denser prompts (Jing) - `pipeline/`
+## Set A: denser point prompts - `pipeline/`
 
 | Step | Script | What it does |
 | --- | --- | --- |
@@ -90,7 +91,7 @@ python pipeline/step5_run_automatic_mode.py --pilot --split val --runs R0f,R3,R5
 pipeline/run_set_A.bat (Windows) runs steps 2–5 in order; step 1 is run once separately. how_step4_was_built/ documents how step 4 was derived from the original trainer.
 Runs used in the paper (names in `config.py`): plain decoder `R0_plain_test`; adapted decoder, seeds 0-2, at 1.6 m `R0f_test`, `R0f_s1_test`, `R0f_s2_test` and at 0.8 m `R0f_dense_test`, `R0f_s1_dense_test`, `R0f_s2_dense_test`.
 
-## Set B: an image from a later date (Desmond) - `second_date/`
+## Set B: a second date and Temporal Affinity - `second_date/`
 
 | Script | What it does |
 | --- | --- |
@@ -143,7 +144,7 @@ Image panels: `python figures/make_pipeline_panels.py`, `make_ivc_crop.py`, `mak
 | Fig. 2 (Temporal Affinity) | `figures/fig_temporal_affinity.tex`; code in `second_date/train_fusion.py` |
 | Fig. 8 (controls), Section 5.3 | `results_paper/set_b/paper_auto_test.txt`, `transitions_set_b.txt` (commands: `second_date/README.md`) |
 | Fig. 6 (crown size) | `analysis/03_transitions.py`, `figures/fig_size.tex` |
-| Supplement S1-S3, Tables S1-S2, Fig. S1 | `second_date/` (Desmond) |
+| Supplement S1-S3, Tables S1-S2, Fig. S1 | `second_date/` |
 
 ## Trained weights
 

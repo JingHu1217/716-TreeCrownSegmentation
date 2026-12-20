@@ -1,4 +1,4 @@
-# Set B: an image from a later date (Desmond)
+# Set B: a second date and Temporal Affinity
 
 This folder reproduces Section 5.3 and supplements S1-S3. Each slot below gives the exact command and the output file it writes.
 

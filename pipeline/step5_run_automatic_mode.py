@@ -1,5 +1,5 @@
 # Step 5: SAM automatic mode with a point grid (--grid_step 32 = 1.6 m, 16 = 0.8 m), painting, and crown/pair scores on the test tiles.
-# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; commands in README.md, Set A)
+# (Code for "Temporal Affinity: Adding a Temporal Dimension to the Segment Anything Model for Tree Crown Delineation"; commands in README.md, Set A)
 """Prompt-free crown outlining with SAM 2.1, with and without cues computed from the Sept 2 RGB photo only.
 
 Runs (all fully automatic: no person draws a box or clicks)

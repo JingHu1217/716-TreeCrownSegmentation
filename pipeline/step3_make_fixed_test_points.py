@@ -1,5 +1,5 @@
 # Step 3: save the fixed point prompts used to score the decoder on validation/test crowns.
-# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; commands in README.md, Set A)
+# (Code for "Temporal Affinity: Adding a Temporal Dimension to the Segment Anything Model for Tree Crown Delineation"; commands in README.md, Set A)
 """Turns pipeline/fixed_test_points.csv (one fixed point per validation and test crown) into ROOT/features/eval_points.pt,
 so every decoder is scored on exactly the same points.
 Usage: python pipeline/step3_make_fixed_test_points.py [ROOT]   (default ROOT = TREECROWN_ROOT, else D:/QuebecTrees)"""

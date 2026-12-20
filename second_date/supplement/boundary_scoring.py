@@ -9,7 +9,7 @@ neighbour B (definitions follow section 2.2 of the Nov 10 report):
   spill              = part of A's predicted outline lying inside B, as % of A's true size
 Also per crown: IoU and whole-outline edge score at 5 / 10 / 20 cm.
 
-Models: plain SAM, Jing's Sept 2 and Sept 28 heads (repo weights\\), late fusion, and the Part B fusion heads
+Models: plain SAM, Jing's Sept 2 and Sept 28 heads (repo weights\\), late fusion, and the set B fusion heads
 (results\\F5_attn, F6b_taf_aux, F7_taf_ms). Prompts: the fixed boxes (tight, jitter) from features\\eval_prompts.pt,
 plus one interior point per crown (farthest from the edge) as a prompt-transfer side check (heads were trained on boxes):
 point1 = single-mask output, point3 = best of SAM's three masks by its own predicted score.

@@ -1,7 +1,7 @@
 """Paths used by all analysis and figure scripts.
 
 Set the environment variable TREECROWN_ROOT to the data folder (the one that contains
-`tiles/` and `results/`), or edit ROOT below. Default: D:/QuebecTrees (Jing's laptop).
+`tiles/` and `results/`), or edit ROOT below. Default: D:/QuebecTrees.
 """
 import os
 

@@ -1,5 +1,5 @@
 # Checks that Python, PyTorch, the GPU and SAM 2.1 are installed.
-# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; commands in README.md, Set A)
+# (Code for "Temporal Affinity: Adding a Temporal Dimension to the Segment Anything Model for Tree Crown Delineation"; commands in README.md, Set A)
 import sys
 try:
     import torch, ultralytics, pandas, scipy, cv2

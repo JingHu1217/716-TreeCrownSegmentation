@@ -1,5 +1,5 @@
 # Step 1: cut the Quebec Trees orthomosaic into 51.2 m tiles (5 cm) and burn the reference crowns into crown-ID rasters.
-# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; commands in README.md, Set A)
+# (Code for "Temporal Affinity: Adding a Temporal Dimension to the Segment Anything Model for Tree Crown Delineation"; commands in README.md, Set A)
 """Step 1 of the SAM fusion study: cut matching Sept 2 / Sept 28 tiles + crown-ID masks.
 
 Runs with ArcGIS Pro's Python (arcpy, numpy, Pillow - nothing to install).

@@ -1,5 +1,5 @@
 # Step 0: build crowns.csv and touching_pairs.csv from the Quebec Trees crown polygons.
-# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; see README.md)
+# (Code for "Temporal Affinity: Adding a Temporal Dimension to the Segment Anything Model for Tree Crown Delineation"; see README.md)
 """Builds the two reference tables in data_tables/ from the dataset's crown polygons.
 
 Input : <TREECROWN_ROOT>/extracted/labels/shapefile/Z{1,2,3}_polygons.shp   (Quebec Trees dataset)

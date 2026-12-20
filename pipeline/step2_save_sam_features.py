@@ -1,5 +1,5 @@
 # Step 2: run the frozen SAM 2.1 image encoder once per tile and save its features.
-# (Code for "What Helps Segment Anything Separate Touching Tree Crowns?"; commands in README.md, Set A)
+# (Code for "Temporal Affinity: Adding a Temporal Dimension to the Segment Anything Model for Tree Crown Delineation"; commands in README.md, Set A)
 """Step 2: run SAM's frozen image encoder ONCE on every tile and date, save the features,
 fix the evaluation boxes, check the saved features reproduce baseline 0, and score plain SAM on validation.
 
